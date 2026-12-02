@@ -240,6 +240,7 @@ Definition _wg_index_hashtable_lookup : ident := $"wg_index_hashtable_lookup".
 Definition _wg_peer : ident := $"wg_peer".
 Definition _wg_peer_put : ident := $"wg_peer_put".
 Definition _wg_ratelimiter_allow : ident := $"wg_ratelimiter_allow".
+Definition _wg_shim_warn : ident := $"wg_shim_warn".
 Definition _x : ident := $"x".
 Definition _xchacha20poly1305_decrypt : ident := $"xchacha20poly1305_decrypt".
 Definition _xchacha20poly1305_encrypt : ident := $"xchacha20poly1305_encrypt".
@@ -493,7 +494,11 @@ Definition f_blake2s_init_key := {|
                (_t'1, tint) :: nil);
   fn_body :=
 (Ssequence
-  (Sset _t'1 (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Sset _t'1 (Econst_int (Int.repr 0) tint))
+    (Sifthenelse (Etempvar _t'1 tint)
+      (Scall None (Evar _wg_shim_warn (Tfunction nil tint cc_default)) nil)
+      Sskip))
   (Scall None
     (Evar ___blake2s_init (Tfunction
                             ((tptr (Tstruct _blake2s_ctx noattr)) ::
@@ -515,7 +520,11 @@ Definition f_blake2s := {|
                (_t'3, tint) :: (_t'2, tint) :: (_t'1, tint) :: nil);
   fn_body :=
 (Ssequence
-  (Sset _t'1 (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Sset _t'1 (Econst_int (Int.repr 0) tint))
+    (Sifthenelse (Etempvar _t'1 tint)
+      (Scall None (Evar _wg_shim_warn (Tfunction nil tint cc_default)) nil)
+      Sskip))
   (Ssequence
     (Scall None
       (Evar ___blake2s_init (Tfunction
@@ -1966,6 +1975,10 @@ Definition global_definitions : list (ident * globdef fundef type) :=
                    (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil)
                      AST.Xptr cc_default))
      ((tptr tvoid) :: tint :: tulong :: nil) (tptr tvoid) cc_default)) ::
+ (_wg_shim_warn,
+   Gfun(External (EF_external "wg_shim_warn"
+                   (mksignature nil AST.Xint cc_default)) nil tint
+     cc_default)) ::
  (_quickproof_swab16, Gfun(Internal f_quickproof_swab16)) ::
  (_ktime_get_coarse_boottime_ns,
    Gfun(External (EF_external "ktime_get_coarse_boottime_ns"
@@ -2066,25 +2079,25 @@ Definition public_idents : list ident :=
  _wg_peer_put :: _wg_index_hashtable_lookup :: _blake2s_final ::
  _blake2s_update :: _xchacha20poly1305_decrypt ::
  _xchacha20poly1305_encrypt :: _get_random_bytes_wait :: _get_random_bytes ::
- _ktime_get_coarse_boottime_ns :: _memset :: _memcpy :: ___builtin_debug ::
- ___builtin_write32_reversed :: ___builtin_write16_reversed ::
- ___builtin_read32_reversed :: ___builtin_read16_reversed ::
- ___builtin_fnmsub :: ___builtin_fnmadd :: ___builtin_fmsub ::
- ___builtin_fmadd :: ___builtin_fmin :: ___builtin_fmax ::
- ___builtin_expect :: ___builtin_unreachable :: ___builtin_va_end ::
- ___builtin_va_copy :: ___builtin_va_arg :: ___builtin_va_start ::
- ___builtin_membar :: ___builtin_annot_intval :: ___builtin_annot ::
- ___builtin_sel :: ___builtin_memcpy_aligned :: ___builtin_sqrt ::
- ___builtin_fsqrt :: ___builtin_fabsf :: ___builtin_fabs ::
- ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz :: ___builtin_clzll ::
- ___builtin_clzl :: ___builtin_clz :: ___builtin_bswap16 ::
- ___builtin_bswap32 :: ___builtin_bswap :: ___builtin_bswap64 ::
- ___builtin_ais_annot :: ___compcert_i64_umulh :: ___compcert_i64_smulh ::
- ___compcert_i64_sar :: ___compcert_i64_shr :: ___compcert_i64_shl ::
- ___compcert_i64_umod :: ___compcert_i64_smod :: ___compcert_i64_udiv ::
- ___compcert_i64_sdiv :: ___compcert_i64_utof :: ___compcert_i64_stof ::
- ___compcert_i64_utod :: ___compcert_i64_stod :: ___compcert_i64_dtou ::
- ___compcert_i64_dtos :: ___compcert_va_composite ::
+ _ktime_get_coarse_boottime_ns :: _wg_shim_warn :: _memset :: _memcpy ::
+ ___builtin_debug :: ___builtin_write32_reversed ::
+ ___builtin_write16_reversed :: ___builtin_read32_reversed ::
+ ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::
+ ___builtin_fmsub :: ___builtin_fmadd :: ___builtin_fmin ::
+ ___builtin_fmax :: ___builtin_expect :: ___builtin_unreachable ::
+ ___builtin_va_end :: ___builtin_va_copy :: ___builtin_va_arg ::
+ ___builtin_va_start :: ___builtin_membar :: ___builtin_annot_intval ::
+ ___builtin_annot :: ___builtin_sel :: ___builtin_memcpy_aligned ::
+ ___builtin_sqrt :: ___builtin_fsqrt :: ___builtin_fabsf ::
+ ___builtin_fabs :: ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz ::
+ ___builtin_clzll :: ___builtin_clzl :: ___builtin_clz ::
+ ___builtin_bswap16 :: ___builtin_bswap32 :: ___builtin_bswap ::
+ ___builtin_bswap64 :: ___builtin_ais_annot :: ___compcert_i64_umulh ::
+ ___compcert_i64_smulh :: ___compcert_i64_sar :: ___compcert_i64_shr ::
+ ___compcert_i64_shl :: ___compcert_i64_umod :: ___compcert_i64_smod ::
+ ___compcert_i64_udiv :: ___compcert_i64_sdiv :: ___compcert_i64_utof ::
+ ___compcert_i64_stof :: ___compcert_i64_utod :: ___compcert_i64_stod ::
+ ___compcert_i64_dtou :: ___compcert_i64_dtos :: ___compcert_va_composite ::
  ___compcert_va_float64 :: ___compcert_va_int64 :: ___compcert_va_int32 ::
  nil).
 

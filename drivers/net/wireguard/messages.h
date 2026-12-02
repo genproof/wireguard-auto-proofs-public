@@ -37,21 +37,21 @@ enum counter_values {
 	COUNTER_WINDOW_SIZE = COUNTER_BITS_TOTAL - COUNTER_REDUNDANT_BITS
 };
 
-enum limits {
-	REKEY_AFTER_MESSAGES = 1ULL << 60,
-	REJECT_AFTER_MESSAGES = U64_MAX - COUNTER_WINDOW_SIZE - 1,
-	REKEY_TIMEOUT = 5,
-	REKEY_TIMEOUT_JITTER_MAX_JIFFIES = HZ / 3,
-	REKEY_AFTER_TIME = 120,
-	REJECT_AFTER_TIME = 180,
-	INITIATIONS_PER_SECOND = 50,
-	MAX_PEERS_PER_DEVICE = 1U << 20,
-	KEEPALIVE_TIMEOUT = 10,
-	MAX_TIMER_HANDSHAKES = 90 / REKEY_TIMEOUT,
-	MAX_QUEUED_INCOMING_HANDSHAKES = 4096, /* TODO: replace this with DQL */
-	MAX_STAGED_PACKETS = 128,
-	MAX_QUEUED_PACKETS = 1024 /* TODO: replace this with DQL */
-};
+/* QUICKPROOF P18: was `enum limits`: these constants have type unsigned long in gcc, and CompCert gives an enumerator
+ * type int and truncates it */
+#define REKEY_AFTER_MESSAGES ((unsigned long)(1ULL << 60))
+#define REJECT_AFTER_MESSAGES ((unsigned long)(U64_MAX - COUNTER_WINDOW_SIZE - 1))
+#define REKEY_TIMEOUT ((unsigned long)(5))
+#define REKEY_TIMEOUT_JITTER_MAX_JIFFIES ((unsigned long)(HZ / 3))
+#define REKEY_AFTER_TIME ((unsigned long)(120))
+#define REJECT_AFTER_TIME ((unsigned long)(180))
+#define INITIATIONS_PER_SECOND ((unsigned long)(50))
+#define MAX_PEERS_PER_DEVICE ((unsigned long)(1U << 20))
+#define KEEPALIVE_TIMEOUT ((unsigned long)(10))
+#define MAX_TIMER_HANDSHAKES ((unsigned long)(90 / REKEY_TIMEOUT))
+#define MAX_QUEUED_INCOMING_HANDSHAKES ((unsigned long)(4096))
+#define MAX_STAGED_PACKETS ((unsigned long)(128))
+#define MAX_QUEUED_PACKETS ((unsigned long)(1024))
 
 enum message_type {
 	MESSAGE_INVALID = 0,

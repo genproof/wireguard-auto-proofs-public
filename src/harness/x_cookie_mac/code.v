@@ -364,6 +364,7 @@ Definition _wg_shim_peer_released : ident := $"wg_shim_peer_released".
 Definition _wg_shim_random_log : ident := $"wg_shim_random_log".
 Definition _wg_shim_ratelimit_allow : ident := $"wg_shim_ratelimit_allow".
 Definition _wg_shim_refcount_warn : ident := $"wg_shim_refcount_warn".
+Definition _wg_shim_warn : ident := $"wg_shim_warn".
 Definition _x : ident := $"x".
 Definition _t'1 : ident := 128%positive.
 Definition _t'10 : ident := 137%positive.
@@ -722,7 +723,11 @@ Definition f_blake2s := {|
                (_t'3, tint) :: (_t'2, tint) :: (_t'1, tint) :: nil);
   fn_body :=
 (Ssequence
-  (Sset _t'1 (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Sset _t'1 (Econst_int (Int.repr 0) tint))
+    (Sifthenelse (Etempvar _t'1 tint)
+      (Scall None (Evar _wg_shim_warn (Tfunction nil tint cc_default)) nil)
+      Sskip))
   (Ssequence
     (Scall None
       (Evar ___blake2s_init (Tfunction
@@ -8736,11 +8741,6 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "nondet_size"
                    (mksignature nil AST.Xlong cc_default)) nil tulong
      cc_default)) ::
- (_nondet_bytes,
-   Gfun(External (EF_external "nondet_bytes"
-                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
-                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
-     cc_default)) ::
  (_memcpy,
    Gfun(External (EF_external "memcpy"
                    (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil)
@@ -8760,6 +8760,15 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "quickproof_free"
                    (mksignature (AST.Xptr :: nil) AST.Xvoid cc_default))
      ((tptr tvoid) :: nil) tvoid cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
+ (_wg_shim_warn,
+   Gfun(External (EF_external "wg_shim_warn"
+                   (mksignature nil AST.Xint cc_default)) nil tint
+     cc_default)) ::
  (_quickproof_swab16, Gfun(Internal f_quickproof_swab16)) ::
  (_curve25519_generic,
    Gfun(External (EF_external "curve25519_generic"
@@ -8898,27 +8907,27 @@ Definition public_idents : list ident :=
  _wg_cookie_checker_precompute_device_keys :: _wg_cookie_checker_init ::
  _wg_noise_set_static_identity_private_key :: _wg_noise_handshake_init ::
  _wg_noise_init :: _wg_shim_refcount_warn :: _wg_index_hashtable_insert ::
- _blake2s_final :: _blake2s_update :: _curve25519_generic ::
- _quickproof_free :: _quickproof_malloc :: _memset :: _memcpy ::
- _nondet_bytes :: _nondet_size :: _nondet_u32 :: _nondet_u8 ::
- ___builtin_debug :: ___builtin_write32_reversed ::
- ___builtin_write16_reversed :: ___builtin_read32_reversed ::
- ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::
- ___builtin_fmsub :: ___builtin_fmadd :: ___builtin_fmin ::
- ___builtin_fmax :: ___builtin_expect :: ___builtin_unreachable ::
- ___builtin_va_end :: ___builtin_va_copy :: ___builtin_va_arg ::
- ___builtin_va_start :: ___builtin_membar :: ___builtin_annot_intval ::
- ___builtin_annot :: ___builtin_sel :: ___builtin_memcpy_aligned ::
- ___builtin_sqrt :: ___builtin_fsqrt :: ___builtin_fabsf ::
- ___builtin_fabs :: ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz ::
- ___builtin_clzll :: ___builtin_clzl :: ___builtin_clz ::
- ___builtin_bswap16 :: ___builtin_bswap32 :: ___builtin_bswap ::
- ___builtin_bswap64 :: ___builtin_ais_annot :: ___compcert_i64_umulh ::
- ___compcert_i64_smulh :: ___compcert_i64_sar :: ___compcert_i64_shr ::
- ___compcert_i64_shl :: ___compcert_i64_umod :: ___compcert_i64_smod ::
- ___compcert_i64_udiv :: ___compcert_i64_sdiv :: ___compcert_i64_utof ::
- ___compcert_i64_stof :: ___compcert_i64_utod :: ___compcert_i64_stod ::
- ___compcert_i64_dtou :: ___compcert_i64_dtos :: ___compcert_va_composite ::
+ _blake2s_final :: _blake2s_update :: _curve25519_generic :: _wg_shim_warn ::
+ _nondet_bytes :: _quickproof_free :: _quickproof_malloc :: _memset ::
+ _memcpy :: _nondet_size :: _nondet_u32 :: _nondet_u8 :: ___builtin_debug ::
+ ___builtin_write32_reversed :: ___builtin_write16_reversed ::
+ ___builtin_read32_reversed :: ___builtin_read16_reversed ::
+ ___builtin_fnmsub :: ___builtin_fnmadd :: ___builtin_fmsub ::
+ ___builtin_fmadd :: ___builtin_fmin :: ___builtin_fmax ::
+ ___builtin_expect :: ___builtin_unreachable :: ___builtin_va_end ::
+ ___builtin_va_copy :: ___builtin_va_arg :: ___builtin_va_start ::
+ ___builtin_membar :: ___builtin_annot_intval :: ___builtin_annot ::
+ ___builtin_sel :: ___builtin_memcpy_aligned :: ___builtin_sqrt ::
+ ___builtin_fsqrt :: ___builtin_fabsf :: ___builtin_fabs ::
+ ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz :: ___builtin_clzll ::
+ ___builtin_clzl :: ___builtin_clz :: ___builtin_bswap16 ::
+ ___builtin_bswap32 :: ___builtin_bswap :: ___builtin_bswap64 ::
+ ___builtin_ais_annot :: ___compcert_i64_umulh :: ___compcert_i64_smulh ::
+ ___compcert_i64_sar :: ___compcert_i64_shr :: ___compcert_i64_shl ::
+ ___compcert_i64_umod :: ___compcert_i64_smod :: ___compcert_i64_udiv ::
+ ___compcert_i64_sdiv :: ___compcert_i64_utof :: ___compcert_i64_stof ::
+ ___compcert_i64_utod :: ___compcert_i64_stod :: ___compcert_i64_dtou ::
+ ___compcert_i64_dtos :: ___compcert_va_composite ::
  ___compcert_va_float64 :: ___compcert_va_int64 :: ___compcert_va_int32 ::
  nil).
 

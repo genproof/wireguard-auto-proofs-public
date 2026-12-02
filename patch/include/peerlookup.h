@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * QUICKPROOF S14/S15 SHIM for drivers/net/wireguard/peerlookup.h: the two lookup tables of a device, as linked lists.
+ * QUICKPROOF SHIM for drivers/net/wireguard/peerlookup.h: the two lookup tables of a device, as linked lists.
  *
  * Upstream: hash tables (2^13 index buckets, 2^11 siphash-keyed public-key buckets) with RCU.  Here:
  *   - the index table is a singly linked list of entries; wg_index_hashtable_insert/replace/remove/lookup have

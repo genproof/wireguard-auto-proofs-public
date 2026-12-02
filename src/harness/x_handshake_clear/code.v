@@ -6489,11 +6489,6 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "nondet_size"
                    (mksignature nil AST.Xlong cc_default)) nil tulong
      cc_default)) ::
- (_nondet_bytes,
-   Gfun(External (EF_external "nondet_bytes"
-                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
-                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
-     cc_default)) ::
  (_quickproof_malloc,
    Gfun(External (EF_external "quickproof_malloc"
                    (mksignature (AST.Xlong :: nil) AST.Xptr cc_default))
@@ -6502,6 +6497,11 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "quickproof_free"
                    (mksignature (AST.Xptr :: nil) AST.Xvoid cc_default))
      ((tptr tvoid) :: nil) tvoid cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
  (_wg_index_hashtable_insert,
    Gfun(External (EF_external "wg_index_hashtable_insert"
                    (mksignature (AST.Xptr :: AST.Xptr :: nil) AST.Xint
@@ -6600,8 +6600,8 @@ Definition public_idents : list ident :=
  _wg_cookie_checker_precompute_device_keys :: _wg_cookie_checker_init ::
  _wg_noise_set_static_identity_private_key :: _wg_noise_handshake_clear ::
  _wg_noise_handshake_init :: _wg_shim_refcount_warn ::
- _wg_index_hashtable_insert :: _quickproof_free :: _quickproof_malloc ::
- _nondet_bytes :: _nondet_size :: _nondet_u32 :: _nondet_u8 ::
+ _wg_index_hashtable_insert :: _nondet_bytes :: _quickproof_free ::
+ _quickproof_malloc :: _nondet_size :: _nondet_u32 :: _nondet_u8 ::
  ___builtin_debug :: ___builtin_write32_reversed ::
  ___builtin_write16_reversed :: ___builtin_read32_reversed ::
  ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::

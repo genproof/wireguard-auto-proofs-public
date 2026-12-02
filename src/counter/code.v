@@ -185,13 +185,31 @@ Definition f_counter_validate := {|
                   (Etempvar _counter (tptr (Tstruct _noise_replay_counter noattr)))
                   (Tstruct _noise_replay_counter noattr)) _counter tulong))
             (Sifthenelse (Ebinop Oge (Etempvar _t'9 tulong)
-                           (Ebinop Oadd (Econst_int (Int.repr (-8130)) tint)
-                             (Econst_int (Int.repr 1) tint) tint) tint)
+                           (Ebinop Oadd
+                             (Ecast
+                               (Ebinop Osub
+                                 (Ebinop Osub
+                                   (Ecast
+                                     (Eunop Onotint
+                                       (Econst_long (Int64.repr 0) tulong)
+                                       tulong) tulong)
+                                   (Econst_int (Int.repr 8128) tint) tulong)
+                                 (Econst_int (Int.repr 1) tint) tulong)
+                               tulong) (Econst_int (Int.repr 1) tint) tulong)
+                           tint)
               (Sset _t'1 (Econst_int (Int.repr 1) tint))
               (Sset _t'1
                 (Ecast
                   (Ebinop Oge (Etempvar _their_counter tulong)
-                    (Econst_int (Int.repr (-8130)) tint) tint) tbool))))
+                    (Ecast
+                      (Ebinop Osub
+                        (Ebinop Osub
+                          (Ecast
+                            (Eunop Onotint
+                              (Econst_long (Int64.repr 0) tulong) tulong)
+                            tulong) (Econst_int (Int.repr 8128) tint) tulong)
+                        (Econst_int (Int.repr 1) tint) tulong) tulong) tint)
+                  tbool))))
           (Sifthenelse (Etempvar _t'1 tint) Sbreak Sskip))
         (Ssequence
           (Sset _their_counter

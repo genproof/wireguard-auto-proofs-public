@@ -65,11 +65,6 @@ Proof. vm_compute. reflexivity. Qed.
 (* ---------------------------------------------------------------------- *)
 (* THE THEOREM.                                                            *)
 (* ---------------------------------------------------------------------- *)
-(* Generated here as `Theorem ae_roundtrip : harness_safe whole_prog.`, it is
-   stated and proved (Qed) in src/contracts/laws.v, on this file's
-   whole_prog:
-     Theorem ae_roundtrip :
-       harness_safe WgNoise.contracts.ae_roundtrip.whole_prog.
-   It cannot be proved here: the proof Requires this file for whole_prog.
-   `qp verify` checks its elaborated statement and whole_prog against the
-   contract commit. *)
+Theorem ae_roundtrip : harness_safe whole_prog.
+Proof.
+Admitted.

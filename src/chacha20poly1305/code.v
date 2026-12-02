@@ -22,8 +22,11 @@ End Info.
 Definition __anon_ef6b4645c220 : ident := $"_anon_ef6b4645c220".
 Definition __anon_43224dacc2cf : ident := $"_anon_43224dacc2cf".
 Definition __anon_472b2db33f49 : ident := $"_anon_472b2db33f49".
-Definition __502 : ident := $"_502".
-Definition __540 : ident := $"_540".
+Definition __509 : ident := $"_509".
+Definition __547 : ident := $"_547".
+Definition __591 : ident := $"_591".
+Definition __592 : ident := $"_592".
+Definition __593 : ident := $"_593".
 Definition ___builtin_ais_annot : ident := $"__builtin_ais_annot".
 Definition ___builtin_annot : ident := $"__builtin_annot".
 Definition ___builtin_annot_intval : ident := $"__builtin_annot_intval".
@@ -83,29 +86,46 @@ Definition ___compcert_va_float64 : ident := $"__compcert_va_float64".
 Definition ___compcert_va_int32 : ident := $"__compcert_va_int32".
 Definition ___compcert_va_int64 : ident := $"__compcert_va_int64".
 Definition ___crypto_memneq : ident := $"__crypto_memneq".
+Definition ___crypto_xor : ident := $"__crypto_xor".
+Definition ___flags : ident := $"__flags".
+Definition ___nents : ident := $"__nents".
+Definition ___offset : ident := $"__offset".
+Definition ___pg_advance : ident := $"__pg_advance".
+Definition ___remaining : ident := $"__remaining".
 Definition _a : ident := $"a".
 Definition _ad : ident := $"ad".
 Definition _ad_len : ident := $"ad_len".
+Definition _addr : ident := $"addr".
 Definition _b : ident := $"b".
 Definition _block0 : ident := $"block0".
 Definition _buf : ident := $"buf".
 Definition _buflen : ident := $"buflen".
 Definition _bytes : ident := $"bytes".
 Definition _chacha20_crypt : ident := $"chacha20_crypt".
+Definition _chacha20poly1305_crypt_sg_inplace : ident := $"chacha20poly1305_crypt_sg_inplace".
 Definition _chacha20poly1305_decrypt : ident := $"chacha20poly1305_decrypt".
+Definition _chacha20poly1305_decrypt_sg_inplace : ident := $"chacha20poly1305_decrypt_sg_inplace".
 Definition _chacha20poly1305_encrypt : ident := $"chacha20poly1305_encrypt".
+Definition _chacha20poly1305_encrypt_sg_inplace : ident := $"chacha20poly1305_encrypt_sg_inplace".
 Definition _chacha_crypt : ident := $"chacha_crypt".
 Definition _chacha_init : ident := $"chacha_init".
 Definition _chacha_init_consts : ident := $"chacha_init_consts".
 Definition _chacha_load_key : ident := $"chacha_load_key".
 Definition _chacha_state : ident := $"chacha_state".
 Definition _chacha_state__1 : ident := $"chacha_state__1".
+Definition _chacha_stream : ident := $"chacha_stream".
 Definition _chacha_zeroize_state : ident := $"chacha_zeroize_state".
+Definition _chain : ident := $"chain".
+Definition _consumed : ident := $"consumed".
 Definition _core_r : ident := $"core_r".
 Definition _count : ident := $"count".
 Definition _crypto_memneq : ident := $"crypto_memneq".
+Definition _crypto_xor : ident := $"crypto_xor".
 Definition _dst : ident := $"dst".
 Definition _dst_len : ident := $"dst_len".
+Definition _encrypt : ident := $"encrypt".
+Definition _end : ident := $"end".
+Definition _flags : ident := $"flags".
 Definition _get_unaligned_le32 : ident := $"get_unaligned_le32".
 Definition _h : ident := $"h".
 Definition _h64 : ident := $"h64".
@@ -114,14 +134,25 @@ Definition _in : ident := $"in".
 Definition _iv : ident := $"iv".
 Definition _k : ident := $"k".
 Definition _key : ident := $"key".
+Definition _l : ident := $"l".
+Definition _l__1 : ident := $"l__1".
+Definition _length : ident := $"length".
+Definition _lens : ident := $"lens".
+Definition _mac : ident := $"mac".
 Definition _main : ident := $"main".
 Definition _memcpy : ident := $"memcpy".
 Definition _memset : ident := $"memset".
 Definition _memzero_explicit : ident := $"memzero_explicit".
+Definition _miter : ident := $"miter".
 Definition _nonce : ident := $"nonce".
+Definition _nondet_bytes : ident := $"nondet_bytes".
+Definition _offset : ident := $"offset".
 Definition _opaque_r : ident := $"opaque_r".
 Definition _p : ident := $"p".
 Definition _pad0 : ident := $"pad0".
+Definition _page : ident := $"page".
+Definition _partial : ident := $"partial".
+Definition _piter : ident := $"piter".
 Definition _poly1305_block_state : ident := $"poly1305_block_state".
 Definition _poly1305_core_key : ident := $"poly1305_core_key".
 Definition _poly1305_desc_ctx : ident := $"poly1305_desc_ctx".
@@ -139,11 +170,23 @@ Definition _r : ident := $"r".
 Definition _r64 : ident := $"r64".
 Definition _ret : ident := $"ret".
 Definition _s : ident := $"s".
+Definition _scatterlist : ident := $"scatterlist".
+Definition _sg : ident := $"sg".
+Definition _sg_copy_buffer : ident := $"sg_copy_buffer".
+Definition _sg_mapping_iter : ident := $"sg_mapping_iter".
+Definition _sg_miter_next : ident := $"sg_miter_next".
+Definition _sg_miter_start : ident := $"sg_miter_start".
+Definition _sg_miter_stop : ident := $"sg_miter_stop".
+Definition _sg_nents : ident := $"sg_nents".
+Definition _sg_page_iter : ident := $"sg_page_iter".
+Definition _sg_pgoffset : ident := $"sg_pgoffset".
 Definition _size : ident := $"size".
+Definition _sl : ident := $"sl".
 Definition _src : ident := $"src".
 Definition _src_len : ident := $"src_len".
 Definition _state : ident := $"state".
 Definition _v : ident := $"v".
+Definition _wg_shim_warn : ident := $"wg_shim_warn".
 Definition _x : ident := $"x".
 Definition _xchacha20poly1305_decrypt : ident := $"xchacha20poly1305_decrypt".
 Definition _xchacha20poly1305_encrypt : ident := $"xchacha20poly1305_encrypt".
@@ -152,7 +195,18 @@ Definition _t'1 : ident := 128%positive.
 Definition _t'10 : ident := 137%positive.
 Definition _t'11 : ident := 138%positive.
 Definition _t'12 : ident := 139%positive.
+Definition _t'13 : ident := 140%positive.
+Definition _t'14 : ident := 141%positive.
+Definition _t'15 : ident := 142%positive.
+Definition _t'16 : ident := 143%positive.
+Definition _t'17 : ident := 144%positive.
+Definition _t'18 : ident := 145%positive.
+Definition _t'19 : ident := 146%positive.
 Definition _t'2 : ident := 129%positive.
+Definition _t'20 : ident := 147%positive.
+Definition _t'21 : ident := 148%positive.
+Definition _t'22 : ident := 149%positive.
+Definition _t'23 : ident := 150%positive.
 Definition _t'3 : ident := 130%positive.
 Definition _t'4 : ident := 131%positive.
 Definition _t'5 : ident := 132%positive.
@@ -168,11 +222,17 @@ Definition f_memzero_explicit := {|
   fn_vars := nil;
   fn_temps := nil;
   fn_body :=
-(Scall None
-  (Evar _memset (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
-                  (tptr tvoid) cc_default))
-  ((Etempvar _s (tptr tvoid)) :: (Econst_int (Int.repr 0) tint) ::
-   (Etempvar _count tulong) :: nil))
+(Ssequence
+  (Scall None
+    (Evar _memset (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
+                    (tptr tvoid) cc_default))
+    ((Etempvar _s (tptr tvoid)) :: (Econst_int (Int.repr 0) tint) ::
+     (Etempvar _count tulong) :: nil))
+  (Scall None
+    (Evar _nondet_bytes (Tfunction ((tptr tuchar) :: tulong :: nil) tvoid
+                          cc_default))
+    ((Ecast (Etempvar _s (tptr tvoid)) (tptr tuchar)) ::
+     (Econst_int (Int.repr 0) tint) :: nil)))
 |}.
 
 Definition f_get_unaligned_le32 := {|
@@ -601,6 +661,22 @@ Definition f_crypto_memneq := {|
   (Sreturn (Some (Etempvar _t'2 tint))))
 |}.
 
+Definition f_crypto_xor := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_dst, (tptr tuchar)) :: (_src, (tptr tuchar)) ::
+                (_size, tuint) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Scall None
+  (Evar ___crypto_xor (Tfunction
+                        ((tptr tuchar) :: (tptr tuchar) :: (tptr tuchar) ::
+                         tuint :: nil) tvoid cc_default))
+  ((Etempvar _dst (tptr tuchar)) :: (Etempvar _dst (tptr tuchar)) ::
+   (Etempvar _src (tptr tuchar)) :: (Etempvar _size tuint) :: nil))
+|}.
+
 Definition f_chacha_load_key := {|
   fn_return := tvoid;
   fn_callconv := cc_default;
@@ -787,7 +863,7 @@ Definition f___chacha20poly1305_encrypt := {|
                 (_chacha_state__1, (tptr (Tstruct _chacha_state noattr))) ::
                 nil);
   fn_vars := ((_poly1305_state__1, (Tstruct _poly1305_desc_ctx noattr)) ::
-              (_b, (Tstruct __502 noattr)) :: nil);
+              (_b, (Tstruct __509 noattr)) :: nil);
   fn_temps := ((_pad0, (tptr tuchar)) :: nil);
   fn_body :=
 (Ssequence
@@ -799,7 +875,7 @@ Definition f___chacha20poly1305_encrypt := {|
                                (tptr tuchar) :: (tptr tuchar) :: tulong ::
                                nil) tvoid cc_default))
       ((Etempvar _chacha_state__1 (tptr (Tstruct _chacha_state noattr))) ::
-       (Efield (Evar _b (Tstruct __502 noattr)) _block0 (tarray tuchar 32)) ::
+       (Efield (Evar _b (Tstruct __509 noattr)) _block0 (tarray tuchar 32)) ::
        (Etempvar _pad0 (tptr tuchar)) ::
        (Esizeof (tarray tuchar 32) tulong) :: nil))
     (Ssequence
@@ -810,7 +886,7 @@ Definition f___chacha20poly1305_encrypt := {|
         ((Eaddrof
            (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
            (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
-         (Efield (Evar _b (Tstruct __502 noattr)) _block0 (tarray tuchar 32)) ::
+         (Efield (Evar _b (Tstruct __509 noattr)) _block0 (tarray tuchar 32)) ::
          nil))
       (Ssequence
         (Scall None
@@ -882,7 +958,7 @@ Definition f___chacha20poly1305_encrypt := {|
                                                 (tulong :: (tptr tvoid) ::
                                                  nil) tvoid cc_default))
                     ((Etempvar _ad_len tulong) ::
-                     (Efield (Evar _b (Tstruct __502 noattr)) _block0
+                     (Efield (Evar _b (Tstruct __509 noattr)) _block0
                        (tarray tuchar 32)) :: nil))
                   (Ssequence
                     (Scall None
@@ -891,7 +967,7 @@ Definition f___chacha20poly1305_encrypt := {|
                                                    nil) tvoid cc_default))
                       ((Etempvar _src_len tulong) ::
                        (Ebinop Oadd
-                         (Efield (Evar _b (Tstruct __502 noattr)) _block0
+                         (Efield (Evar _b (Tstruct __509 noattr)) _block0
                            (tarray tuchar 32)) (Econst_int (Int.repr 8) tint)
                          (tptr tuchar)) :: nil))
                     (Ssequence
@@ -903,7 +979,7 @@ Definition f___chacha20poly1305_encrypt := {|
                         ((Eaddrof
                            (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
                            (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
-                         (Efield (Evar _b (Tstruct __502 noattr)) _block0
+                         (Efield (Evar _b (Tstruct __509 noattr)) _block0
                            (tarray tuchar 32)) ::
                          (Econst_int (Int.repr 16) tint) :: nil))
                       (Ssequence
@@ -931,9 +1007,9 @@ Definition f___chacha20poly1305_encrypt := {|
                                                       ((tptr tvoid) ::
                                                        tulong :: nil) tvoid
                                                       cc_default))
-                            ((Eaddrof (Evar _b (Tstruct __502 noattr))
-                               (tptr (Tstruct __502 noattr))) ::
-                             (Esizeof (Tstruct __502 noattr) tulong) :: nil)))))))))))))))
+                            ((Eaddrof (Evar _b (Tstruct __509 noattr))
+                               (tptr (Tstruct __509 noattr))) ::
+                             (Esizeof (Tstruct __509 noattr) tulong) :: nil)))))))))))))))
 |}.
 
 Definition f_chacha20poly1305_encrypt := {|
@@ -1044,7 +1120,7 @@ Definition f___chacha20poly1305_decrypt := {|
                 (_chacha_state__1, (tptr (Tstruct _chacha_state noattr))) ::
                 nil);
   fn_vars := ((_poly1305_state__1, (Tstruct _poly1305_desc_ctx noattr)) ::
-              (_b, (Tstruct __540 noattr)) :: nil);
+              (_b, (Tstruct __547 noattr)) :: nil);
   fn_temps := ((_pad0, (tptr tuchar)) :: (_dst_len, tulong) ::
                (_ret, tint) :: (_t'1, tint) :: nil);
   fn_body :=
@@ -1062,7 +1138,7 @@ Definition f___chacha20poly1305_decrypt := {|
                                  (tptr tuchar) :: (tptr tuchar) :: tulong ::
                                  nil) tvoid cc_default))
         ((Etempvar _chacha_state__1 (tptr (Tstruct _chacha_state noattr))) ::
-         (Efield (Evar _b (Tstruct __540 noattr)) _block0 (tarray tuchar 32)) ::
+         (Efield (Evar _b (Tstruct __547 noattr)) _block0 (tarray tuchar 32)) ::
          (Etempvar _pad0 (tptr tuchar)) ::
          (Esizeof (tarray tuchar 32) tulong) :: nil))
       (Ssequence
@@ -1073,7 +1149,7 @@ Definition f___chacha20poly1305_decrypt := {|
           ((Eaddrof
              (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
              (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
-           (Efield (Evar _b (Tstruct __540 noattr)) _block0
+           (Efield (Evar _b (Tstruct __547 noattr)) _block0
              (tarray tuchar 32)) :: nil))
         (Ssequence
           (Scall None
@@ -1140,7 +1216,7 @@ Definition f___chacha20poly1305_decrypt := {|
                                                   (tulong :: (tptr tvoid) ::
                                                    nil) tvoid cc_default))
                       ((Etempvar _ad_len tulong) ::
-                       (Efield (Evar _b (Tstruct __540 noattr)) _block0
+                       (Efield (Evar _b (Tstruct __547 noattr)) _block0
                          (tarray tuchar 32)) :: nil))
                     (Ssequence
                       (Scall None
@@ -1150,7 +1226,7 @@ Definition f___chacha20poly1305_decrypt := {|
                                                     tvoid cc_default))
                         ((Etempvar _dst_len tulong) ::
                          (Ebinop Oadd
-                           (Efield (Evar _b (Tstruct __540 noattr)) _block0
+                           (Efield (Evar _b (Tstruct __547 noattr)) _block0
                              (tarray tuchar 32))
                            (Econst_int (Int.repr 8) tint) (tptr tuchar)) ::
                          nil))
@@ -1164,7 +1240,7 @@ Definition f___chacha20poly1305_decrypt := {|
                           ((Eaddrof
                              (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
                              (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
-                           (Efield (Evar _b (Tstruct __540 noattr)) _block0
+                           (Efield (Evar _b (Tstruct __547 noattr)) _block0
                              (tarray tuchar 32)) ::
                            (Econst_int (Int.repr 16) tint) :: nil))
                         (Ssequence
@@ -1176,7 +1252,7 @@ Definition f___chacha20poly1305_decrypt := {|
                             ((Eaddrof
                                (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
                                (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
-                             (Efield (Evar _b (Tstruct __540 noattr)) _block0
+                             (Efield (Evar _b (Tstruct __547 noattr)) _block0
                                (tarray tuchar 32)) :: nil))
                           (Ssequence
                             (Ssequence
@@ -1186,7 +1262,7 @@ Definition f___chacha20poly1305_decrypt := {|
                                                         (tptr tvoid) ::
                                                         tulong :: nil) tint
                                                        cc_default))
-                                ((Efield (Evar _b (Tstruct __540 noattr))
+                                ((Efield (Evar _b (Tstruct __547 noattr))
                                    _block0 (tarray tuchar 32)) ::
                                  (Ebinop Oadd (Etempvar _src (tptr tuchar))
                                    (Etempvar _dst_len tulong) (tptr tuchar)) ::
@@ -1213,9 +1289,9 @@ Definition f___chacha20poly1305_decrypt := {|
                                                             ((tptr tvoid) ::
                                                              tulong :: nil)
                                                             tvoid cc_default))
-                                  ((Eaddrof (Evar _b (Tstruct __540 noattr))
-                                     (tptr (Tstruct __540 noattr))) ::
-                                   (Esizeof (Tstruct __540 noattr) tulong) ::
+                                  ((Eaddrof (Evar _b (Tstruct __547 noattr))
+                                     (tptr (Tstruct __547 noattr))) ::
+                                   (Esizeof (Tstruct __547 noattr) tulong) ::
                                    nil))
                                 (Sreturn (Some (Eunop Onotbool
                                                  (Etempvar _ret tint) tint)))))))))))))))))))
@@ -1336,8 +1412,876 @@ Definition f_xchacha20poly1305_decrypt := {|
     (Sreturn (Some (Etempvar _t'1 tbool)))))
 |}.
 
+Definition f_chacha20poly1305_crypt_sg_inplace := {|
+  fn_return := tbool;
+  fn_callconv := cc_default;
+  fn_params := ((_src, (tptr (Tstruct _scatterlist noattr))) ::
+                (_src_len, tulong) :: (_ad, (tptr tuchar)) ::
+                (_ad_len, tulong) :: (_nonce, tulong) ::
+                (_key, (tptr tuchar)) :: (_encrypt, tint) :: nil);
+  fn_vars := ((_poly1305_state__1, (Tstruct _poly1305_desc_ctx noattr)) ::
+              (_chacha_state__1, (Tstruct _chacha_state noattr)) ::
+              (_miter, (Tstruct _sg_mapping_iter noattr)) ::
+              (_b, (Tunion __591 noattr)) :: nil);
+  fn_temps := ((_pad0, (tptr tuchar)) :: (_partial, tulong) ::
+               (_flags, tuint) :: (_ret, tbool) :: (_sl, tint) ::
+               (_addr, (tptr tuchar)) :: (_length, tulong) :: (_l, tulong) ::
+               (_l__1, tulong) :: (_t'13, tint) :: (_t'12, tint) ::
+               (_t'11, tint) :: (_t'10, tint) :: (_t'9, tulong) ::
+               (_t'8, tint) :: (_t'7, tulong) :: (_t'6, tulong) ::
+               (_t'5, tbool) :: (_t'4, tint) :: (_t'3, tint) ::
+               (_t'2, tint) :: (_t'1, tint) :: (_t'23, tulong) ::
+               (_t'22, tulong) :: (_t'21, tulong) :: (_t'20, tulong) ::
+               (_t'19, (tptr tuchar)) :: (_t'18, tulong) ::
+               (_t'17, tulong) :: (_t'16, (tptr tuchar)) ::
+               (_t'15, tulong) :: (_t'14, (tptr tuchar)) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _pad0 (Evar _quickproof_zero_page (tarray tuchar 64)))
+  (Ssequence
+    (Sset _partial (Ecast (Econst_int (Int.repr 0) tint) tulong))
+    (Ssequence
+      (Sset _ret (Ecast (Econst_int (Int.repr 1) tint) tbool))
+      (Ssequence
+        (Ssequence
+          (Sifthenelse (Ebinop Ogt (Etempvar _src_len tulong)
+                         (Econst_int (Int.repr 2147483647) tint) tint)
+            (Ssequence
+              (Scall (Some _t'2)
+                (Evar _wg_shim_warn (Tfunction nil tint cc_default)) nil)
+              (Sset _t'1 (Ecast (Etempvar _t'2 tint) tint)))
+            (Sset _t'1 (Ecast (Econst_int (Int.repr 0) tint) tint)))
+          (Sifthenelse (Etempvar _t'1 tint)
+            (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+            Sskip))
+        (Ssequence
+          (Scall None
+            (Evar _chacha_load_key (Tfunction
+                                     ((tptr tuint) :: (tptr tuchar) :: nil)
+                                     tvoid cc_default))
+            ((Efield
+               (Efield (Evar _b (Tunion __591 noattr))
+                 18727075383868559167%positive (Tstruct __592 noattr)) _k
+               (tarray tuint 8)) :: (Etempvar _key (tptr tuchar)) :: nil))
+          (Ssequence
+            (Sassign
+              (Ederef
+                (Ebinop Oadd
+                  (Efield
+                    (Efield (Evar _b (Tunion __591 noattr))
+                      18727075383868559167%positive (Tstruct __592 noattr))
+                    _iv (tarray tulong 2)) (Econst_int (Int.repr 0) tint)
+                  (tptr tulong)) tulong) (Econst_int (Int.repr 0) tint))
+            (Ssequence
+              (Sassign
+                (Ederef
+                  (Ebinop Oadd
+                    (Efield
+                      (Efield (Evar _b (Tunion __591 noattr))
+                        18727075383868559167%positive (Tstruct __592 noattr))
+                      _iv (tarray tulong 2)) (Econst_int (Int.repr 1) tint)
+                    (tptr tulong)) tulong)
+                (Ecast (Etempvar _nonce tulong) tulong))
+              (Ssequence
+                (Scall None
+                  (Evar _chacha_init (Tfunction
+                                       ((tptr (Tstruct _chacha_state noattr)) ::
+                                        (tptr tuint) :: (tptr tuchar) :: nil)
+                                       tvoid cc_default))
+                  ((Eaddrof
+                     (Evar _chacha_state__1 (Tstruct _chacha_state noattr))
+                     (tptr (Tstruct _chacha_state noattr))) ::
+                   (Efield
+                     (Efield (Evar _b (Tunion __591 noattr))
+                       18727075383868559167%positive (Tstruct __592 noattr))
+                     _k (tarray tuint 8)) ::
+                   (Ecast
+                     (Efield
+                       (Efield (Evar _b (Tunion __591 noattr))
+                         18727075383868559167%positive
+                         (Tstruct __592 noattr)) _iv (tarray tulong 2))
+                     (tptr tuchar)) :: nil))
+                (Ssequence
+                  (Scall None
+                    (Evar _chacha20_crypt (Tfunction
+                                            ((tptr (Tstruct _chacha_state noattr)) ::
+                                             (tptr tuchar) ::
+                                             (tptr tuchar) :: tulong :: nil)
+                                            tvoid cc_default))
+                    ((Eaddrof
+                       (Evar _chacha_state__1 (Tstruct _chacha_state noattr))
+                       (tptr (Tstruct _chacha_state noattr))) ::
+                     (Efield (Evar _b (Tunion __591 noattr)) _block0
+                       (tarray tuchar 32)) ::
+                     (Etempvar _pad0 (tptr tuchar)) ::
+                     (Esizeof (tarray tuchar 32) tulong) :: nil))
+                  (Ssequence
+                    (Scall None
+                      (Evar _poly1305_init (Tfunction
+                                             ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                              (tptr tuchar) :: nil) tvoid
+                                             cc_default))
+                      ((Eaddrof
+                         (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                         (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                       (Efield (Evar _b (Tunion __591 noattr)) _block0
+                         (tarray tuchar 32)) :: nil))
+                    (Ssequence
+                      (Sifthenelse (Etempvar _ad_len tulong)
+                        (Ssequence
+                          (Scall None
+                            (Evar _poly1305_update (Tfunction
+                                                     ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                                      (tptr tuchar) ::
+                                                      tulong :: nil) tvoid
+                                                     cc_default))
+                            ((Eaddrof
+                               (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                               (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                             (Etempvar _ad (tptr tuchar)) ::
+                             (Etempvar _ad_len tulong) :: nil))
+                          (Sifthenelse (Ebinop Oand (Etempvar _ad_len tulong)
+                                         (Econst_int (Int.repr 15) tint)
+                                         tulong)
+                            (Scall None
+                              (Evar _poly1305_update (Tfunction
+                                                       ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                                        (tptr tuchar) ::
+                                                        tulong :: nil) tvoid
+                                                       cc_default))
+                              ((Eaddrof
+                                 (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                                 (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                               (Etempvar _pad0 (tptr tuchar)) ::
+                               (Ebinop Osub (Econst_int (Int.repr 16) tint)
+                                 (Ebinop Oand (Etempvar _ad_len tulong)
+                                   (Econst_int (Int.repr 15) tint) tulong)
+                                 tulong) :: nil))
+                            Sskip))
+                        Sskip)
+                      (Ssequence
+                        (Sset _flags
+                          (Ebinop Oor
+                            (Ebinop Oshl (Econst_int (Int.repr 1) tint)
+                              (Econst_int (Int.repr 1) tint) tint)
+                            (Ebinop Oshl (Econst_int (Int.repr 1) tint)
+                              (Econst_int (Int.repr 0) tint) tint) tint))
+                        (Ssequence
+                          (Ssequence
+                            (Scall (Some _t'3)
+                              (Evar _sg_nents (Tfunction
+                                                ((tptr (Tstruct _scatterlist noattr)) ::
+                                                 nil) tint cc_default))
+                              ((Etempvar _src (tptr (Tstruct _scatterlist noattr))) ::
+                               nil))
+                            (Scall None
+                              (Evar _sg_miter_start (Tfunction
+                                                      ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+                                                       (tptr (Tstruct _scatterlist noattr)) ::
+                                                       tuint :: tuint :: nil)
+                                                      tvoid cc_default))
+                              ((Eaddrof
+                                 (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                 (tptr (Tstruct _sg_mapping_iter noattr))) ::
+                               (Etempvar _src (tptr (Tstruct _scatterlist noattr))) ::
+                               (Etempvar _t'3 tint) ::
+                               (Etempvar _flags tuint) :: nil)))
+                          (Ssequence
+                            (Ssequence
+                              (Sset _sl
+                                (Ecast (Etempvar _src_len tulong) tint))
+                              (Sloop
+                                (Ssequence
+                                  (Ssequence
+                                    (Sifthenelse (Ebinop Ogt
+                                                   (Etempvar _sl tint)
+                                                   (Econst_int (Int.repr 0) tint)
+                                                   tint)
+                                      (Ssequence
+                                        (Scall (Some _t'5)
+                                          (Evar _sg_miter_next (Tfunction
+                                                                 ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+                                                                  nil) tbool
+                                                                 cc_default))
+                                          ((Eaddrof
+                                             (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                             (tptr (Tstruct _sg_mapping_iter noattr))) ::
+                                           nil))
+                                        (Sset _t'4
+                                          (Ecast (Etempvar _t'5 tbool) tbool)))
+                                      (Sset _t'4
+                                        (Econst_int (Int.repr 0) tint)))
+                                    (Sifthenelse (Etempvar _t'4 tint)
+                                      Sskip
+                                      Sbreak))
+                                  (Ssequence
+                                    (Sset _addr
+                                      (Efield
+                                        (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                        _addr (tptr tuchar)))
+                                    (Ssequence
+                                      (Ssequence
+                                        (Ssequence
+                                          (Sset _t'22
+                                            (Efield
+                                              (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                              _length tulong))
+                                          (Sifthenelse (Ebinop Olt
+                                                         (Ecast
+                                                           (Etempvar _sl tint)
+                                                           tulong)
+                                                         (Ecast
+                                                           (Etempvar _t'22 tulong)
+                                                           tulong) tint)
+                                            (Sset _t'6
+                                              (Ecast
+                                                (Ecast (Etempvar _sl tint)
+                                                  tulong) tulong))
+                                            (Ssequence
+                                              (Sset _t'23
+                                                (Efield
+                                                  (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                                  _length tulong))
+                                              (Sset _t'6
+                                                (Ecast
+                                                  (Ecast
+                                                    (Etempvar _t'23 tulong)
+                                                    tulong) tulong)))))
+                                        (Sset _length (Etempvar _t'6 tulong)))
+                                      (Ssequence
+                                        (Sifthenelse (Eunop Onotbool
+                                                       (Etempvar _encrypt tint)
+                                                       tint)
+                                          (Scall None
+                                            (Evar _poly1305_update (Tfunction
+                                                                    ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                                                    (tptr tuchar) ::
+                                                                    tulong ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                            ((Eaddrof
+                                               (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                                               (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                                             (Etempvar _addr (tptr tuchar)) ::
+                                             (Etempvar _length tulong) ::
+                                             nil))
+                                          Sskip)
+                                        (Ssequence
+                                          (Sifthenelse (Etempvar _partial tulong)
+                                            (Ssequence
+                                              (Ssequence
+                                                (Sifthenelse (Ebinop Olt
+                                                               (Etempvar _length tulong)
+                                                               (Ebinop Osub
+                                                                 (Econst_int (Int.repr 64) tint)
+                                                                 (Etempvar _partial tulong)
+                                                                 tulong)
+                                                               tint)
+                                                  (Sset _t'7
+                                                    (Ecast
+                                                      (Etempvar _length tulong)
+                                                      tulong))
+                                                  (Sset _t'7
+                                                    (Ecast
+                                                      (Ebinop Osub
+                                                        (Econst_int (Int.repr 64) tint)
+                                                        (Etempvar _partial tulong)
+                                                        tulong) tulong)))
+                                                (Sset _l
+                                                  (Etempvar _t'7 tulong)))
+                                              (Ssequence
+                                                (Scall None
+                                                  (Evar _crypto_xor (Tfunction
+                                                                    ((tptr tuchar) ::
+                                                                    (tptr tuchar) ::
+                                                                    tuint ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                                  ((Etempvar _addr (tptr tuchar)) ::
+                                                   (Ebinop Oadd
+                                                     (Efield
+                                                       (Evar _b (Tunion __591 noattr))
+                                                       _chacha_stream
+                                                       (tarray tuchar 64))
+                                                     (Etempvar _partial tulong)
+                                                     (tptr tuchar)) ::
+                                                   (Etempvar _l tulong) ::
+                                                   nil))
+                                                (Ssequence
+                                                  (Sset _partial
+                                                    (Ebinop Oand
+                                                      (Ebinop Oadd
+                                                        (Etempvar _partial tulong)
+                                                        (Etempvar _l tulong)
+                                                        tulong)
+                                                      (Ebinop Osub
+                                                        (Econst_int (Int.repr 64) tint)
+                                                        (Econst_int (Int.repr 1) tint)
+                                                        tint) tulong))
+                                                  (Ssequence
+                                                    (Sset _addr
+                                                      (Ebinop Oadd
+                                                        (Etempvar _addr (tptr tuchar))
+                                                        (Etempvar _l tulong)
+                                                        (tptr tuchar)))
+                                                    (Sset _length
+                                                      (Ebinop Osub
+                                                        (Etempvar _length tulong)
+                                                        (Etempvar _l tulong)
+                                                        tulong))))))
+                                            Sskip)
+                                          (Ssequence
+                                            (Ssequence
+                                              (Sifthenelse (Ebinop Oge
+                                                             (Etempvar _length tulong)
+                                                             (Econst_int (Int.repr 64) tint)
+                                                             tint)
+                                                (Sset _t'8
+                                                  (Econst_int (Int.repr 1) tint))
+                                                (Sset _t'8
+                                                  (Ecast
+                                                    (Ebinop Oeq
+                                                      (Etempvar _length tulong)
+                                                      (Etempvar _sl tint)
+                                                      tint) tbool)))
+                                              (Sifthenelse (Etempvar _t'8 tint)
+                                                (Ssequence
+                                                  (Sset _l__1
+                                                    (Etempvar _length tulong))
+                                                  (Ssequence
+                                                    (Sifthenelse (Ebinop Olt
+                                                                   (Etempvar _length tulong)
+                                                                   (Etempvar _sl tint)
+                                                                   tint)
+                                                      (Sset _l__1
+                                                        (Ebinop Oand
+                                                          (Etempvar _l__1 tulong)
+                                                          (Eunop Onotint
+                                                            (Ebinop Osub
+                                                              (Econst_int (Int.repr 64) tint)
+                                                              (Econst_int (Int.repr 1) tint)
+                                                              tint) tint)
+                                                          tulong))
+                                                      Sskip)
+                                                    (Ssequence
+                                                      (Scall None
+                                                        (Evar _chacha20_crypt 
+                                                        (Tfunction
+                                                          ((tptr (Tstruct _chacha_state noattr)) ::
+                                                           (tptr tuchar) ::
+                                                           (tptr tuchar) ::
+                                                           tulong :: nil)
+                                                          tvoid cc_default))
+                                                        ((Eaddrof
+                                                           (Evar _chacha_state__1 (Tstruct _chacha_state noattr))
+                                                           (tptr (Tstruct _chacha_state noattr))) ::
+                                                         (Etempvar _addr (tptr tuchar)) ::
+                                                         (Etempvar _addr (tptr tuchar)) ::
+                                                         (Etempvar _l__1 tulong) ::
+                                                         nil))
+                                                      (Ssequence
+                                                        (Sset _addr
+                                                          (Ebinop Oadd
+                                                            (Etempvar _addr (tptr tuchar))
+                                                            (Etempvar _l__1 tulong)
+                                                            (tptr tuchar)))
+                                                        (Sset _length
+                                                          (Ebinop Osub
+                                                            (Etempvar _length tulong)
+                                                            (Etempvar _l__1 tulong)
+                                                            tulong))))))
+                                                Sskip))
+                                            (Ssequence
+                                              (Sifthenelse (Ebinop Ogt
+                                                             (Etempvar _length tulong)
+                                                             (Econst_int (Int.repr 0) tint)
+                                                             tint)
+                                                (Ssequence
+                                                  (Scall None
+                                                    (Evar _chacha20_crypt 
+                                                    (Tfunction
+                                                      ((tptr (Tstruct _chacha_state noattr)) ::
+                                                       (tptr tuchar) ::
+                                                       (tptr tuchar) ::
+                                                       tulong :: nil) tvoid
+                                                      cc_default))
+                                                    ((Eaddrof
+                                                       (Evar _chacha_state__1 (Tstruct _chacha_state noattr))
+                                                       (tptr (Tstruct _chacha_state noattr))) ::
+                                                     (Efield
+                                                       (Evar _b (Tunion __591 noattr))
+                                                       _chacha_stream
+                                                       (tarray tuchar 64)) ::
+                                                     (Etempvar _pad0 (tptr tuchar)) ::
+                                                     (Econst_int (Int.repr 64) tint) ::
+                                                     nil))
+                                                  (Ssequence
+                                                    (Scall None
+                                                      (Evar _crypto_xor 
+                                                      (Tfunction
+                                                        ((tptr tuchar) ::
+                                                         (tptr tuchar) ::
+                                                         tuint :: nil) tvoid
+                                                        cc_default))
+                                                      ((Etempvar _addr (tptr tuchar)) ::
+                                                       (Efield
+                                                         (Evar _b (Tunion __591 noattr))
+                                                         _chacha_stream
+                                                         (tarray tuchar 64)) ::
+                                                       (Etempvar _length tulong) ::
+                                                       nil))
+                                                    (Sset _partial
+                                                      (Etempvar _length tulong))))
+                                                Sskip)
+                                              (Sifthenelse (Etempvar _encrypt tint)
+                                                (Ssequence
+                                                  (Ssequence
+                                                    (Sset _t'20
+                                                      (Efield
+                                                        (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                                        _length tulong))
+                                                    (Sifthenelse (Ebinop Olt
+                                                                   (Ecast
+                                                                    (Etempvar _sl tint)
+                                                                    tulong)
+                                                                   (Ecast
+                                                                    (Etempvar _t'20 tulong)
+                                                                    tulong)
+                                                                   tint)
+                                                      (Sset _t'9
+                                                        (Ecast
+                                                          (Ecast
+                                                            (Etempvar _sl tint)
+                                                            tulong) tulong))
+                                                      (Ssequence
+                                                        (Sset _t'21
+                                                          (Efield
+                                                            (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                                            _length tulong))
+                                                        (Sset _t'9
+                                                          (Ecast
+                                                            (Ecast
+                                                              (Etempvar _t'21 tulong)
+                                                              tulong) tulong)))))
+                                                  (Ssequence
+                                                    (Sset _t'19
+                                                      (Efield
+                                                        (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                                        _addr (tptr tuchar)))
+                                                    (Scall None
+                                                      (Evar _poly1305_update 
+                                                      (Tfunction
+                                                        ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                                         (tptr tuchar) ::
+                                                         tulong :: nil) tvoid
+                                                        cc_default))
+                                                      ((Eaddrof
+                                                         (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                                                         (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                                                       (Etempvar _t'19 (tptr tuchar)) ::
+                                                       (Etempvar _t'9 tulong) ::
+                                                       nil))))
+                                                Sskip))))))))
+                                (Ssequence
+                                  (Sset _t'18
+                                    (Efield
+                                      (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                      _length tulong))
+                                  (Sset _sl
+                                    (Ecast
+                                      (Ebinop Osub (Etempvar _sl tint)
+                                        (Etempvar _t'18 tulong) tulong) tint)))))
+                            (Ssequence
+                              (Sifthenelse (Ebinop Oand
+                                             (Etempvar _src_len tulong)
+                                             (Econst_int (Int.repr 15) tint)
+                                             tulong)
+                                (Scall None
+                                  (Evar _poly1305_update (Tfunction
+                                                           ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                                            (tptr tuchar) ::
+                                                            tulong :: nil)
+                                                           tvoid cc_default))
+                                  ((Eaddrof
+                                     (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                                     (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                                   (Etempvar _pad0 (tptr tuchar)) ::
+                                   (Ebinop Osub
+                                     (Econst_int (Int.repr 16) tint)
+                                     (Ebinop Oand (Etempvar _src_len tulong)
+                                       (Econst_int (Int.repr 15) tint)
+                                       tulong) tulong) :: nil))
+                                Sskip)
+                              (Ssequence
+                                (Sassign
+                                  (Ederef
+                                    (Ebinop Oadd
+                                      (Efield (Evar _b (Tunion __591 noattr))
+                                        _lens (tarray tulong 2))
+                                      (Econst_int (Int.repr 0) tint)
+                                      (tptr tulong)) tulong)
+                                  (Ecast (Etempvar _ad_len tulong) tulong))
+                                (Ssequence
+                                  (Sassign
+                                    (Ederef
+                                      (Ebinop Oadd
+                                        (Efield
+                                          (Evar _b (Tunion __591 noattr))
+                                          _lens (tarray tulong 2))
+                                        (Econst_int (Int.repr 1) tint)
+                                        (tptr tulong)) tulong)
+                                    (Ecast (Etempvar _src_len tulong) tulong))
+                                  (Ssequence
+                                    (Scall None
+                                      (Evar _poly1305_update (Tfunction
+                                                               ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                                                (tptr tuchar) ::
+                                                                tulong ::
+                                                                nil) tvoid
+                                                               cc_default))
+                                      ((Eaddrof
+                                         (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                                         (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                                       (Ecast
+                                         (Efield
+                                           (Evar _b (Tunion __591 noattr))
+                                           _lens (tarray tulong 2))
+                                         (tptr tuchar)) ::
+                                       (Esizeof (tarray tulong 2) tulong) ::
+                                       nil))
+                                    (Ssequence
+                                      (Sifthenelse (Ebinop Ole
+                                                     (Etempvar _sl tint)
+                                                     (Eunop Oneg
+                                                       (Econst_int (Int.repr 16) tint)
+                                                       tint) tint)
+                                        (Sifthenelse (Etempvar _encrypt tint)
+                                          (Ssequence
+                                            (Ssequence
+                                              (Sset _t'16
+                                                (Efield
+                                                  (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                                  _addr (tptr tuchar)))
+                                              (Ssequence
+                                                (Sset _t'17
+                                                  (Efield
+                                                    (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                                    _length tulong))
+                                                (Scall None
+                                                  (Evar _poly1305_final 
+                                                  (Tfunction
+                                                    ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                                     (tptr tuchar) :: nil)
+                                                    tvoid cc_default))
+                                                  ((Eaddrof
+                                                     (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                                                     (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                                                   (Ebinop Oadd
+                                                     (Ebinop Oadd
+                                                       (Etempvar _t'16 (tptr tuchar))
+                                                       (Etempvar _t'17 tulong)
+                                                       (tptr tuchar))
+                                                     (Etempvar _sl tint)
+                                                     (tptr tuchar)) :: nil))))
+                                            (Sset _ret
+                                              (Ecast
+                                                (Econst_int (Int.repr 1) tint)
+                                                tbool)))
+                                          (Ssequence
+                                            (Scall None
+                                              (Evar _poly1305_final (Tfunction
+                                                                    ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                                                    (tptr tuchar) ::
+                                                                    nil)
+                                                                    tvoid
+                                                                    cc_default))
+                                              ((Eaddrof
+                                                 (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                                                 (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                                               (Ederef
+                                                 (Ebinop Oadd
+                                                   (Efield
+                                                     (Efield
+                                                       (Evar _b (Tunion __591 noattr))
+                                                       19015305760020270911%positive
+                                                       (Tstruct __593 noattr))
+                                                     _mac
+                                                     (tarray (tarray tuchar 16) 2))
+                                                   (Econst_int (Int.repr 0) tint)
+                                                   (tptr (tarray tuchar 16)))
+                                                 (tarray tuchar 16)) :: nil))
+                                            (Ssequence
+                                              (Ssequence
+                                                (Sset _t'14
+                                                  (Efield
+                                                    (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                                    _addr (tptr tuchar)))
+                                                (Ssequence
+                                                  (Sset _t'15
+                                                    (Efield
+                                                      (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                                      _length tulong))
+                                                  (Scall (Some _t'10)
+                                                    (Evar _crypto_memneq 
+                                                    (Tfunction
+                                                      ((tptr tvoid) ::
+                                                       (tptr tvoid) ::
+                                                       tulong :: nil) tint
+                                                      cc_default))
+                                                    ((Ederef
+                                                       (Ebinop Oadd
+                                                         (Efield
+                                                           (Efield
+                                                             (Evar _b (Tunion __591 noattr))
+                                                             19015305760020270911%positive
+                                                             (Tstruct __593 noattr))
+                                                           _mac
+                                                           (tarray (tarray tuchar 16) 2))
+                                                         (Econst_int (Int.repr 0) tint)
+                                                         (tptr (tarray tuchar 16)))
+                                                       (tarray tuchar 16)) ::
+                                                     (Ebinop Oadd
+                                                       (Ebinop Oadd
+                                                         (Etempvar _t'14 (tptr tuchar))
+                                                         (Etempvar _t'15 tulong)
+                                                         (tptr tuchar))
+                                                       (Etempvar _sl tint)
+                                                       (tptr tuchar)) ::
+                                                     (Econst_int (Int.repr 16) tint) ::
+                                                     nil))))
+                                              (Sset _ret
+                                                (Ecast
+                                                  (Eunop Onotbool
+                                                    (Etempvar _t'10 tint)
+                                                    tint) tbool)))))
+                                        Sskip)
+                                      (Ssequence
+                                        (Scall None
+                                          (Evar _sg_miter_stop (Tfunction
+                                                                 ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+                                                                  nil) tvoid
+                                                                 cc_default))
+                                          ((Eaddrof
+                                             (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                                             (tptr (Tstruct _sg_mapping_iter noattr))) ::
+                                           nil))
+                                        (Ssequence
+                                          (Sifthenelse (Ebinop Ogt
+                                                         (Etempvar _sl tint)
+                                                         (Eunop Oneg
+                                                           (Econst_int (Int.repr 16) tint)
+                                                           tint) tint)
+                                            (Ssequence
+                                              (Scall None
+                                                (Evar _poly1305_final 
+                                                (Tfunction
+                                                  ((tptr (Tstruct _poly1305_desc_ctx noattr)) ::
+                                                   (tptr tuchar) :: nil)
+                                                  tvoid cc_default))
+                                                ((Eaddrof
+                                                   (Evar _poly1305_state__1 (Tstruct _poly1305_desc_ctx noattr))
+                                                   (tptr (Tstruct _poly1305_desc_ctx noattr))) ::
+                                                 (Ederef
+                                                   (Ebinop Oadd
+                                                     (Efield
+                                                       (Efield
+                                                         (Evar _b (Tunion __591 noattr))
+                                                         19015305760020270911%positive
+                                                         (Tstruct __593 noattr))
+                                                       _mac
+                                                       (tarray (tarray tuchar 16) 2))
+                                                     (Econst_int (Int.repr 1) tint)
+                                                     (tptr (tarray tuchar 16)))
+                                                   (tarray tuchar 16)) ::
+                                                 nil))
+                                              (Ssequence
+                                                (Ssequence
+                                                  (Scall (Some _t'11)
+                                                    (Evar _sg_nents (Tfunction
+                                                                    ((tptr (Tstruct _scatterlist noattr)) ::
+                                                                    nil) tint
+                                                                    cc_default))
+                                                    ((Etempvar _src (tptr (Tstruct _scatterlist noattr))) ::
+                                                     nil))
+                                                  (Scall None
+                                                    (Evar _sg_copy_buffer 
+                                                    (Tfunction
+                                                      ((tptr (Tstruct _scatterlist noattr)) ::
+                                                       tuint ::
+                                                       (tptr tvoid) ::
+                                                       tulong :: tlong ::
+                                                       tbool :: nil) tulong
+                                                      cc_default))
+                                                    ((Etempvar _src (tptr (Tstruct _scatterlist noattr))) ::
+                                                     (Etempvar _t'11 tint) ::
+                                                     (Ederef
+                                                       (Ebinop Oadd
+                                                         (Efield
+                                                           (Efield
+                                                             (Evar _b (Tunion __591 noattr))
+                                                             19015305760020270911%positive
+                                                             (Tstruct __593 noattr))
+                                                           _mac
+                                                           (tarray (tarray tuchar 16) 2))
+                                                         (Etempvar _encrypt tint)
+                                                         (tptr (tarray tuchar 16)))
+                                                       (tarray tuchar 16)) ::
+                                                     (Esizeof (tarray tuchar 16) tulong) ::
+                                                     (Etempvar _src_len tulong) ::
+                                                     (Eunop Onotbool
+                                                       (Etempvar _encrypt tint)
+                                                       tint) :: nil)))
+                                                (Ssequence
+                                                  (Sifthenelse (Etempvar _encrypt tint)
+                                                    (Sset _t'12
+                                                      (Econst_int (Int.repr 1) tint))
+                                                    (Ssequence
+                                                      (Scall (Some _t'13)
+                                                        (Evar _crypto_memneq 
+                                                        (Tfunction
+                                                          ((tptr tvoid) ::
+                                                           (tptr tvoid) ::
+                                                           tulong :: nil)
+                                                          tint cc_default))
+                                                        ((Ederef
+                                                           (Ebinop Oadd
+                                                             (Efield
+                                                               (Efield
+                                                                 (Evar _b (Tunion __591 noattr))
+                                                                 19015305760020270911%positive
+                                                                 (Tstruct __593 noattr))
+                                                               _mac
+                                                               (tarray (tarray tuchar 16) 2))
+                                                             (Econst_int (Int.repr 0) tint)
+                                                             (tptr (tarray tuchar 16)))
+                                                           (tarray tuchar 16)) ::
+                                                         (Ederef
+                                                           (Ebinop Oadd
+                                                             (Efield
+                                                               (Efield
+                                                                 (Evar _b (Tunion __591 noattr))
+                                                                 19015305760020270911%positive
+                                                                 (Tstruct __593 noattr))
+                                                               _mac
+                                                               (tarray (tarray tuchar 16) 2))
+                                                             (Econst_int (Int.repr 1) tint)
+                                                             (tptr (tarray tuchar 16)))
+                                                           (tarray tuchar 16)) ::
+                                                         (Econst_int (Int.repr 16) tint) ::
+                                                         nil))
+                                                      (Sset _t'12
+                                                        (Ecast
+                                                          (Eunop Onotbool
+                                                            (Etempvar _t'13 tint)
+                                                            tint) tbool))))
+                                                  (Sset _ret
+                                                    (Ecast
+                                                      (Etempvar _t'12 tint)
+                                                      tbool)))))
+                                            Sskip)
+                                          (Ssequence
+                                            (Scall None
+                                              (Evar _chacha_zeroize_state 
+                                              (Tfunction
+                                                ((tptr (Tstruct _chacha_state noattr)) ::
+                                                 nil) tvoid cc_default))
+                                              ((Eaddrof
+                                                 (Evar _chacha_state__1 (Tstruct _chacha_state noattr))
+                                                 (tptr (Tstruct _chacha_state noattr))) ::
+                                               nil))
+                                            (Ssequence
+                                              (Scall None
+                                                (Evar _memzero_explicit 
+                                                (Tfunction
+                                                  ((tptr tvoid) :: tulong ::
+                                                   nil) tvoid cc_default))
+                                                ((Eaddrof
+                                                   (Evar _b (Tunion __591 noattr))
+                                                   (tptr (Tunion __591 noattr))) ::
+                                                 (Esizeof (Tunion __591 noattr) tulong) ::
+                                                 nil))
+                                              (Sreturn (Some (Etempvar _ret tbool))))))))))))))))))))))))))
+|}.
+
+Definition f_chacha20poly1305_encrypt_sg_inplace := {|
+  fn_return := tbool;
+  fn_callconv := cc_default;
+  fn_params := ((_src, (tptr (Tstruct _scatterlist noattr))) ::
+                (_src_len, tulong) :: (_ad, (tptr tuchar)) ::
+                (_ad_len, tulong) :: (_nonce, tulong) ::
+                (_key, (tptr tuchar)) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tbool) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall (Some _t'1)
+    (Evar _chacha20poly1305_crypt_sg_inplace (Tfunction
+                                               ((tptr (Tstruct _scatterlist noattr)) ::
+                                                tulong :: (tptr tuchar) ::
+                                                tulong :: tulong ::
+                                                (tptr tuchar) :: tint :: nil)
+                                               tbool cc_default))
+    ((Etempvar _src (tptr (Tstruct _scatterlist noattr))) ::
+     (Etempvar _src_len tulong) :: (Etempvar _ad (tptr tuchar)) ::
+     (Etempvar _ad_len tulong) :: (Etempvar _nonce tulong) ::
+     (Etempvar _key (tptr tuchar)) :: (Econst_int (Int.repr 1) tint) :: nil))
+  (Sreturn (Some (Etempvar _t'1 tbool))))
+|}.
+
+Definition f_chacha20poly1305_decrypt_sg_inplace := {|
+  fn_return := tbool;
+  fn_callconv := cc_default;
+  fn_params := ((_src, (tptr (Tstruct _scatterlist noattr))) ::
+                (_src_len, tulong) :: (_ad, (tptr tuchar)) ::
+                (_ad_len, tulong) :: (_nonce, tulong) ::
+                (_key, (tptr tuchar)) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'1, tbool) :: nil);
+  fn_body :=
+(Ssequence
+  (Sifthenelse (Ebinop Olt (Etempvar _src_len tulong)
+                 (Econst_int (Int.repr 16) tint) tint)
+    (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+    Sskip)
+  (Ssequence
+    (Scall (Some _t'1)
+      (Evar _chacha20poly1305_crypt_sg_inplace (Tfunction
+                                                 ((tptr (Tstruct _scatterlist noattr)) ::
+                                                  tulong :: (tptr tuchar) ::
+                                                  tulong :: tulong ::
+                                                  (tptr tuchar) :: tint ::
+                                                  nil) tbool cc_default))
+      ((Etempvar _src (tptr (Tstruct _scatterlist noattr))) ::
+       (Ebinop Osub (Etempvar _src_len tulong)
+         (Econst_int (Int.repr 16) tint) tulong) ::
+       (Etempvar _ad (tptr tuchar)) :: (Etempvar _ad_len tulong) ::
+       (Etempvar _nonce tulong) :: (Etempvar _key (tptr tuchar)) ::
+       (Econst_int (Int.repr 0) tint) :: nil))
+    (Sreturn (Some (Etempvar _t'1 tbool)))))
+|}.
+
 Definition composites : list composite_definition :=
-(Composite _chacha_state Struct
+(Composite _scatterlist Struct
+   (Member_plain _page (tptr tuchar) ::
+    Member_plain _chain (tptr (Tstruct _scatterlist noattr)) ::
+    Member_plain _end tbool :: Member_plain _offset tuint ::
+    Member_plain _length tuint :: nil)
+   noattr ::
+ Composite _sg_page_iter Struct
+   (Member_plain _sg (tptr (Tstruct _scatterlist noattr)) ::
+    Member_plain _sg_pgoffset tuint :: Member_plain ___nents tuint ::
+    Member_plain ___pg_advance tint :: nil)
+   noattr ::
+ Composite _sg_mapping_iter Struct
+   (Member_plain _page (tptr tuchar) :: Member_plain _addr (tptr tuchar) ::
+    Member_plain _length tulong :: Member_plain _consumed tulong ::
+    Member_plain _piter (Tstruct _sg_page_iter noattr) ::
+    Member_plain ___offset tuint :: Member_plain ___remaining tuint ::
+    Member_plain ___flags tuint :: nil)
+   noattr ::
+ Composite _chacha_state Struct
    (Member_plain _x (tarray tuint 16) :: nil)
    noattr ::
  Composite __anon_ef6b4645c220 Union
@@ -1371,11 +2315,25 @@ Definition composites : list composite_definition :=
     Member_plain _s (tarray tuint 4) ::
     Member_plain _state (Tstruct _poly1305_block_state noattr) :: nil)
    noattr ::
- Composite __502 Struct
+ Composite __509 Struct
    (Member_plain _block0 (tarray tuchar 32) :: nil)
    noattr ::
- Composite __540 Struct
+ Composite __547 Struct
    (Member_plain _block0 (tarray tuchar 32) :: nil)
+   noattr ::
+ Composite __592 Struct
+   (Member_plain _k (tarray tuint 8) :: Member_plain _iv (tarray tulong 2) ::
+    nil)
+   noattr ::
+ Composite __593 Struct
+   (Member_plain _mac (tarray (tarray tuchar 16) 2) :: nil)
+   noattr ::
+ Composite __591 Union
+   (Member_plain 18727075383868559167%positive (Tstruct __592 noattr) ::
+    Member_plain _block0 (tarray tuchar 32) ::
+    Member_plain _chacha_stream (tarray tuchar 64) ::
+    Member_plain 19015305760020270911%positive (Tstruct __593 noattr) ::
+    Member_plain _lens (tarray tulong 2) :: nil)
    noattr :: nil).
 
 Definition global_definitions : list (ident * globdef fundef type) :=
@@ -1646,11 +2604,47 @@ Definition global_definitions : list (ident * globdef fundef type) :=
                    (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil)
                      AST.Xptr cc_default))
      ((tptr tvoid) :: tint :: tulong :: nil) (tptr tvoid) cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
  (_memzero_explicit, Gfun(Internal f_memzero_explicit)) ::
+ (_wg_shim_warn,
+   Gfun(External (EF_external "wg_shim_warn"
+                   (mksignature nil AST.Xint cc_default)) nil tint
+     cc_default)) ::
  (_get_unaligned_le32, Gfun(Internal f_get_unaligned_le32)) ::
  (_put_unaligned_le32, Gfun(Internal f_put_unaligned_le32)) ::
  (_put_unaligned_le64, Gfun(Internal f_put_unaligned_le64)) ::
  (_quickproof_zero_page, Gvar v_quickproof_zero_page) ::
+ (_sg_nents,
+   Gfun(External (EF_external "sg_nents"
+                   (mksignature (AST.Xptr :: nil) AST.Xint cc_default))
+     ((tptr (Tstruct _scatterlist noattr)) :: nil) tint cc_default)) ::
+ (_sg_miter_start,
+   Gfun(External (EF_external "sg_miter_start"
+                   (mksignature
+                     (AST.Xptr :: AST.Xptr :: AST.Xint :: AST.Xint :: nil)
+                     AST.Xvoid cc_default))
+     ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+      (tptr (Tstruct _scatterlist noattr)) :: tuint :: tuint :: nil) tvoid
+     cc_default)) ::
+ (_sg_miter_next,
+   Gfun(External (EF_external "sg_miter_next"
+                   (mksignature (AST.Xptr :: nil) AST.Xbool cc_default))
+     ((tptr (Tstruct _sg_mapping_iter noattr)) :: nil) tbool cc_default)) ::
+ (_sg_miter_stop,
+   Gfun(External (EF_external "sg_miter_stop"
+                   (mksignature (AST.Xptr :: nil) AST.Xvoid cc_default))
+     ((tptr (Tstruct _sg_mapping_iter noattr)) :: nil) tvoid cc_default)) ::
+ (_sg_copy_buffer,
+   Gfun(External (EF_external "sg_copy_buffer"
+                   (mksignature
+                     (AST.Xptr :: AST.Xint :: AST.Xptr :: AST.Xlong ::
+                      AST.Xlong :: AST.Xbool :: nil) AST.Xlong cc_default))
+     ((tptr (Tstruct _scatterlist noattr)) :: tuint :: (tptr tvoid) ::
+      tulong :: tlong :: tbool :: nil) tulong cc_default)) ::
  (_hchacha_block,
    Gfun(External (EF_external "hchacha_block"
                    (mksignature (AST.Xptr :: AST.Xptr :: AST.Xint :: nil)
@@ -1691,7 +2685,14 @@ Definition global_definitions : list (ident * globdef fundef type) :=
                    (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil)
                      AST.Xlong cc_default))
      ((tptr tvoid) :: (tptr tvoid) :: tulong :: nil) tulong cc_default)) ::
- (_crypto_memneq, Gfun(Internal f_crypto_memneq)) ::
+ (___crypto_xor,
+   Gfun(External (EF_external "__crypto_xor"
+                   (mksignature
+                     (AST.Xptr :: AST.Xptr :: AST.Xptr :: AST.Xint :: nil)
+                     AST.Xvoid cc_default))
+     ((tptr tuchar) :: (tptr tuchar) :: (tptr tuchar) :: tuint :: nil) tvoid
+     cc_default)) :: (_crypto_memneq, Gfun(Internal f_crypto_memneq)) ::
+ (_crypto_xor, Gfun(Internal f_crypto_xor)) ::
  (_chacha_load_key, Gfun(Internal f_chacha_load_key)) ::
  (_xchacha_init, Gfun(Internal f_xchacha_init)) ::
  (___chacha20poly1305_encrypt, Gfun(Internal f___chacha20poly1305_encrypt)) ::
@@ -1700,31 +2701,38 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (___chacha20poly1305_decrypt, Gfun(Internal f___chacha20poly1305_decrypt)) ::
  (_chacha20poly1305_decrypt, Gfun(Internal f_chacha20poly1305_decrypt)) ::
  (_xchacha20poly1305_decrypt, Gfun(Internal f_xchacha20poly1305_decrypt)) ::
+ (_chacha20poly1305_crypt_sg_inplace, Gfun(Internal f_chacha20poly1305_crypt_sg_inplace)) ::
+ (_chacha20poly1305_encrypt_sg_inplace, Gfun(Internal f_chacha20poly1305_encrypt_sg_inplace)) ::
+ (_chacha20poly1305_decrypt_sg_inplace, Gfun(Internal f_chacha20poly1305_decrypt_sg_inplace)) ::
  nil).
 
 Definition public_idents : list ident :=
-(_xchacha20poly1305_decrypt :: _chacha20poly1305_decrypt ::
- _xchacha20poly1305_encrypt :: _chacha20poly1305_encrypt ::
- ___crypto_memneq :: _poly1305_final :: _poly1305_update :: _poly1305_init ::
- _chacha_crypt :: _hchacha_block :: _quickproof_zero_page :: _memset ::
- _memcpy :: ___builtin_debug :: ___builtin_write32_reversed ::
- ___builtin_write16_reversed :: ___builtin_read32_reversed ::
- ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::
- ___builtin_fmsub :: ___builtin_fmadd :: ___builtin_fmin ::
- ___builtin_fmax :: ___builtin_expect :: ___builtin_unreachable ::
- ___builtin_va_end :: ___builtin_va_copy :: ___builtin_va_arg ::
- ___builtin_va_start :: ___builtin_membar :: ___builtin_annot_intval ::
- ___builtin_annot :: ___builtin_sel :: ___builtin_memcpy_aligned ::
- ___builtin_sqrt :: ___builtin_fsqrt :: ___builtin_fabsf ::
- ___builtin_fabs :: ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz ::
- ___builtin_clzll :: ___builtin_clzl :: ___builtin_clz ::
- ___builtin_bswap16 :: ___builtin_bswap32 :: ___builtin_bswap ::
- ___builtin_bswap64 :: ___builtin_ais_annot :: ___compcert_i64_umulh ::
- ___compcert_i64_smulh :: ___compcert_i64_sar :: ___compcert_i64_shr ::
- ___compcert_i64_shl :: ___compcert_i64_umod :: ___compcert_i64_smod ::
- ___compcert_i64_udiv :: ___compcert_i64_sdiv :: ___compcert_i64_utof ::
- ___compcert_i64_stof :: ___compcert_i64_utod :: ___compcert_i64_stod ::
- ___compcert_i64_dtou :: ___compcert_i64_dtos :: ___compcert_va_composite ::
+(_chacha20poly1305_decrypt_sg_inplace ::
+ _chacha20poly1305_encrypt_sg_inplace :: _xchacha20poly1305_decrypt ::
+ _chacha20poly1305_decrypt :: _xchacha20poly1305_encrypt ::
+ _chacha20poly1305_encrypt :: ___crypto_xor :: ___crypto_memneq ::
+ _poly1305_final :: _poly1305_update :: _poly1305_init :: _chacha_crypt ::
+ _hchacha_block :: _sg_copy_buffer :: _sg_miter_stop :: _sg_miter_next ::
+ _sg_miter_start :: _sg_nents :: _quickproof_zero_page :: _wg_shim_warn ::
+ _nondet_bytes :: _memset :: _memcpy :: ___builtin_debug ::
+ ___builtin_write32_reversed :: ___builtin_write16_reversed ::
+ ___builtin_read32_reversed :: ___builtin_read16_reversed ::
+ ___builtin_fnmsub :: ___builtin_fnmadd :: ___builtin_fmsub ::
+ ___builtin_fmadd :: ___builtin_fmin :: ___builtin_fmax ::
+ ___builtin_expect :: ___builtin_unreachable :: ___builtin_va_end ::
+ ___builtin_va_copy :: ___builtin_va_arg :: ___builtin_va_start ::
+ ___builtin_membar :: ___builtin_annot_intval :: ___builtin_annot ::
+ ___builtin_sel :: ___builtin_memcpy_aligned :: ___builtin_sqrt ::
+ ___builtin_fsqrt :: ___builtin_fabsf :: ___builtin_fabs ::
+ ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz :: ___builtin_clzll ::
+ ___builtin_clzl :: ___builtin_clz :: ___builtin_bswap16 ::
+ ___builtin_bswap32 :: ___builtin_bswap :: ___builtin_bswap64 ::
+ ___builtin_ais_annot :: ___compcert_i64_umulh :: ___compcert_i64_smulh ::
+ ___compcert_i64_sar :: ___compcert_i64_shr :: ___compcert_i64_shl ::
+ ___compcert_i64_umod :: ___compcert_i64_smod :: ___compcert_i64_udiv ::
+ ___compcert_i64_sdiv :: ___compcert_i64_utof :: ___compcert_i64_stof ::
+ ___compcert_i64_utod :: ___compcert_i64_stod :: ___compcert_i64_dtou ::
+ ___compcert_i64_dtos :: ___compcert_va_composite ::
  ___compcert_va_float64 :: ___compcert_va_int64 :: ___compcert_va_int32 ::
  nil).
 

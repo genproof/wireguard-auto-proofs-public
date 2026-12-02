@@ -1,21 +1,18 @@
 // SPDX-License-Identifier: GPL-2.0
-// patch/tests/big.c: the failing range of the series P22/P23 (DEVIATIONS.md: "lib/crypto: poly1305: Take a size_t
-// length in poly1305_update()", "lib/crypto: chacha: Take a size_t length in chacha_crypt()"), natively, against
-// the reference primitives of harness/common.h (ref_poly1305, ref_aead_*, ref_xaead_*).  Run by
-// patch/tests/big.sh on the unmodified upstream code (where the 4 GiB cases FAIL) and on this repository's code (where every case must give the RFC 8439 result).  The single size_t
-// poly1305_update calls beyond 2^32 run the series' UINT_MAX loop (poly1305_blocks gets 2^32 - 16 bytes, then the
-// rest).  Also single poly1305_update calls of 2 GiB and more below 2^32 (one poly1305_blocks call in the series),
-// which upstream's generic C gets right.  Each case
-// runs in a child process, so that a crash of the unmodified code (the wrap writes 4 GiB over a 16-byte buffer) is
-// reported and the next case still runs.  The calls pass size_t lengths: against upstream's unsigned int
-// parameters they are converted, as for any caller with a size_t.
-// Needs about 17 GiB of memory (case aead_msg) and about an hour.
+// patch/tests/big.c: lengths of 2^32 bytes and more, natively, against the reference primitives of harness/common.h
+// (ref_poly1305, ref_aead_*, ref_xaead_*).  Run by patch/tests/big.sh on C1 and C2, whose lengths are unsigned int, so that the
+// 4 GiB cases fail alike, and on C3, where every case must pass.  Also single poly1305_update calls of 2 GiB and more below 2^32,
+// which the generic C gets right.  Each case runs in a child process, so that a crash (the wrap writes 4 GiB over a 16-byte
+// buffer) is reported and the next case still runs.  The calls pass size_t lengths: against an unsigned int parameter they are
+// converted, as for any caller with a size_t.  Needs about 17 GiB of memory (case aead_msg) and about an hour.
 #include "../../harness/common.h"
 #include <crypto/poly1305.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <unistd.h>
+
+int strcmp(const char *a, const char *b);
 
 uint8_t nondet_u8(void) { return 0; }
 uint32_t nondet_u32(void) { return 0; }
@@ -50,7 +47,7 @@ static u8 *alloc(size_t n)
 
 // Poly1305 of a 2^32 + 20-byte message: the reference once, then the kernel's streaming API with splits whose
 // second chunk wraps buflen + nbytes in upstream (buflen 1 and 15), splits that do not (one chunk of 2^32 - 1
-// from an empty buffer, then the rest; chunks of 2^32 - 16), and (series P22: a size_t chunk) the whole message
+// from an empty buffer, then the rest; chunks of 2^32 - 16), and (a size_t chunk) the whole message
 // in ONE call, and 1 byte then the whole rest (2^32 + 19 bytes) in one call.
 static int case_poly1305(void)
 {
@@ -89,10 +86,10 @@ static int case_poly1305(void)
 	return bad;
 }
 
-// Single poly1305_update calls of 2 GiB and more below 2^32 (in the series one poly1305_blocks call of up to
+// Single poly1305_update calls of 2 GiB and more below 2^32 (one poly1305_blocks call of up to
 // 2^32 - 16 bytes): a 2^31 + 37-byte message
 // after 0, 5 or 15 buffered bytes, and in exactly 2^31 bytes then the rest.  Upstream's generic C is correct here
-// (no wrap, below 2^32); the series must be too.
+// (no wrap, below 2^32).
 static int case_poly1305_2g(void)
 {
 	static const struct { size_t first; size_t second; } splits[] = {
@@ -205,13 +202,13 @@ int main(int argc, char **argv)
 	const char *which = argc > 1 ? argv[1] : "all";
 	setvbuf(stdout, NULL, _IONBF, 0);
 	if (!strcmp(which, "all") || !strcmp(which, "poly1305")) {
-		printf("P22 poly1305_update, 2^32 + 20 bytes:\n");
+		printf("poly1305_update, 2^32 + 20 bytes:\n");
 		bad |= in_child(case_poly1305);
-		printf("P22 poly1305_update, single updates of 2 GiB and more:\n");
+		printf("poly1305_update, single updates of 2 GiB and more:\n");
 		bad |= in_child(case_poly1305_2g);
 	}
 	if (!strcmp(which, "all") || !strcmp(which, "aead")) {
-		printf("P23 (and P22) AEAD:\n");
+		printf("AEAD:\n");
 		bad |= in_child(aead_msg);
 		bad |= in_child(xaead_msg);
 		bad |= in_child(aead_ad);

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # patch/check.sh: the code under test is the upstream code with patch/wgpatch.py applied, and nothing else.  Copies
-# the unmodified upstream files (patch/tree.sh --orig), runs patch/wgpatch.py there (the two patches of
-# patch/series/ verbatim, then the rewrites P01-P21 of DEVIATIONS.md, and the checks of the extracted texts), and
-# compares every file of the code under test with this repository's.
+# the unmodified upstream files (patch/tree.sh --orig), runs patch/wgpatch.py there (the two patches of patch/series/
+# verbatim, then the rewrites and the checks of the extracted texts), and compares every file of the code under test with
+# this repository's.
 set -euo pipefail
 R=$(cd "$(dirname "$0")/.." && pwd)
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT

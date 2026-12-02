@@ -1952,11 +1952,6 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "nondet_size"
                    (mksignature nil AST.Xlong cc_default)) nil tulong
      cc_default)) ::
- (_nondet_bytes,
-   Gfun(External (EF_external "nondet_bytes"
-                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
-                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
-     cc_default)) ::
  (_quickproof_malloc,
    Gfun(External (EF_external "quickproof_malloc"
                    (mksignature (AST.Xlong :: nil) AST.Xptr cc_default))
@@ -1965,7 +1960,11 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "quickproof_free"
                    (mksignature (AST.Xptr :: nil) AST.Xvoid cc_default))
      ((tptr tvoid) :: nil) tvoid cc_default)) ::
- (_check_failed, Gfun(Internal f_check_failed)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) :: (_check_failed, Gfun(Internal f_check_failed)) ::
  (_bytes_eq, Gfun(Internal f_bytes_eq)) ::
  (_bytes_zero, Gfun(Internal f_bytes_zero)) ::
  (_bytes_copy, Gfun(Internal f_bytes_copy)) ::
@@ -1997,7 +1996,7 @@ Definition global_definitions : list (ident * globdef fundef type) :=
 
 Definition public_idents : list ident :=
 (_main :: _poly1305_final :: _poly1305_update :: _poly1305_init ::
- _quickproof_free :: _quickproof_malloc :: _nondet_bytes :: _nondet_size ::
+ _nondet_bytes :: _quickproof_free :: _quickproof_malloc :: _nondet_size ::
  ___builtin_debug :: ___builtin_write32_reversed ::
  ___builtin_write16_reversed :: ___builtin_read32_reversed ::
  ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::

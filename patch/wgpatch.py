@@ -2,18 +2,16 @@
 """wgpatch.py: the patch of the code under test, run at the root of a tree that holds the unmodified upstream files
 (patch/check.sh shows that it turns them into this repository's files).
 
-First the two patches of patch/series/ (rows P22, P23 of DEVIATIONS.md): patches 4/5 "lib/crypto: poly1305: Take a
-size_t length in poly1305_update()" and 5/5 "lib/crypto: chacha: Take a size_t length in chacha_crypt()" of the
-lib/crypto series "lib/crypto: Handle large lengths in poly1305 and chacha20poly1305" (the four files they touch are
-byte-identical between the series' base and the pin; patches 1-3 of the series change only the arm64, MIPS and
-RISC-V poly1305 glue code, which is not built here).  They are applied VERBATIM: every hunk must match at exactly its
-stated line with its exact context (no offset, no fuzz), and every patched file must hash to the git blob of the
-patch's `index` line before and after (apply_series).  Their lines carry no QUICKPROOF marker, because they are the
-series' text itself.  They change results only where upstream is wrong (patch/tests/big.sh, patch/diff.sh).
+First the two patches of patch/series/ (P22, P23): patches 4/5 "lib/crypto: poly1305: Take a size_t length in
+poly1305_update()" and 5/5 "lib/crypto: chacha: Take a size_t length in chacha_crypt()" of the lib/crypto series "lib/crypto:
+Handle large lengths in poly1305 and chacha20poly1305" (the four files they touch are byte-identical between the series' base
+and the pin; patches 1-3 of the series change only the arm64, MIPS and RISC-V poly1305 glue code, which is not built here).  They
+are applied verbatim: every hunk must match at exactly its stated line with its exact context (no offset, no fuzz), and every
+patched file must hash to the git blob of the patch's `index` line before and after (apply_series).  Their lines carry no
+QUICKPROOF marker, because they are the series' text itself.  They change results only at lengths of 2^32 bytes and more.
 
-Then the idiom hunks P01-P21; each is marked QUICKPROOF Pnn in the patched source and changes no result:
-patch/diff.sh runs the unmodified and the patched code on the same inputs (ASan/UBSan) and compares every output
-byte and return value; patch/diff.sh --coverage shows that every hunk is executed.
+Then the idiom hunks.  Every one is a construct that clightgen cannot take or VST cannot reason about, rewritten so that it
+behaves the same on every input.  Each is marked QUICKPROOF Pnn in the patched source.
 
 Kinds of hunks:
   - goto: VST has no rule for goto.  A function whose gotos all jump forward to one label before the common exit
@@ -24,11 +22,12 @@ Kinds of hunks:
     byte-order helpers (little endian, as x86_64).
   - struct copies and compound literals: VST has no struct assignment; CompCert rejects the empty compound
     literal `(struct T){}` (C23).  Written as element loops / memset.
-  - the scatterlist AEAD functions (data path, not called by the handshake) are compiled out.
-Also checked here: patch/counter_validate.c still holds upstream's counter_validate byte for byte (S19),
-patch/data_header.c holds upstream's validate_header_len with exactly the three substitutions of its reduction
-(S24), and patch/wg_shim.c holds upstream's wg_birthdate_has_expired (S18), so that the patch fails if the pin
-and the extracted text diverge.
+  - enumerators: CompCert gives every enumerator type int and truncates; gcc gives those of `enum limits` type
+    unsigned long.  They are written as macros of that type.
+Also checked here: patch/counter_validate.c still holds upstream's counter_validate byte for byte,
+patch/data_header.c holds upstream's validate_header_len with exactly the three substitutions of its reduction,
+and patch/wg_shim.c holds upstream's wg_birthdate_has_expired, so that the patch fails if the pin and the extracted
+text diverge.
 """
 import re
 import sys
@@ -266,6 +265,20 @@ out:
     write(p, s)
 
 
+def patch_messages(p):
+    # P18: CompCert types every enumerator int and truncates; gcc types those of `enum limits` unsigned long
+    s = read(p)
+    a = s.index('enum limits {\n')
+    b = s.index('};\n', a) + 3
+    names = re.findall(r'^\t(\w+) = (.*?),?(?: /\*.*\*/)?$', s[a:b], re.M)
+    if len(names) != 13:
+        sys.exit('wgpatch: P18: expected 13 enumerators of enum limits, found %d' % len(names))
+    new = '/* QUICKPROOF P18: was `enum limits`: these constants have type unsigned long in gcc, and CompCert gives an enumerator\n' \
+          ' * type int and truncates it */\n'
+    new += ''.join('#define %s ((unsigned long)(%s))\n' % nv for nv in names)
+    write(p, s[:a] + new + s[b:])
+
+
 def patch_cookie(p):
     s = read(p)
     s = goto_to_break(s, 'enum cookie_mac_state wg_cookie_validate_packet(struct cookie_checker *checker,',
@@ -278,7 +291,7 @@ def patch_cookie(p):
 
 
 def check_counter(tree_receive, unit):
-    """S19: patch/counter_validate.c holds upstream's counter_validate byte for byte."""
+    """patch/counter_validate.c holds upstream's counter_validate byte for byte."""
     src = read(tree_receive)
     a = src.index('/* This is RFC6479, a replay detection bitmap algorithm that avoids bitshifts */')
     b = src.index('#include "selftest/counter.c"')
@@ -291,17 +304,17 @@ def check_counter(tree_receive, unit):
 
 
 def check_data_header(tree_receive, unit):
-    """S24: patch/data_header.c holds upstream's validate_header_len with exactly three substitutions: the
+    """patch/data_header.c holds upstream's validate_header_len with exactly three substitutions: the
     signature (non-static, the two skb accessors as parameters), SKB_TYPE_LE32(skb) -> type, skb->len -> len."""
     a, b = function(read(tree_receive), 'static size_t validate_header_len(struct sk_buff *skb)\n')
     up = read(tree_receive)[a:b]
     up = sub1(up, 'static size_t validate_header_len(struct sk_buff *skb)\n',
-              'size_t wg_validate_header_len(u32 type, size_t len)\n', 'S24 signature')
+              'size_t wg_validate_header_len(u32 type, size_t len)\n', 'signature')
     if up.count('SKB_TYPE_LE32(skb)') != 4 or up.count('skb->len') != 5:
-        sys.exit('wgpatch: S24: validate_header_len in receive.c no longer reads SKB_TYPE_LE32(skb) 4x, skb->len 5x')
+        sys.exit('wgpatch: data_header: validate_header_len in receive.c does not read SKB_TYPE_LE32(skb) 4x, skb->len 5x')
     up = up.replace('SKB_TYPE_LE32(skb)', 'type').replace('skb->len', 'len')
     if 'skb' in up:
-        sys.exit('wgpatch: S24: validate_header_len in receive.c reads the skb beyond the two reduced accessors')
+        sys.exit('wgpatch: data_header: validate_header_len in receive.c reads the skb beyond the two reduced accessors')
     u = read(unit)
     x = u.index('/* ---- BEGIN REDUCED receive.c ---- */\n') + len('/* ---- BEGIN REDUCED receive.c ---- */\n')
     y = u.index('/* ---- END REDUCED receive.c ---- */')
@@ -317,7 +330,7 @@ def patch_counter(p):
 
 
 def check_timers(unit):
-    """S18: wg_birthdate_has_expired in patch/wg_shim.c is upstream's body (drivers/net/wireguard/timers.c)."""
+    """wg_birthdate_has_expired in patch/wg_shim.c is upstream's body (drivers/net/wireguard/timers.c)."""
     upstream = '''bool wg_birthdate_has_expired(u64 birthday_nanoseconds, u64 expiration_seconds)
 {
 	return (s64)(birthday_nanoseconds + expiration_seconds * NSEC_PER_SEC)
@@ -330,6 +343,10 @@ def check_timers(unit):
 
 def patch_blake2s(p):
     s = read(p)
+    # P11 uses get_unaligned_le32, which blake2s.c does not get from the headers it includes in a kernel build
+    s = sub1(s, '#include <linux/string.h>\n#include <linux/unroll.h>\n',
+             '#include <linux/string.h>\n#include <linux/unaligned.h> /* QUICKPROOF P11: get_unaligned_le32 */\n'
+             '#include <linux/unroll.h>\n', 'P11 include')
     s = sub1(s, '''		memcpy(m, data, BLAKE2S_BLOCK_SIZE);
 		le32_to_cpu_array(m, ARRAY_SIZE(m));
 		memcpy(v, ctx->h, 32);
@@ -460,12 +477,7 @@ def patch_aead(p):
 
 	ret = crypto_memneq(b.block0, src + dst_len, POLY1305_DIGEST_SIZE);
 ''', 'P17 mac')
-    # P18: the scatterlist functions (data path) compiled out
     s = s + tail
-    a = s.index('static\nbool chacha20poly1305_crypt_sg_inplace(')
-    b = s.index('EXPORT_SYMBOL(chacha20poly1305_decrypt_sg_inplace);\n') + len('EXPORT_SYMBOL(chacha20poly1305_decrypt_sg_inplace);\n')
-    s = (s[:a] + '/* QUICKPROOF P18: the scatterlist functions (data path, never called by the handshake) are compiled out */\n'
-         '#if 0\n' + s[a:b] + '#endif /* QUICKPROOF P18 */\n' + s[b:])
     write(p, s)
 
 
@@ -476,6 +488,10 @@ def patch_poly1305(p, internal):
              'P19 poly1305_final')
     write(p, s)
     s = read(internal)
+    # P20 uses memset, which this header does not get from the headers it includes in a kernel build
+    s = sub1(s, '#include <crypto/poly1305.h>\n#include <linux/types.h>\n',
+             '#include <crypto/poly1305.h>\n#include <linux/string.h> /* QUICKPROOF P20: memset */\n#include <linux/types.h>\n',
+             'P20 include')
     s = sub1(s, '\t*state = (struct poly1305_state){};\n',
              '\tmemset(state, 0, sizeof(*state)); /* QUICKPROOF P20: was *state = (struct poly1305_state){}; (C23 empty literal, struct assignment) */\n',
              'P20 poly1305_core_init')
@@ -525,6 +541,7 @@ def main():
     check_counter('drivers/net/wireguard/receive.c', 'patch/counter_validate.c')
     check_data_header('drivers/net/wireguard/receive.c', 'patch/data_header.c')
     check_timers('patch/wg_shim.c')
+    patch_messages('drivers/net/wireguard/messages.h')
     patch_noise('drivers/net/wireguard/noise.c')
     patch_cookie('drivers/net/wireguard/cookie.c')
     patch_counter('patch/counter_validate.c')

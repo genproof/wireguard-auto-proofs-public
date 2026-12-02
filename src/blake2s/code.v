@@ -102,6 +102,7 @@ Definition _memcpy : ident := $"memcpy".
 Definition _memset : ident := $"memset".
 Definition _memzero_explicit : ident := $"memzero_explicit".
 Definition _nblocks : ident := $"nblocks".
+Definition _nondet_bytes : ident := $"nondet_bytes".
 Definition _out : ident := $"out".
 Definition _outlen : ident := $"outlen".
 Definition _p : ident := $"p".
@@ -111,6 +112,7 @@ Definition _s : ident := $"s".
 Definition _shift : ident := $"shift".
 Definition _t : ident := $"t".
 Definition _v : ident := $"v".
+Definition _wg_shim_warn : ident := $"wg_shim_warn".
 Definition _word : ident := $"word".
 Definition _t'1 : ident := 128%positive.
 Definition _t'10 : ident := 137%positive.
@@ -322,11 +324,17 @@ Definition f_memzero_explicit := {|
   fn_vars := nil;
   fn_temps := nil;
   fn_body :=
-(Scall None
-  (Evar _memset (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
-                  (tptr tvoid) cc_default))
-  ((Etempvar _s (tptr tvoid)) :: (Econst_int (Int.repr 0) tint) ::
-   (Etempvar _count tulong) :: nil))
+(Ssequence
+  (Scall None
+    (Evar _memset (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
+                    (tptr tvoid) cc_default))
+    ((Etempvar _s (tptr tvoid)) :: (Econst_int (Int.repr 0) tint) ::
+     (Etempvar _count tulong) :: nil))
+  (Scall None
+    (Evar _nondet_bytes (Tfunction ((tptr tuchar) :: tulong :: nil) tvoid
+                          cc_default))
+    ((Ecast (Etempvar _s (tptr tvoid)) (tptr tuchar)) ::
+     (Econst_int (Int.repr 0) tint) :: nil)))
 |}.
 
 Definition f_ror32 := {|
@@ -604,7 +612,11 @@ Definition f_blake2s_compress_generic := {|
                (_t'37, tuint) :: (_t'36, tuint) :: (_t'35, tuint) :: nil);
   fn_body :=
 (Ssequence
-  (Sset _t'1 (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Sset _t'1 (Econst_int (Int.repr 0) tint))
+    (Sifthenelse (Etempvar _t'1 tint)
+      (Scall None (Evar _wg_shim_warn (Tfunction nil tint cc_default)) nil)
+      Sskip))
   (Swhile
     (Ebinop Ogt (Etempvar _nblocks tulong) (Econst_int (Int.repr 0) tint)
       tint)
@@ -3618,7 +3630,11 @@ Definition f_blake2s_final := {|
                (_t'2, tuint) :: nil);
   fn_body :=
 (Ssequence
-  (Sset _t'1 (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Sset _t'1 (Econst_int (Int.repr 0) tint))
+    (Sifthenelse (Etempvar _t'1 tint)
+      (Scall None (Evar _wg_shim_warn (Tfunction nil tint cc_default)) nil)
+      Sskip))
   (Ssequence
     (Scall None
       (Evar _blake2s_set_lastblock (Tfunction
@@ -3988,8 +4004,16 @@ Definition global_definitions : list (ident * globdef fundef type) :=
                    (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil)
                      AST.Xptr cc_default))
      ((tptr tvoid) :: tint :: tulong :: nil) (tptr tvoid) cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
  (_memzero_explicit, Gfun(Internal f_memzero_explicit)) ::
- (_ror32, Gfun(Internal f_ror32)) ::
+ (_wg_shim_warn,
+   Gfun(External (EF_external "wg_shim_warn"
+                   (mksignature nil AST.Xint cc_default)) nil tint
+     cc_default)) :: (_ror32, Gfun(Internal f_ror32)) ::
  (_get_unaligned_le32, Gfun(Internal f_get_unaligned_le32)) ::
  (_blake2s_sigma, Gvar v_blake2s_sigma) ::
  (_blake2s_increment_counter, Gfun(Internal f_blake2s_increment_counter)) ::
@@ -3999,8 +4023,8 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_blake2s_final, Gfun(Internal f_blake2s_final)) :: nil).
 
 Definition public_idents : list ident :=
-(_blake2s_final :: _blake2s_update :: _memset :: _memcpy ::
- ___builtin_debug :: ___builtin_write32_reversed ::
+(_blake2s_final :: _blake2s_update :: _wg_shim_warn :: _nondet_bytes ::
+ _memset :: _memcpy :: ___builtin_debug :: ___builtin_write32_reversed ::
  ___builtin_write16_reversed :: ___builtin_read32_reversed ::
  ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::
  ___builtin_fmsub :: ___builtin_fmadd :: ___builtin_fmin ::

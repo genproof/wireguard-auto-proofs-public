@@ -1,4 +1,4 @@
-// patch/tests/refcount_check.c: driver of refcount_check.sh (QUICKPROOF S04).  The shim's refcount_t operations
+// patch/tests/refcount_check.c: driver of refcount_check.sh.  The shim's refcount_t operations
 // against the kernel's text (k_*, compiled from include/linux/refcount.h and lib/refcount.c by the script).
 #include <stdbool.h>
 #include <stdint.h>

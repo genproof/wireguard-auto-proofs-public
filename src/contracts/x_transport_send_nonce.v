@@ -81,11 +81,6 @@ Proof. vm_compute. reflexivity. Qed.
 (* ---------------------------------------------------------------------- *)
 (* THE THEOREM.                                                            *)
 (* ---------------------------------------------------------------------- *)
-(* Generated here as `Theorem x_transport_send_nonce : harness_safe whole_prog.`, it is
-   stated and proved (Qed) in src/contracts/laws.v, on this file's
-   whole_prog:
-     Theorem x_transport_send_nonce :
-       harness_safe WgNoise.contracts.x_transport_send_nonce.whole_prog.
-   It cannot be proved here: the proof Requires this file for whole_prog.
-   `qp verify` checks its elaborated statement and whole_prog against the
-   contract commit. *)
+Theorem x_transport_send_nonce : harness_safe whole_prog.
+Proof.
+Admitted.

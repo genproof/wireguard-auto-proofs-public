@@ -433,7 +433,18 @@ Definition f_main := {|
                                                      (Ebinop Oeq
                                                        (Ebinop Oge
                                                          (Etempvar _nonce tulong)
-                                                         (Econst_int (Int.repr (-8130)) tint)
+                                                         (Ecast
+                                                           (Ebinop Osub
+                                                             (Ebinop Osub
+                                                               (Ecast
+                                                                 (Eunop Onotint
+                                                                   (Econst_long (Int64.repr 0) tulong)
+                                                                   tulong)
+                                                                 tulong)
+                                                               (Econst_int (Int.repr 8128) tint)
+                                                               tulong)
+                                                             (Econst_int (Int.repr 1) tint)
+                                                             tulong) tulong)
                                                          tint)
                                                        (Ebinop Oge
                                                          (Etempvar _nonce tulong)
@@ -454,8 +465,17 @@ Definition f_main := {|
                                       Sbreak)
                                     (Sifthenelse (Ebinop Oge
                                                    (Etempvar _nonce tulong)
-                                                   (Econst_int (Int.repr (-8130)) tint)
-                                                   tint)
+                                                   (Ecast
+                                                     (Ebinop Osub
+                                                       (Ebinop Osub
+                                                         (Ecast
+                                                           (Eunop Onotint
+                                                             (Econst_long (Int64.repr 0) tulong)
+                                                             tulong) tulong)
+                                                         (Econst_int (Int.repr 8128) tint)
+                                                         tulong)
+                                                       (Econst_int (Int.repr 1) tint)
+                                                       tulong) tulong) tint)
                                       (Sassign
                                         (Efield
                                           (Efield

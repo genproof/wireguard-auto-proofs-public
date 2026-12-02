@@ -1,12 +1,11 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 /*
- * QUICKPROOF S09 SHIM for include/crypto/utils.h: the same interface in plain C, byte by byte.
+ * QUICKPROOF SHIM for include/crypto/utils.h: the same interface in plain C, on bytes.
  *
- * Upstream's crypto_xor_cpy/__crypto_xor work in words chosen by pointer alignment (casts of pointers to
- * integers, word loads through u64 pointers), which have no meaning in CompCert's memory model; the kernel's
- * crypto_memneq is an optimisation barrier around the same OR of differences.  Both are replaced by the
- * obvious loops, with the upstream results (crypto_memneq: 0 when equal, 1 otherwise).  memzero_explicit is
- * memset (quickproof_kernel.h).
+ * Upstream's crypto_xor_cpy/__crypto_xor work in words through u64 pointers, which have no meaning in CompCert's memory
+ * model; the kernel's crypto_memneq is an optimisation barrier around the same OR of differences.  Both are written on
+ * bytes with the upstream results (crypto_memneq: 0 when equal, 1 otherwise), for overlapping buffers too: wg_shim.c keeps
+ * the word groups of x86_64.  memzero_explicit is memset with a barrier (quickproof_kernel.h).
  */
 #ifndef _CRYPTO_UTILS_H
 #define _CRYPTO_UTILS_H

@@ -4,7 +4,8 @@
    The theorem is QuickProof.Contract.harness_safe of the whole program: the
    harness harness/ae_split_blake2s.c linked with the units it needs (per-law linking,
    LINK=per-law in quickproof.conf; docs/LINKING.md of the framework):
-     lib/crypto/blake2s.c, quickproof/libc/libc.c.
+     lib/crypto/blake2s.c, patch/wg_shim.c,
+     quickproof/libc/libc.c.
    By VST's adequacy theorem, in the honest external world QuickProof.Env: for
    every value the nondet_* functions may return, no execution has undefined
    behaviour; the harness executes undefined behaviour exactly when one of
@@ -21,7 +22,7 @@
      drivers/net/wireguard/noise.c, drivers/net/wireguard/cookie.c, patch/counter_validate.c,
      patch/data_header.c, lib/crypto/chacha.c, lib/crypto/chacha-block-generic.c,
      lib/crypto/poly1305.c, lib/crypto/poly1305-donna32.c, lib/crypto/chacha20poly1305.c,
-     lib/crypto/curve25519.c, lib/crypto/curve25519-fiat32.c, patch/wg_shim.c,
+     lib/crypto/curve25519.c, lib/crypto/curve25519-fiat32.c,
      quickproof/libc/malloc_unit.c. *)
 
 Require Import VST.floyd.proofauto.
@@ -29,6 +30,7 @@ Require Import VST.floyd.VSU.
 Require Import QuickProof.Contract.
 Require QuickProof.Link.
 Require WgNoise.units.Blake2s.
+Require WgNoise.units.Shim.
 Require WgNoise.units.Libc.
 Require WgNoise.harness.ae_split_blake2s.code.
 
@@ -38,7 +40,8 @@ Module Harness.
 End Harness.
 
 (* The link must succeed (`Errors.OK`); the order is irrelevant. *)
-Definition link_Libc := ltac:(QPlink_progs Libc.qp Blake2s.qp).
+Definition link_Shim := ltac:(QPlink_progs Shim.qp Blake2s.qp).
+Definition link_Libc := ltac:(QPlink_progs Libc.qp link_Shim).
 Definition whole_prog := ltac:(QPlink_progs Harness.qp link_Libc).
 
 (* The globals whole_prog declares without defining, besides the functions of
@@ -55,11 +58,6 @@ Proof. vm_compute. reflexivity. Qed.
 (* ---------------------------------------------------------------------- *)
 (* THE THEOREM.                                                            *)
 (* ---------------------------------------------------------------------- *)
-(* Generated here as `Theorem ae_split_blake2s : harness_safe whole_prog.`, it is
-   stated and proved (Qed) in src/contracts/laws.v, on this file's
-   whole_prog:
-     Theorem ae_split_blake2s :
-       harness_safe WgNoise.contracts.ae_split_blake2s.whole_prog.
-   It cannot be proved here: the proof Requires this file for whole_prog.
-   `qp verify` checks its elaborated statement and whole_prog against the
-   contract commit. *)
+Theorem ae_split_blake2s : harness_safe whole_prog.
+Proof.
+Admitted.

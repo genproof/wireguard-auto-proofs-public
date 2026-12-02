@@ -1,38 +1,37 @@
 #!/usr/bin/env bash
-# patch/diff.sh [ITERATIONS] [SEEDS] [--coverage]: the differential test of the patch (DEVIATIONS.md).
+# patch/diff.sh [ITERATIONS] [SEEDS] [--coverage]: the seeded differential test of the patches.
 #
-# Copies the unmodified upstream code and this repository's code (patch/tree.sh --orig, patch/tree.sh), builds
-# patch/diff.c against each (all units of quickproof.conf with the same shim; gcc -O1, ASan+UBSan, aborting on the
-# first report), runs both with the same seeds and compares their outputs, section by section (every output byte
-# and return value).  Also checks that nothing in the handshake
-# refers to the scatterlist functions the patch compiles out (P18).  With --coverage: a gcov build of the
-# patched tree, reporting the execution count of every line marked QUICKPROOF (every hunk must be executed).
-# The series P22/P23 (poly1305_update's loop giving poly1305_blocks at most round_down(min(nbytes, UINT_MAX), 16)
-# bytes per call; chacha_crypt's loop of round_down(UINT_MAX, 64)-byte chunks while more than UINT_MAX bytes
-# remain) is also built with small limits, so that the loops run several iterations on the driver's short inputs:
-# "small1" (chacha_crypt: chunks of round_down(127, 64) = 64 bytes while more than 127 remain; poly1305_update: at
-# most 16 bytes per poly1305_blocks call) and "small2" (192 bytes while more than 255 remain; at most 48 bytes);
-# copies of the patched tree with smaller limits substituted for UINT_MAX in the series' lines.  Their
-# outputs must equal upstream's too.  Sanity (seed 1 only, must DIFFER): "badchacha" rounds the chacha chunk
-# to 32 bytes (96: not a multiple of the ChaCha block), "badpoly" rounds the Poly1305 chunk to 8 bytes.
+# Builds patch/diff.c against upstream's code, C2's code and this repository's code (C3), all units of quickproof.conf with this
+# branch's shim, gcc -O1, ASan+UBSan, aborting on the first report, runs them with the same seeds and compares their outputs,
+# section by section (every output byte and return value).  With --coverage: a gcov build of C3, reporting the execution count of
+# every line marked QUICKPROOF (every hunk must be executed).
+# The loops of P22 (poly1305_update gives poly1305_blocks at most round_down(min(nbytes, UINT_MAX), 16) bytes per call) and P23
+# (chacha_crypt's chunks of round_down(UINT_MAX, 64) bytes while more than UINT_MAX bytes remain) are also built with small
+# limits, so that they run several iterations on short inputs: "small1" (chunks of 64 bytes while more than 127 remain; at most
+# 16 bytes per poly1305_blocks call) and "small2" (192 bytes while more than 255 remain; at most 48 bytes).  Their outputs must
+# equal upstream's too.  Sanity (seed 1 only, must DIFFER): "badchacha" rounds the chacha chunk to 32 bytes, "badpoly" the
+# Poly1305 chunk to 8 bytes.
 set -euo pipefail
 PROJ=$(cd "$(dirname "$0")/.." && pwd)
 ITERS=${1:-20000}; SEEDS=${2:-5}; COV=${3:-}
-W=$(mktemp -d /tmp/wg-diff.XXXXXX)
+W=$(mktemp -d "${TMPDIR:-/tmp}/wg-diff.XXXXXX")
 [ -z "${KEEP:-}" ] && trap 'rm -rf "$W"' EXIT; echo "work dir: $W"
 "$PROJ/patch/tree.sh" "$W/orig" --orig >/dev/null
 "$PROJ/patch/tree.sh" "$W/patched" >/dev/null
+"$PROJ/patch/tests/stage.sh" "$W/c2" c2 >/dev/null
+rm -rf "$W/c2/patch/include"; cp -r "$W/patched/patch/include" "$W/patched/patch/wg_shim.c" "$W/c2/patch/"   # the same shim
 UNITS_LIST="drivers/net/wireguard/noise.c drivers/net/wireguard/cookie.c patch/counter_validate.c lib/crypto/blake2s.c
  lib/crypto/chacha.c lib/crypto/chacha-block-generic.c lib/crypto/poly1305.c lib/crypto/poly1305-donna32.c
  lib/crypto/chacha20poly1305.c lib/crypto/curve25519.c lib/crypto/curve25519-fiat32.c patch/wg_shim.c quickproof/libc/libc.c"
 build() {   # build TREE OUT EXTRA-FLAGS...
   local t=$1 out=$2; shift 2
-  local fl=(-O1 -g -w "$@" -Ipatch/include -Idrivers/net/wireguard -Iinclude -Iquickproof/include -Iharness
+  local fl=(-std=gnu11 -O1 -g -w "$@" -Ipatch/include -Idrivers/net/wireguard -Iinclude -Iquickproof/include -Iharness
             -isystem "$(gcc -print-file-name=include)" -DCONFIG_CRYPTO_LIB_POLY1305_RSIZE=1)
   mkdir -p "$out"
   local objs=()
   for u in $UNITS_LIST; do
-    (cd "$t" && gcc "${fl[@]}" -c "$u" -o "$out/$(basename "$u" .c).o"); objs+=("$out/$(basename "$u" .c).o")
+    local d=(); [ "$u" = patch/wg_shim.c ] && d=(-Dcalloc=diff_calloc)
+    (cd "$t" && gcc "${fl[@]}" "${d[@]}" -c "$u" -o "$out/$(basename "$u" .c).o"); objs+=("$out/$(basename "$u" .c).o")
   done
   (cd "$t" && gcc "${fl[@]}" -c "$PROJ/patch/diff.c" -o "$out/diff.o")
   gcc "$@" "${objs[@]}" "$out/diff.o" -o "$out/diff"
@@ -40,6 +39,7 @@ build() {   # build TREE OUT EXTRA-FLAGS...
 SAN=(-fsanitize=address,undefined -fno-sanitize-recover=all)
 build "$W/orig" "$W/b_orig" "${SAN[@]}"
 build "$W/patched" "$W/b_patched" "${SAN[@]}"
+build "$W/c2" "$W/b_c2" "${SAN[@]}"
 variant() {   # variant NAME CHACHA_LIMIT CHACHA_ROUND POLY_LIMIT POLY_ROUND: the patched tree with smaller limits
   cp -r "$W/patched" "$W/$1"
   python3 - "$W/$1" "$2" "$3" "$4" "$5" <<'PYEOF' || { echo "series lines not found"; exit 1; }
@@ -58,13 +58,11 @@ sub(t + '/lib/crypto/poly1305.c', 'round_down(min(nbytes, UINT_MAX),\n\t\t\t\t\t
 PYEOF
   build "$W/$1" "$W/b_$1" "${SAN[@]}"
 }
-VARIANTS="small1 small2"
+VARIANTS="c2 small1 small2"
 variant small1 127U CHACHA_BLOCK_SIZE 16 POLY1305_BLOCK_SIZE
 variant small2 255U CHACHA_BLOCK_SIZE 50 POLY1305_BLOCK_SIZE
 variant badchacha 100U 32 UINT_MAX POLY1305_BLOCK_SIZE
 variant badpoly UINT_MAX CHACHA_BLOCK_SIZE 50 8
-# P18: the scatterlist functions are not referenced by the handshake code (upstream objects)
-if nm "$W/b_orig/noise.o" "$W/b_orig/cookie.o" | grep -q sg_inplace; then echo "P18: handshake refers to the sg functions"; exit 1; fi
 fail=0
 for s in $(seq 1 "$SEEDS"); do
   a=$(ASAN_OPTIONS=detect_leaks=0 "$W/b_orig/diff" "$ITERS" "$s")

@@ -1007,11 +1007,6 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "nondet_size"
                    (mksignature nil AST.Xlong cc_default)) nil tulong
      cc_default)) ::
- (_nondet_bytes,
-   Gfun(External (EF_external "nondet_bytes"
-                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
-                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
-     cc_default)) ::
  (_gp_assert,
    Gfun(External (EF_external "gp_assert"
                    (mksignature (AST.Xint :: nil) AST.Xvoid cc_default))
@@ -1020,6 +1015,11 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "quickproof_malloc"
                    (mksignature (AST.Xlong :: nil) AST.Xptr cc_default))
      (tulong :: nil) (tptr tvoid) cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
  (_get_unaligned_le32, Gfun(Internal f_get_unaligned_le32)) ::
  (_chacha_init_consts, Gfun(Internal f_chacha_init_consts)) ::
  (_chacha_init, Gfun(Internal f_chacha_init)) ::
@@ -1037,8 +1037,8 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  nil).
 
 Definition public_idents : list ident :=
-(_main :: _chacha_crypt :: _quickproof_malloc :: _gp_assert ::
- _nondet_bytes :: _nondet_size :: _nondet_u32 :: _nondet_u8 ::
+(_main :: _chacha_crypt :: _nondet_bytes :: _quickproof_malloc ::
+ _gp_assert :: _nondet_size :: _nondet_u32 :: _nondet_u8 ::
  ___builtin_debug :: ___builtin_write32_reversed ::
  ___builtin_write16_reversed :: ___builtin_read32_reversed ::
  ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::

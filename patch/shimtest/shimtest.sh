@@ -9,14 +9,14 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 R=$(cd "$HERE/../.." && pwd)
 ITERS=${1:-20000}; SEEDS=${2:-5}
 U=$("$R/patch/upstream.sh")
-W=$(mktemp -d /tmp/wg-shimtest.XXXXXX); trap 'rm -rf "$W"' EXIT
+W=$(mktemp -d "${TMPDIR:-/tmp}/wg-shimtest.XXXXXX"); trap 'rm -rf "$W"' EXIT
 "$R/patch/tree.sh" "$W/tree" >/dev/null
 T=$W/tree
 mkdir -p "$W/up/include/crypto"
 cp "$U/drivers/net/wireguard/peerlookup.c" "$U/drivers/net/wireguard/peerlookup.h" "$U/lib/crypto/utils.c" \
    "$U/lib/crypto/memneq.c" "$W/up/"
 cp "$U/include/crypto/utils.h" "$W/up/include/crypto/utils.h"
-SAN=(-O1 -g -w -fsanitize=address,undefined -fno-sanitize-recover=all)
+SAN=(-std=gnu11 -O1 -g -w -fsanitize=address,undefined -fno-sanitize-recover=all)
 GI=$(gcc -print-file-name=include)
 UP=(-DUPSTREAM -DCONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS=1 -DCONFIG_64BIT=1 -include "$HERE/env/upstream_extra.h"
     -I"$W/up" -I"$W/up/include" -I"$HERE/env" -I"$HERE" -I"$T/patch/include" -I"$T/drivers/net/wireguard" -I"$T/include"

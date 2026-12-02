@@ -3567,11 +3567,6 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "nondet_size"
                    (mksignature nil AST.Xlong cc_default)) nil tulong
      cc_default)) ::
- (_nondet_bytes,
-   Gfun(External (EF_external "nondet_bytes"
-                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
-                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
-     cc_default)) ::
  (_quickproof_malloc,
    Gfun(External (EF_external "quickproof_malloc"
                    (mksignature (AST.Xlong :: nil) AST.Xptr cc_default))
@@ -3580,6 +3575,11 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "quickproof_free"
                    (mksignature (AST.Xptr :: nil) AST.Xvoid cc_default))
      ((tptr tvoid) :: nil) tvoid cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
  (_chacha20poly1305_encrypt,
    Gfun(External (EF_external "chacha20poly1305_encrypt"
                    (mksignature
@@ -3636,8 +3636,8 @@ Definition global_definitions : list (ident * globdef fundef type) :=
 
 Definition public_idents : list ident :=
 (_main :: _wg_counter_validate :: _chacha20poly1305_decrypt ::
- _chacha20poly1305_encrypt :: _quickproof_free :: _quickproof_malloc ::
- _nondet_bytes :: _nondet_size :: _nondet_u32 :: _nondet_u8 ::
+ _chacha20poly1305_encrypt :: _nondet_bytes :: _quickproof_free ::
+ _quickproof_malloc :: _nondet_size :: _nondet_u32 :: _nondet_u8 ::
  ___builtin_debug :: ___builtin_write32_reversed ::
  ___builtin_write16_reversed :: ___builtin_read32_reversed ::
  ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::

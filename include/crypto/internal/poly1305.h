@@ -7,6 +7,7 @@
 #define _CRYPTO_INTERNAL_POLY1305_H
 
 #include <crypto/poly1305.h>
+#include <linux/string.h> /* QUICKPROOF P20: memset */
 #include <linux/types.h>
 
 /*

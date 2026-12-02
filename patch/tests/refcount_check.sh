@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# patch/tests/refcount_check.sh [TREE]: QUICKPROOF S04 - the shim's refcount_t (patch/wg_shim.c:
+# patch/tests/refcount_check.sh [TREE]: the shim's refcount_t (patch/wg_shim.c:
 # wg_shim_refcount_inc / _inc_not_zero / _dec_and_test) against the KERNEL'S OWN TEXT at the pinned commit:
 # __refcount_add_not_zero, __refcount_add, __refcount_sub_and_test (include/linux/refcount.h) and
 # refcount_warn_saturate (lib/refcount.c), copied out of the upstream files (patch/upstream.sh) and compiled
@@ -62,8 +62,8 @@ open(d + '/kernel_refcount.c', 'w').write(pre + '\n'.join(parts) + post)
 PY
 cd "$T"
 gcc -O1 -fwrapv -w -o "$D/k.o" -c "$D/kernel_refcount.c"
-gcc -O1 -w -fsanitize=address,undefined -fno-sanitize-recover=all -Ipatch/include -Idrivers/net/wireguard -Iinclude \
+gcc -std=gnu11 -O1 -w -fsanitize=address,undefined -fno-sanitize-recover=all -Ipatch/include -Idrivers/net/wireguard -Iinclude \
     -Iquickproof/include -c patch/wg_shim.c -o "$D/shim.o"
-gcc -O1 -w -fsanitize=address,undefined -fno-sanitize-recover=all -c patch/tests/refcount_check.c -o "$D/drv.o"
+gcc -std=gnu11 -O1 -w -fsanitize=address,undefined -fno-sanitize-recover=all -c patch/tests/refcount_check.c -o "$D/drv.o"
 gcc -fsanitize=address,undefined "$D/drv.o" "$D/shim.o" "$D/k.o" -o "$D/refcount_check"
 "$D/refcount_check"

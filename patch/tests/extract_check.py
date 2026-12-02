@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""extract_check.py [TREE]: QUICKPROOF S22 - patch/receive_handshake.c holds upstream's text byte for byte.
+"""extract_check.py [TREE]: patch/receive_handshake.c holds upstream's text byte for byte.
 
 The blocks between `/* ---- BEGIN UPSTREAM receive.c (n) ---- */` and `/* ---- END UPSTREAM receive.c (n) ---- */`
 must be exactly (1) receive.c from `#define SKB_TYPE_LE32(skb)` up to `static int prepare_skb_header(` and (2) from

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * quickproof_net.h: the socket buffer as cookie.c sees it.  QUICKPROOF S16 SHIM (not upstream code).
+ * quickproof_net.h: the socket buffer as cookie.c sees it.  QUICKPROOF SHIM (not upstream code).
  *
  * cookie.c reads skb->data/len (the handshake message), skb->protocol, the IPv4 or IPv6 source address and the
  * UDP source port.  In the kernel ip_hdr/ipv6_hdr/udp_hdr point into the packet headroom; here the three headers

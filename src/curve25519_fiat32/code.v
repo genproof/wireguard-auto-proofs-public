@@ -132,6 +132,7 @@ Definition _main : ident := $"main".
 Definition _memcpy : ident := $"memcpy".
 Definition _memset : ident := $"memset".
 Definition _memzero_explicit : ident := $"memzero_explicit".
+Definition _nondet_bytes : ident := $"nondet_bytes".
 Definition _nz : ident := $"nz".
 Definition _out : ident := $"out".
 Definition _p : ident := $"p".
@@ -328,11 +329,17 @@ Definition f_memzero_explicit := {|
   fn_vars := nil;
   fn_temps := nil;
   fn_body :=
-(Scall None
-  (Evar _memset (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
-                  (tptr tvoid) cc_default))
-  ((Etempvar _s (tptr tvoid)) :: (Econst_int (Int.repr 0) tint) ::
-   (Etempvar _count tulong) :: nil))
+(Ssequence
+  (Scall None
+    (Evar _memset (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
+                    (tptr tvoid) cc_default))
+    ((Etempvar _s (tptr tvoid)) :: (Econst_int (Int.repr 0) tint) ::
+     (Etempvar _count tulong) :: nil))
+  (Scall None
+    (Evar _nondet_bytes (Tfunction ((tptr tuchar) :: tulong :: nil) tvoid
+                          cc_default))
+    ((Ecast (Etempvar _s (tptr tvoid)) (tptr tuchar)) ::
+     (Econst_int (Int.repr 0) tint) :: nil)))
 |}.
 
 Definition f_get_unaligned_le32 := {|
@@ -8471,6 +8478,11 @@ Definition global_definitions : list (ident * globdef fundef type) :=
                    (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil)
                      AST.Xptr cc_default))
      ((tptr tvoid) :: tint :: tulong :: nil) (tptr tvoid) cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
  (_memzero_explicit, Gfun(Internal f_memzero_explicit)) ::
  (_get_unaligned_le32, Gfun(Internal f_get_unaligned_le32)) ::
  (_curve25519_clamp_secret, Gfun(Internal f_curve25519_clamp_secret)) ::
@@ -8505,25 +8517,25 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_curve25519_generic, Gfun(Internal f_curve25519_generic)) :: nil).
 
 Definition public_idents : list ident :=
-(_curve25519_generic :: _memset :: _memcpy :: ___builtin_debug ::
- ___builtin_write32_reversed :: ___builtin_write16_reversed ::
- ___builtin_read32_reversed :: ___builtin_read16_reversed ::
- ___builtin_fnmsub :: ___builtin_fnmadd :: ___builtin_fmsub ::
- ___builtin_fmadd :: ___builtin_fmin :: ___builtin_fmax ::
- ___builtin_expect :: ___builtin_unreachable :: ___builtin_va_end ::
- ___builtin_va_copy :: ___builtin_va_arg :: ___builtin_va_start ::
- ___builtin_membar :: ___builtin_annot_intval :: ___builtin_annot ::
- ___builtin_sel :: ___builtin_memcpy_aligned :: ___builtin_sqrt ::
- ___builtin_fsqrt :: ___builtin_fabsf :: ___builtin_fabs ::
- ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz :: ___builtin_clzll ::
- ___builtin_clzl :: ___builtin_clz :: ___builtin_bswap16 ::
- ___builtin_bswap32 :: ___builtin_bswap :: ___builtin_bswap64 ::
- ___builtin_ais_annot :: ___compcert_i64_umulh :: ___compcert_i64_smulh ::
- ___compcert_i64_sar :: ___compcert_i64_shr :: ___compcert_i64_shl ::
- ___compcert_i64_umod :: ___compcert_i64_smod :: ___compcert_i64_udiv ::
- ___compcert_i64_sdiv :: ___compcert_i64_utof :: ___compcert_i64_stof ::
- ___compcert_i64_utod :: ___compcert_i64_stod :: ___compcert_i64_dtou ::
- ___compcert_i64_dtos :: ___compcert_va_composite ::
+(_curve25519_generic :: _nondet_bytes :: _memset :: _memcpy ::
+ ___builtin_debug :: ___builtin_write32_reversed ::
+ ___builtin_write16_reversed :: ___builtin_read32_reversed ::
+ ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::
+ ___builtin_fmsub :: ___builtin_fmadd :: ___builtin_fmin ::
+ ___builtin_fmax :: ___builtin_expect :: ___builtin_unreachable ::
+ ___builtin_va_end :: ___builtin_va_copy :: ___builtin_va_arg ::
+ ___builtin_va_start :: ___builtin_membar :: ___builtin_annot_intval ::
+ ___builtin_annot :: ___builtin_sel :: ___builtin_memcpy_aligned ::
+ ___builtin_sqrt :: ___builtin_fsqrt :: ___builtin_fabsf ::
+ ___builtin_fabs :: ___builtin_ctzll :: ___builtin_ctzl :: ___builtin_ctz ::
+ ___builtin_clzll :: ___builtin_clzl :: ___builtin_clz ::
+ ___builtin_bswap16 :: ___builtin_bswap32 :: ___builtin_bswap ::
+ ___builtin_bswap64 :: ___builtin_ais_annot :: ___compcert_i64_umulh ::
+ ___compcert_i64_smulh :: ___compcert_i64_sar :: ___compcert_i64_shr ::
+ ___compcert_i64_shl :: ___compcert_i64_umod :: ___compcert_i64_smod ::
+ ___compcert_i64_udiv :: ___compcert_i64_sdiv :: ___compcert_i64_utof ::
+ ___compcert_i64_stof :: ___compcert_i64_utod :: ___compcert_i64_stod ::
+ ___compcert_i64_dtou :: ___compcert_i64_dtos :: ___compcert_va_composite ::
  ___compcert_va_float64 :: ___compcert_va_int64 :: ___compcert_va_int32 ::
  nil).
 

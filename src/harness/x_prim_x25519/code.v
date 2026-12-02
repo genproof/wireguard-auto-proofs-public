@@ -2020,11 +2020,6 @@ Definition global_definitions : list (ident * globdef fundef type) :=
                      {|cc_vararg:=(Some 1); cc_unproto:=false; cc_structret:=false|}))
      (tint :: nil) tvoid
      {|cc_vararg:=(Some 1); cc_unproto:=false; cc_structret:=false|})) ::
- (_nondet_bytes,
-   Gfun(External (EF_external "nondet_bytes"
-                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
-                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
-     cc_default)) ::
  (_quickproof_malloc,
    Gfun(External (EF_external "quickproof_malloc"
                    (mksignature (AST.Xlong :: nil) AST.Xptr cc_default))
@@ -2033,6 +2028,11 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "quickproof_free"
                    (mksignature (AST.Xptr :: nil) AST.Xvoid cc_default))
      ((tptr tvoid) :: nil) tvoid cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
  (_curve25519_generic,
    Gfun(External (EF_external "curve25519_generic"
                    (mksignature (AST.Xptr :: AST.Xptr :: AST.Xptr :: nil)
@@ -2063,8 +2063,8 @@ Definition global_definitions : list (ident * globdef fundef type) :=
 
 Definition public_idents : list ident :=
 (_main :: _curve25519_generate_public :: _curve25519 ::
- _curve25519_generic :: _quickproof_free :: _quickproof_malloc ::
- _nondet_bytes :: ___builtin_debug :: ___builtin_write32_reversed ::
+ _curve25519_generic :: _nondet_bytes :: _quickproof_free ::
+ _quickproof_malloc :: ___builtin_debug :: ___builtin_write32_reversed ::
  ___builtin_write16_reversed :: ___builtin_read32_reversed ::
  ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::
  ___builtin_fmsub :: ___builtin_fmadd :: ___builtin_fmin ::

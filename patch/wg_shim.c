@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * wg_shim.c: the kernel environment of the WireGuard handshake in plain C.  QUICKPROOF SHIM (not upstream code);
- * every item is a row of DEVIATIONS.md (ids S04..S18).
+ * wg_shim.c: the kernel environment of the WireGuard handshake in plain C.  QUICKPROOF SHIM (not upstream code).
  *
- * A library unit like the code under test: it is verified with it, and the laws see its state (clocks,
- * random log, allocation counters, tables).  Everything here is single-threaded.
+ * A library unit like the code under test.  Everything here is single-threaded.
  */
 #include "quickproof_kernel.h"
 #include "quickproof_net.h"
@@ -15,7 +13,7 @@
 #include "ratelimiter.h"
 #include "quickproof.h"
 
-/* ---- QUICKPROOF S06 clocks: set by the harness (any value it draws) ---- */
+/* ---- QUICKPROOF clocks: inputs ---- */
 u64 wg_shim_boottime_ns;          /* ktime_get_coarse_boottime_ns() */
 s64 wg_shim_real_sec;             /* ktime_get_real_ts64(): tv_sec */
 long wg_shim_real_nsec;           /* ktime_get_real_ts64(): tv_nsec, in [0, NSEC_PER_SEC) */
@@ -31,7 +29,7 @@ void ktime_get_real_ts64(struct timespec64 *ts)
 	ts->tv_nsec = wg_shim_real_nsec;
 }
 
-/* ---- QUICKPROOF S07 randomness: any bytes (nondet_*), the last draw logged for the laws ---- */
+/* ---- QUICKPROOF randomness: any bytes (nondet_*), the last draws kept for the specs to compare with ---- */
 u8 wg_shim_random_log[32];        /* the first (at most 32) bytes of the last get_random_bytes* call */
 u8 wg_shim_random_log_prev[32];   /* the same for the call before */
 u32 wg_shim_random_u32;           /* the last get_random_u32() */
@@ -59,23 +57,14 @@ u32 get_random_u32(void)
 	return wg_shim_random_u32;
 }
 
-/* ---- QUICKPROOF S05 allocation: calloc/free, counted ---- */
+/* ---- QUICKPROOF allocation: calloc/free, counted for the specs' no-leak checks ---- */
 unsigned long wg_shim_allocs;         /* successful kzalloc calls */
 unsigned long wg_shim_alloc_failures; /* kzalloc calls that returned NULL */
 unsigned long wg_shim_frees;          /* kfree/kfree_sensitive calls with a non-NULL pointer */
 
-bool wg_shim_fail_next_alloc;         /* test knob (patch/diff.c): the next kzalloc returns NULL */
-
 void *kzalloc(size_t size, gfp_t flags)
 {
-	void *p;
-
-	if (wg_shim_fail_next_alloc) {
-		wg_shim_fail_next_alloc = false;
-		wg_shim_alloc_failures++;
-		return NULL;
-	}
-	p = calloc(1, size);
+	void *p = calloc(1, size);
 
 	(void)flags;
 	if (p)
@@ -93,15 +82,19 @@ void kfree(const void *p)
 	}
 }
 
+/* mm/slab_common.c zeroes the allocation first: memzero_explicit(mem, ksize(mem)).  Both callers free a struct noise_keypair,
+ * which is what kzalloc_obj allocated */
 void kfree_sensitive(const void *p)
 {
+	if (p)
+		memzero_explicit((void *)p, sizeof(struct noise_keypair));
 	kfree(p);
 }
 
-/* ---- QUICKPROOF S08 the zero page ---- */
+/* ---- QUICKPROOF the zero page ---- */
 const u8 quickproof_zero_page[64];
 
-/* ---- QUICKPROOF S09 crypto/utils.h: plain C ---- */
+/* ---- QUICKPROOF crypto/utils.h: plain C ---- */
 unsigned long __crypto_memneq(const void *a, const void *b, size_t size)
 {
 	const u8 *x = (const u8 *)a;
@@ -109,20 +102,235 @@ unsigned long __crypto_memneq(const void *a, const void *b, size_t size)
 	unsigned long neq = 0;
 	size_t i;
 
-	for (i = 0; i < size; i++)
+	for (i = 0; i < size; i++) {
 		neq |= (unsigned long)(x[i] ^ y[i]);
+		/* OPTIMIZER_HIDE_VAR(neq) of lib/crypto/memneq.c, without inline assembly: a compiler cannot drop a call of an
+		 * external function, so it cannot turn the loop into an early exit */
+		nondet_bytes((u8 *)x, 0);
+	}
 	return neq;
 }
 
+/* lib/crypto/utils.c on x86_64: words of 8, 4 and 2 bytes, each read whole before it is written, which decides the result
+ * when dst overlaps a source.  Written with bytes: the kernel's casts to u64 * have no meaning for VST */
 void __crypto_xor(u8 *dst, const u8 *src1, const u8 *src2, unsigned int len)
 {
-	unsigned int i;
+	u8 l[8];
+	unsigned int n, i;
 
-	for (i = 0; i < len; i++)
-		dst[i] = src1[i] ^ src2[i];
+	for (n = 8; n > 1; n = n / 2) {
+		while (len >= n) {
+			for (i = 0; i < n; i++)
+				l[i] = src1[i] ^ src2[i];
+			for (i = 0; i < n; i++)
+				dst[i] = l[i];
+			dst += n;
+			src1 += n;
+			src2 += n;
+			len -= n;
+		}
+	}
+	if (len > 0)
+		dst[0] = src1[0] ^ src2[0];
 }
 
-/* ---- QUICKPROOF S04 refcount_t: include/linux/refcount.h (__refcount_add_not_zero, __refcount_add,
+/* ---- QUICKPROOF WARN_ON and WARN_ON_ONCE: the kernel's log, as a count ---- */
+unsigned long wg_shim_warnings;
+static bool wg_shim_warned_once;
+
+int wg_shim_warn(void)
+{
+	wg_shim_warnings++;
+	return 1;
+}
+
+int wg_shim_warn_once(void)
+{
+	if (!wg_shim_warned_once) {
+		wg_shim_warned_once = true;
+		wg_shim_warnings++;
+	}
+	return 1;
+}
+
+/* ---- QUICKPROOF scatterlists: lib/scatterlist.c and include/linux/scatterlist.h at the pinned commit, with `u8 *page`
+ * for struct page (kmap and nth_page are pointer arithmetic, the cache and pagefault calls do nothing here) ---- */
+static struct scatterlist *sg_next(struct scatterlist *sg)
+{
+	if (sg->end)
+		return NULL;
+
+	sg++;
+	if (unlikely(sg->chain))
+		sg = sg->chain;
+
+	return sg;
+}
+
+int sg_nents(struct scatterlist *sg)
+{
+	int nents;
+
+	for (nents = 0; sg; sg = sg_next(sg))
+		nents++;
+	return nents;
+}
+
+static void __sg_page_iter_start(struct sg_page_iter *piter, struct scatterlist *sglist, unsigned int nents,
+				 unsigned long pgoffset)
+{
+	piter->__pg_advance = 0;
+	piter->__nents = nents;
+
+	piter->sg = sglist;
+	piter->sg_pgoffset = pgoffset;
+}
+
+static int sg_page_count(struct scatterlist *sg)
+{
+	return PAGE_ALIGN(sg->offset + sg->length) >> PAGE_SHIFT;
+}
+
+static bool __sg_page_iter_next(struct sg_page_iter *piter)
+{
+	if (!piter->__nents || !piter->sg)
+		return false;
+
+	piter->sg_pgoffset += piter->__pg_advance;
+	piter->__pg_advance = 1;
+
+	while (piter->sg_pgoffset >= sg_page_count(piter->sg)) {
+		piter->sg_pgoffset -= sg_page_count(piter->sg);
+		piter->sg = sg_next(piter->sg);
+		piter->__nents--;
+		if (!piter->__nents || !piter->sg)
+			return false;
+	}
+
+	return true;
+}
+
+void sg_miter_start(struct sg_mapping_iter *miter, struct scatterlist *sgl, unsigned int nents, unsigned int flags)
+{
+	memset(miter, 0, sizeof(struct sg_mapping_iter));
+
+	__sg_page_iter_start(&miter->piter, sgl, nents, 0);
+	WARN_ON(!(flags & (SG_MITER_TO_SG | SG_MITER_FROM_SG)));
+	miter->__flags = flags;
+}
+
+static bool sg_miter_get_next_page(struct sg_mapping_iter *miter)
+{
+	if (!miter->__remaining) {
+		struct scatterlist *sg;
+
+		if (!__sg_page_iter_next(&miter->piter))
+			return false;
+
+		sg = miter->piter.sg;
+
+		miter->__offset = miter->piter.sg_pgoffset ? 0 : sg->offset;
+		miter->piter.sg_pgoffset += miter->__offset >> PAGE_SHIFT;
+		miter->__offset &= PAGE_SIZE - 1;
+		miter->__remaining = sg->offset + sg->length -
+				     (miter->piter.sg_pgoffset << PAGE_SHIFT) -
+				     miter->__offset;
+		miter->__remaining = min_t(unsigned long, miter->__remaining,
+					   PAGE_SIZE - miter->__offset);
+	}
+
+	return true;
+}
+
+void sg_miter_stop(struct sg_mapping_iter *miter)
+{
+	WARN_ON(miter->consumed > miter->length);
+
+	/* drop resources from the last iteration */
+	if (miter->addr) {
+		miter->__offset += miter->consumed;
+		miter->__remaining -= miter->consumed;
+
+		miter->page = NULL;
+		miter->addr = NULL;
+		miter->length = 0;
+		miter->consumed = 0;
+	}
+}
+
+bool sg_miter_skip(struct sg_mapping_iter *miter, off_t offset)
+{
+	sg_miter_stop(miter);
+
+	while (offset) {
+		off_t consumed;
+
+		if (!sg_miter_get_next_page(miter))
+			return false;
+
+		consumed = min_t(off_t, offset, miter->__remaining);
+		miter->__offset += consumed;
+		miter->__remaining -= consumed;
+		offset -= consumed;
+	}
+
+	return true;
+}
+
+bool sg_miter_next(struct sg_mapping_iter *miter)
+{
+	sg_miter_stop(miter);
+
+	/*
+	 * Get to the next page if necessary.
+	 * __remaining, __offset is adjusted by sg_miter_stop
+	 */
+	if (!sg_miter_get_next_page(miter))
+		return false;
+
+	miter->page = miter->piter.sg->page + ((size_t)miter->piter.sg_pgoffset << PAGE_SHIFT);
+	miter->consumed = miter->length = miter->__remaining;
+
+	miter->addr = miter->page + miter->__offset;
+
+	return true;
+}
+
+size_t sg_copy_buffer(struct scatterlist *sgl, unsigned int nents, void *buf, size_t buflen, off_t skip, bool to_buffer)
+{
+	unsigned int offset = 0;
+	struct sg_mapping_iter miter;
+	unsigned int sg_flags = SG_MITER_LOCAL;
+
+	if (to_buffer)
+		sg_flags |= SG_MITER_FROM_SG;
+	else
+		sg_flags |= SG_MITER_TO_SG;
+
+	sg_miter_start(&miter, sgl, nents, sg_flags);
+
+	if (!sg_miter_skip(&miter, skip))
+		return 0;
+
+	while ((offset < buflen) && sg_miter_next(&miter)) {
+		unsigned int len;
+
+		len = min(miter.length, buflen - offset);
+
+		if (to_buffer)
+			memcpy((u8 *)buf + offset, miter.addr, len);
+		else
+			memcpy(miter.addr, (u8 *)buf + offset, len);
+
+		offset += len;
+	}
+
+	sg_miter_stop(&miter);
+
+	return offset;
+}
+
+/* ---- QUICKPROOF refcount_t: include/linux/refcount.h (__refcount_add_not_zero, __refcount_add,
  * __refcount_sub_and_test with i = 1) and lib/refcount.c (refcount_warn_saturate) at the pinned commit, one thread.
  * The count is the bits of the kernel's int; `old < 0` is wg_shim_refcount_neg(old).  patch/tests/refcount_check.sh
  * runs these against the kernel's own text on every edge value. ---- */
@@ -180,8 +388,8 @@ bool wg_shim_refcount_dec_and_test(unsigned int *r)
 	return false;
 }
 
-/* ---- QUICKPROOF S12 peers: references counted, never freed (peers belong to the harness) ---- */
-unsigned long wg_shim_peer_released;   /* times a peer's reference count reached 0 */
+/* ---- QUICKPROOF peers ---- */
+unsigned long wg_shim_peer_released;   /* times a peer's reference count reached 0, for the specs */
 
 struct wg_peer *wg_peer_get_maybe_zero(struct wg_peer *peer)
 {
@@ -190,10 +398,15 @@ struct wg_peer *wg_peer_get_maybe_zero(struct wg_peer *peer)
 	return peer;
 }
 
+/* peer.c kref_release and rcu_release, without a grace period; the queues and the dst cache are not in this struct wg_peer */
 static void wg_shim_peer_release(struct kref *refcount)
 {
-	(void)refcount;
+	struct wg_peer *peer = container_of(refcount, struct wg_peer, refcount);
+
 	wg_shim_peer_released++;
+	wg_index_hashtable_remove(peer->device->index_hashtable, &peer->handshake.entry);
+	memzero_explicit(peer, sizeof(*peer));
+	free(peer);
 }
 
 void wg_peer_put(struct wg_peer *peer)
@@ -203,7 +416,7 @@ void wg_peer_put(struct wg_peer *peer)
 	kref_put(&peer->refcount, wg_shim_peer_release);
 }
 
-/* ---- QUICKPROOF S14 the public-key table: a list of peers ---- */
+/* ---- QUICKPROOF the public-key table: a list of peers ---- */
 struct wg_peer *wg_pubkey_hashtable_lookup(struct pubkey_hashtable *table,
 					   const u8 pubkey[NOISE_PUBLIC_KEY_LEN])
 {
@@ -218,7 +431,7 @@ struct wg_peer *wg_pubkey_hashtable_lookup(struct pubkey_hashtable *table,
 	return wg_peer_get_maybe_zero(peer);
 }
 
-/* ---- QUICKPROOF S15 the index table: a list of entries ---- */
+/* ---- QUICKPROOF the index table: a list of entries ---- */
 void wg_index_hashtable_remove(struct index_hashtable *table,
 			       struct index_hashtable_entry *entry)
 {
@@ -305,7 +518,7 @@ wg_index_hashtable_lookup(struct index_hashtable *table,
 	return entry;
 }
 
-/* ---- QUICKPROOF S17 the rate limiter: the harness decides ---- */
+/* ---- QUICKPROOF the rate limiter: the answer is an input ---- */
 bool wg_shim_ratelimit_allow;
 
 bool wg_ratelimiter_allow(struct sk_buff *skb, struct net *net)
@@ -315,7 +528,7 @@ bool wg_ratelimiter_allow(struct sk_buff *skb, struct net *net)
 	return wg_shim_ratelimit_allow;
 }
 
-/* ---- QUICKPROOF S18 wg_birthdate_has_expired: upstream's body (drivers/net/wireguard/timers.c) ---- */
+/* ---- QUICKPROOF wg_birthdate_has_expired: upstream's body (drivers/net/wireguard/timers.c) ---- */
 bool wg_birthdate_has_expired(u64 birthday_nanoseconds, u64 expiration_seconds)
 {
 	return (s64)(birthday_nanoseconds + expiration_seconds * NSEC_PER_SEC)

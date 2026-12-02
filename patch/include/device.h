@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * QUICKPROOF S13 SHIM for drivers/net/wireguard/device.h: struct wg_device reduced to what the handshake and the
+ * QUICKPROOF SHIM for drivers/net/wireguard/device.h: struct wg_device reduced to what the handshake and the
  * cookie code touch (the static identity, the two lookup tables, the cookie checker).
  */
 #ifndef _WG_DEVICE_H

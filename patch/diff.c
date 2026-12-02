@@ -1,24 +1,32 @@
 // SPDX-License-Identifier: GPL-2.0
-// patch/diff.c: the differential test of the patch (DEVIATIONS.md P01..P23, S18).  Not a law.
+// patch/diff.c: the seeded differential test of the patches.  Not a spec.
 //
-// patch/diff.sh builds this driver twice, against the unmodified upstream units (patch/tree.sh --orig) and against
-// this repository's units (patch/tree.sh), with the same shim, under ASan/UBSan, and runs both with the same seeds.  The
-// driver calls every patched function through the public API on pseudo-random inputs (degenerate keys, zero
-// points, arbitrary handshake states, corrupted messages, all verdict paths) and folds EVERY output byte and
-// return value into one output hash per section.  Identical outputs = identical behaviour on these
-// inputs.  The environment (nondet_*: keys, random bytes, indices) is this driver's seeded PRNG, so the two
-// builds see the same draws as long as they make the same calls.
-// P22 and P23 are patches 4/5 and 5/5 of the lib/crypto series: they change results only for
-// chunks / lengths of about 2^32 bytes, which this driver never draws, so here too the outputs must be
-// identical; the sections poly_split and aead_lens cover every short chunking and length exhaustively, diff.sh's
-// small-limit builds (small1, small2) run the series' loops with several iterations, and patch/tests/big.sh runs
-// the failing range (>= 4 GiB) itself.
+// patch/diff.sh builds this driver against upstream's units, C2's and this repository's, with the same shim, under ASan/UBSan, and
+// runs them with the same seeds.  The driver calls every patched function through the public API on pseudo-random inputs
+// (degenerate keys, zero points, arbitrary handshake states, corrupted messages, all verdict paths) and folds EVERY output byte
+// and return value into one output hash per section.  Identical outputs = identical behaviour on these inputs.  The environment
+// (nondet_*: keys, random bytes, indices) is this driver's seeded PRNG, so the builds see the same draws as long as they make the
+// same calls.  P22 and P23 change results only for chunks and lengths of about 2^32 bytes, which this driver never draws, so
+// here too the outputs must be identical; the sections poly_split and aead_lens cover every short chunking and length
+// exhaustively, diff.sh's small-limit builds run their loops with several iterations, and patch/tests/big.sh runs lengths of
+// 4 GiB and more.
 #include "../harness/common.h"
+// the shim is built with -Dcalloc=diff_calloc, so that the next allocation can fail
+#undef calloc
+void *calloc(size_t, size_t);
+bool diff_fail_next_alloc;
+void *diff_calloc(size_t a, size_t b)
+{
+	if (diff_fail_next_alloc) {
+		diff_fail_next_alloc = false;
+		return NULL;
+	}
+	return calloc(a, b);
+}
 #include <crypto/chacha.h>
 #include <crypto/poly1305.h>
 #include <stdio.h>
 #include <stdlib.h>
-extern bool wg_shim_fail_next_alloc;
 
 static uint64_t rs;
 static uint64_t rnd64(void)
@@ -446,9 +454,9 @@ static void s_keypairs(void)
 			if (rnd64() & 1)
 				wg_index_hashtable_insert(&it, &p.handshake.entry);
 			p.is_dead = rnd64() % 8 == 0;
-			wg_shim_fail_next_alloc = rnd64() % 8 == 0;
+			diff_fail_next_alloc = rnd64() % 8 == 0;
 			t_u64(wg_noise_handshake_begin_session(&p.handshake, &p.keypairs));
-			wg_shim_fail_next_alloc = false;
+			diff_fail_next_alloc = false;
 			break;
 		case 1: {
 			int c = rnd64() % 3;

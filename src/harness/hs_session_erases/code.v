@@ -1320,15 +1320,15 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "nondet_u32"
                    (mksignature nil AST.Xint cc_default)) nil tuint
      cc_default)) ::
+ (_gp_assert,
+   Gfun(External (EF_external "gp_assert"
+                   (mksignature (AST.Xint :: nil) AST.Xvoid cc_default))
+     (tint :: nil) tvoid cc_default)) ::
  (_nondet_bytes,
    Gfun(External (EF_external "nondet_bytes"
                    (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
                      cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
      cc_default)) ::
- (_gp_assert,
-   Gfun(External (EF_external "gp_assert"
-                   (mksignature (AST.Xint :: nil) AST.Xvoid cc_default))
-     (tint :: nil) tvoid cc_default)) ::
  (_wg_noise_init,
    Gfun(External (EF_external "wg_noise_init"
                    (mksignature nil AST.Xvoid cc_default)) nil tvoid
@@ -1397,7 +1397,7 @@ Definition public_idents : list ident :=
  _wg_noise_handshake_consume_initiation ::
  _wg_noise_handshake_create_initiation ::
  _wg_noise_set_static_identity_private_key :: _wg_noise_handshake_init ::
- _wg_noise_init :: _gp_assert :: _nondet_bytes :: _nondet_u32 ::
+ _wg_noise_init :: _nondet_bytes :: _gp_assert :: _nondet_u32 ::
  ___builtin_debug :: ___builtin_write32_reversed ::
  ___builtin_write16_reversed :: ___builtin_read32_reversed ::
  ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::

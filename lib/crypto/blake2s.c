@@ -14,6 +14,7 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/string.h>
+#include <linux/unaligned.h> /* QUICKPROOF P11: get_unaligned_le32 */
 #include <linux/unroll.h>
 #include <linux/types.h>
 

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# patch/tests/macrocheck.sh: shim row S25 (DEVIATIONS.md).  The series P22/P23 uses UINT_MAX, min() and
-# round_down(); the shim (patch/include/quickproof_kernel.h) defines UINT_MAX with the kernel's own text and has min()
-# (S20) and round_down() (S11) as plain macros.  Checks, with gcc:
+# patch/tests/macrocheck.sh: P22 and P23 use UINT_MAX, min() and round_down(); the shim (patch/include/quickproof_kernel.h)
+# defines UINT_MAX with the kernel's own text and has min() and round_down() as plain macros.  Checks, with gcc:
 #   1. the shim's UINT_MAX has the value AND the type of the kernel's definition, taken from the pinned upstream
 #      (include/vdso/limits.h; renamed K_UINT_MAX);
 #   2. the series' two expressions, as the shim expands them, give the kernel's values: round_down(UINT_MAX,
@@ -15,7 +14,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 PROJ=$(cd "$HERE/../.." && pwd)
 U=$("$PROJ/patch/upstream.sh")
 COMMIT=$(cat "$U/.commit")
-W=$(mktemp -d /tmp/wg-macro.XXXXXX); trap 'rm -rf "$W"' EXIT
+W=$(mktemp -d "${TMPDIR:-/tmp}/wg-macro.XXXXXX"); trap 'rm -rf "$W"' EXIT
 grep -E '^#define[[:space:]]+UINT_MAX[[:space:]]' "$U/include/vdso/limits.h" \
   | sed -E 's/^#define[[:space:]]+UINT_MAX/#define K_UINT_MAX/' > "$W/klimits.h"
 echo "kernel text at $COMMIT:"; sed 's/^/  /' "$W/klimits.h"
@@ -55,5 +54,5 @@ int main(void)
 	return bad;
 }
 CEOF
-gcc -O1 -Wall -Wno-unused-function -I"$W" -I"$PROJ/patch/include" "$W/t.c" -o "$W/t"
+gcc -std=gnu11 -O1 -Wall -Wno-unused-function -I"$W" -I"$PROJ/patch/include" "$W/t.c" -o "$W/t"
 "$W/t"

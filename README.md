@@ -10,6 +10,12 @@ instance for QuickProof's environment is upcoming) and every check holds. AI age
 and QuickProof v0.1.0. Coq checks them, and nothing the agents wrote in the proofs is trusted. The proofs contain no `Admitted` and
 no axiom of their own. AI agents drafted the specs too, and they have not had a human review yet.
 
+**December 2026: proved again on C3.** The code under test is now built in three steps: C1 is upstream, C2 makes it
+VST-compatible and is meant to change no behaviour apart from the known differences that
+[patch/LEDGER.md](patch/LEDGER.md) lists, and C3 adds only what the specs need. Tests compare C1 with C2 and C2 with
+C3. All 38 specs and `suite` are proved again on C3, with the same statements (contract tag `contract-2026-12`; the
+tag `contract` is the earlier contract).
+
 ## What is proved
 
 Nineteen short specs each state one property in a few dozen lines of C, with no model of the protocol.
@@ -135,13 +141,13 @@ Rows C01 to C07 list the configuration above.
 ```sh
 git clone --branch v0.1.0 https://github.com/genproof/quickproof-public.git quickproof
 git clone --recursive https://github.com/genproof/wireguard-auto-proofs-public.git
-quickproof/tools/qp verify wireguard-auto-proofs-public --base contract
+quickproof/tools/qp verify wireguard-auto-proofs-public --base contract-2026-12
 ```
 
 Run `qp` from a QuickProof checkout of your own at the tag `v0.1.0`, as above. `qp verify` checks that the
 files of this repository's `quickproof/` that decide what a theorem says equal those of the framework the `qp` you
 run belongs to, so your checkout is the framework you trust. The `quickproof/` submodule pins QuickProof
-v0.1.0 (commit `80c8cd5`) and is this repository's own copy, a convenience for building the proof and running
+v0.1.0 (commit `fab76ef`) and is this repository's own copy, a convenience for building the proof and running
 the specs: `quickproof/tools/qp verify` run from it would only compare that copy with itself, and its report says so.
 
 This needs the toolchain that [QuickProof's README](https://github.com/genproof/quickproof-public/blob/v0.1.0/README.md)
@@ -151,19 +157,20 @@ switch. QuickProof's Docker image ships the same toolchain
 
 `qp verify` clones the repository again and builds the vendored fiat-crypto, Coqprime and Rewriter from source (the
 directories listed in `run/prebuild`). It checks that nothing that defines the statements has changed since the
-commit tagged `contract`. It regenerates the Clight (the C dialect, defined by CompCert, that the
+commit tagged `contract-2026-12`. It regenerates the Clight (the C dialect, defined by CompCert, that the
 theorems are about) from the C sources and compares it with the committed files. It builds the proof and compares
-each theorem's statement with the one at `contract`. It prints `Print Assumptions`, searches the sources
+each theorem's statement with the one at `contract-2026-12`. It prints `Print Assumptions`, searches the sources
 for `Admitted`, `admit`, `Axiom`, `Parameter` and `Conjecture`, and exits 0 when everything passes.
 
 The proof has about 1,500 modules; a run of `qp verify` takes about 19 hours with 4 build jobs on 16 CPUs.
 
-`contract` holds the statements of the 38 specs, each `Admitted`, and everything else that defines them, without the
-proof in `src/proof/`. It is the commit before the proof. The short specs were stated before any proof of them, on 20
-October 2026. One of them, `ae_fail_untouched`, was corrected on 22 October, when the proof attempt showed that the
-spec itself could read through a null pointer; the proof came after. This repository's history is a two-commit export
-of that work. `contract` also states `x_prim_x25519`, which is tested, not proved: the proof commit removes its
-contract file, and in the other 38 it moves each statement to `src/contracts/laws.v`.
+`contract-2026-12` holds the statements of the 38 specs, each `Admitted`, and everything else that defines them,
+without the proof in `src/proof/`. It is the commit before the proof. The short specs were stated before any proof of
+them, on 20 October 2026. One of them, `ae_fail_untouched`, was corrected on 22 October, when the proof attempt showed
+that the spec itself could read through a null pointer; the proof came after. Each export of that work adds two
+commits, the contract and then the proof: in October 2026 on the earlier patch (tag `contract`), in December 2026 on
+C3. `contract-2026-12` also states `x_prim_x25519`, which is tested, not proved: the proof commit removes its contract
+file, and in the other 38 it moves each statement to `src/contracts/laws.v`.
 
 To build without the checks, build each directory of `run/prebuild` with
 `coq_makefile -f _CoqProject -o CoqMakefile && make -f CoqMakefile`, then do the same at the top of the repository.
@@ -195,7 +202,7 @@ from a local Linux clone named by `LINUX`.
 - `env.c` and `env/`: value distributions for native and interpreter test runs (`env/` for the `rp_` specs; not
   part of any theorem);
 - `quickproof.conf`: which C files are translated to Clight and, for the `x_` specs, which are linked into each
-  spec's program; `quickproof/`: the framework, a submodule pinned at QuickProof v0.1.0 (commit `80c8cd5`);
+  spec's program; `quickproof/`: the framework, a submodule pinned at QuickProof v0.1.0 (commit `fab76ef`);
 - `src/<unit>/`, `src/harness/*/`: the generated Clight (`code.v`); `src/units/`, `src/contracts/`: the contracts,
   with the theorems in `laws.v` and `suite.v`; `docs/laws-gen/laws.py`: the generator of `laws.v`;
 - `src/proof/`, `x25519fiat/`: the proof, about 300,000 lines of Coq; `vendor/fiat-crypto/`: the vendored Coq

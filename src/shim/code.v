@@ -77,20 +77,32 @@ Definition ___compcert_va_int32 : ident := $"__compcert_va_int32".
 Definition ___compcert_va_int64 : ident := $"__compcert_va_int64".
 Definition ___crypto_memneq : ident := $"__crypto_memneq".
 Definition ___crypto_xor : ident := $"__crypto_xor".
+Definition ___flags : ident := $"__flags".
 Definition ___gp_atomic64_t : ident := $"__gp_atomic64_t".
 Definition ___gp_spinlock_t : ident := $"__gp_spinlock_t".
+Definition ___nents : ident := $"__nents".
+Definition ___offset : ident := $"__offset".
+Definition ___pg_advance : ident := $"__pg_advance".
+Definition ___remaining : ident := $"__remaining".
+Definition ___sg_page_iter_next : ident := $"__sg_page_iter_next".
+Definition ___sg_page_iter_start : ident := $"__sg_page_iter_start".
 Definition _a : ident := $"a".
+Definition _addr : ident := $"addr".
 Definition _b : ident := $"b".
 Definition _backtrack : ident := $"backtrack".
 Definition _birthdate : ident := $"birthdate".
 Definition _birthday_nanoseconds : ident := $"birthday_nanoseconds".
 Definition _buf : ident := $"buf".
+Definition _buflen : ident := $"buflen".
 Definition _calloc : ident := $"calloc".
+Definition _chain : ident := $"chain".
 Definition _chaining_key : ident := $"chaining_key".
+Definition _consumed : ident := $"consumed".
 Definition _cookie : ident := $"cookie".
 Definition _cookie_checker : ident := $"cookie_checker".
 Definition _cookie_decryption_key : ident := $"cookie_decryption_key".
 Definition _cookie_encryption_key : ident := $"cookie_encryption_key".
+Definition _count : ident := $"count".
 Definition _counter : ident := $"counter".
 Definition _current_keypair : ident := $"current_keypair".
 Definition _data : ident := $"data".
@@ -98,6 +110,7 @@ Definition _dev : ident := $"dev".
 Definition _device : ident := $"device".
 Definition _dst : ident := $"dst".
 Definition _e : ident := $"e".
+Definition _end : ident := $"end".
 Definition _entry : ident := $"entry".
 Definition _ephemeral_private : ident := $"ephemeral_private".
 Definition _expiration_seconds : ident := $"expiration_seconds".
@@ -136,17 +149,25 @@ Definition _kref : ident := $"kref".
 Definition _ktime_get_coarse_boottime_ns : ident := $"ktime_get_coarse_boottime_ns".
 Definition _ktime_get_real_ts64 : ident := $"ktime_get_real_ts64".
 Definition _kzalloc : ident := $"kzalloc".
+Definition _l : ident := $"l".
 Definition _last_initiation_consumption : ident := $"last_initiation_consumption".
 Definition _last_mac1_sent : ident := $"last_mac1_sent".
 Definition _last_sent_handshake : ident := $"last_sent_handshake".
 Definition _latest_cookie : ident := $"latest_cookie".
 Definition _latest_timestamp : ident := $"latest_timestamp".
 Definition _len : ident := $"len".
+Definition _length : ident := $"length".
 Definition _link : ident := $"link".
 Definition _lock : ident := $"lock".
 Definition _main : ident := $"main".
 Definition _memcmp : ident := $"memcmp".
+Definition _memcpy : ident := $"memcpy".
+Definition _memset : ident := $"memset".
+Definition _memzero_explicit : ident := $"memzero_explicit".
 Definition _message_mac1_key : ident := $"message_mac1_key".
+Definition _miter : ident := $"miter".
+Definition _n : ident := $"n".
+Definition _nents : ident := $"nents".
 Definition _neq : ident := $"neq".
 Definition _net : ident := $"net".
 Definition _net__1 : ident := $"net__1".
@@ -162,10 +183,14 @@ Definition _noise_static_identity : ident := $"noise_static_identity".
 Definition _noise_symmetric_key : ident := $"noise_symmetric_key".
 Definition _nondet_bytes : ident := $"nondet_bytes".
 Definition _nondet_u32 : ident := $"nondet_u32".
+Definition _offset : ident := $"offset".
 Definition _old : ident := $"old".
 Definition _p : ident := $"p".
+Definition _page : ident := $"page".
 Definition _peer : ident := $"peer".
 Definition _peer_hashtable : ident := $"peer_hashtable".
+Definition _pgoffset : ident := $"pgoffset".
+Definition _piter : ident := $"piter".
 Definition _precomputed_static_static : ident := $"precomputed_static_static".
 Definition _preshared_key : ident := $"preshared_key".
 Definition _previous_keypair : ident := $"previous_keypair".
@@ -185,17 +210,36 @@ Definition _remote_ephemeral : ident := $"remote_ephemeral".
 Definition _remote_index : ident := $"remote_index".
 Definition _remote_static : ident := $"remote_static".
 Definition _rw_semaphore : ident := $"rw_semaphore".
+Definition _s : ident := $"s".
 Definition _s6_addr : ident := $"s6_addr".
 Definition _s_addr : ident := $"s_addr".
 Definition _saddr : ident := $"saddr".
+Definition _scatterlist : ident := $"scatterlist".
 Definition _secret : ident := $"secret".
 Definition _secret_birthdate : ident := $"secret_birthdate".
 Definition _secret_lock : ident := $"secret_lock".
 Definition _sending : ident := $"sending".
 Definition _sending_counter : ident := $"sending_counter".
+Definition _sg : ident := $"sg".
+Definition _sg_copy_buffer : ident := $"sg_copy_buffer".
+Definition _sg_flags : ident := $"sg_flags".
+Definition _sg_mapping_iter : ident := $"sg_mapping_iter".
+Definition _sg_miter_get_next_page : ident := $"sg_miter_get_next_page".
+Definition _sg_miter_next : ident := $"sg_miter_next".
+Definition _sg_miter_skip : ident := $"sg_miter_skip".
+Definition _sg_miter_start : ident := $"sg_miter_start".
+Definition _sg_miter_stop : ident := $"sg_miter_stop".
+Definition _sg_nents : ident := $"sg_nents".
+Definition _sg_next : ident := $"sg_next".
+Definition _sg_page_count : ident := $"sg_page_count".
+Definition _sg_page_iter : ident := $"sg_page_iter".
+Definition _sg_pgoffset : ident := $"sg_pgoffset".
+Definition _sgl : ident := $"sgl".
+Definition _sglist : ident := $"sglist".
 Definition _size : ident := $"size".
 Definition _sk_buff : ident := $"sk_buff".
 Definition _skb : ident := $"skb".
+Definition _skip : ident := $"skip".
 Definition _source : ident := $"source".
 Definition _src1 : ident := $"src1".
 Definition _src2 : ident := $"src2".
@@ -206,6 +250,7 @@ Definition _static_public : ident := $"static_public".
 Definition _t : ident := $"t".
 Definition _table : ident := $"table".
 Definition _timespec64 : ident := $"timespec64".
+Definition _to_buffer : ident := $"to_buffer".
 Definition _ts : ident := $"ts".
 Definition _tv_nsec : ident := $"tv_nsec".
 Definition _tv_sec : ident := $"tv_sec".
@@ -229,7 +274,6 @@ Definition _wg_ratelimiter_allow : ident := $"wg_ratelimiter_allow".
 Definition _wg_shim_alloc_failures : ident := $"wg_shim_alloc_failures".
 Definition _wg_shim_allocs : ident := $"wg_shim_allocs".
 Definition _wg_shim_boottime_ns : ident := $"wg_shim_boottime_ns".
-Definition _wg_shim_fail_next_alloc : ident := $"wg_shim_fail_next_alloc".
 Definition _wg_shim_frees : ident := $"wg_shim_frees".
 Definition _wg_shim_index_in_use : ident := $"wg_shim_index_in_use".
 Definition _wg_shim_peer_release : ident := $"wg_shim_peer_release".
@@ -246,14 +290,49 @@ Definition _wg_shim_refcount_inc_not_zero : ident := $"wg_shim_refcount_inc_not_
 Definition _wg_shim_refcount_neg : ident := $"wg_shim_refcount_neg".
 Definition _wg_shim_refcount_warn : ident := $"wg_shim_refcount_warn".
 Definition _wg_shim_refcount_warn_saturate : ident := $"wg_shim_refcount_warn_saturate".
+Definition _wg_shim_warn : ident := $"wg_shim_warn".
+Definition _wg_shim_warn_once : ident := $"wg_shim_warn_once".
+Definition _wg_shim_warned_once : ident := $"wg_shim_warned_once".
+Definition _wg_shim_warnings : ident := $"wg_shim_warnings".
 Definition _x : ident := $"x".
 Definition _y : ident := $"y".
 Definition _t'1 : ident := 128%positive.
+Definition _t'10 : ident := 137%positive.
+Definition _t'11 : ident := 138%positive.
+Definition _t'12 : ident := 139%positive.
+Definition _t'13 : ident := 140%positive.
+Definition _t'14 : ident := 141%positive.
+Definition _t'15 : ident := 142%positive.
+Definition _t'16 : ident := 143%positive.
+Definition _t'17 : ident := 144%positive.
 Definition _t'2 : ident := 129%positive.
 Definition _t'3 : ident := 130%positive.
 Definition _t'4 : ident := 131%positive.
 Definition _t'5 : ident := 132%positive.
 Definition _t'6 : ident := 133%positive.
+Definition _t'7 : ident := 134%positive.
+Definition _t'8 : ident := 135%positive.
+Definition _t'9 : ident := 136%positive.
+
+Definition f_memzero_explicit := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_s, (tptr tvoid)) :: (_count, tulong) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _memset (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
+                    (tptr tvoid) cc_default))
+    ((Etempvar _s (tptr tvoid)) :: (Econst_int (Int.repr 0) tint) ::
+     (Etempvar _count tulong) :: nil))
+  (Scall None
+    (Evar _nondet_bytes (Tfunction ((tptr tuchar) :: tulong :: nil) tvoid
+                          cc_default))
+    ((Ecast (Etempvar _s (tptr tvoid)) (tptr tuchar)) ::
+     (Econst_int (Int.repr 0) tint) :: nil)))
+|}.
 
 Definition v_wg_shim_boottime_ns := {|
   gvar_info := tulong;
@@ -449,57 +528,34 @@ Definition v_wg_shim_frees := {|
   gvar_volatile := false
 |}.
 
-Definition v_wg_shim_fail_next_alloc := {|
-  gvar_info := tbool;
-  gvar_init := (Init_space 1 :: nil);
-  gvar_readonly := false;
-  gvar_volatile := false
-|}.
-
 Definition f_kzalloc := {|
   fn_return := (tptr tvoid);
   fn_callconv := cc_default;
   fn_params := ((_size, tulong) :: (_flags, tuint) :: nil);
   fn_vars := nil;
   fn_temps := ((_p, (tptr tvoid)) :: (_t'1, (tptr tvoid)) ::
-               (_t'5, tulong) :: (_t'4, tbool) :: (_t'3, tulong) ::
-               (_t'2, tulong) :: nil);
+               (_t'3, tulong) :: (_t'2, tulong) :: nil);
   fn_body :=
 (Ssequence
   (Ssequence
-    (Sset _t'4 (Evar _wg_shim_fail_next_alloc tbool))
-    (Sifthenelse (Etempvar _t'4 tbool)
-      (Ssequence
-        (Sassign (Evar _wg_shim_fail_next_alloc tbool)
-          (Econst_int (Int.repr 0) tint))
-        (Ssequence
-          (Ssequence
-            (Sset _t'5 (Evar _wg_shim_alloc_failures tulong))
-            (Sassign (Evar _wg_shim_alloc_failures tulong)
-              (Ebinop Oadd (Etempvar _t'5 tulong)
-                (Econst_int (Int.repr 1) tint) tulong)))
-          (Sreturn (Some (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid))))))
-      Sskip))
+    (Scall (Some _t'1)
+      (Evar _calloc (Tfunction (tulong :: tulong :: nil) (tptr tvoid)
+                      cc_default))
+      ((Econst_int (Int.repr 1) tint) :: (Etempvar _size tulong) :: nil))
+    (Sset _p (Etempvar _t'1 (tptr tvoid))))
   (Ssequence
-    (Ssequence
-      (Scall (Some _t'1)
-        (Evar _calloc (Tfunction (tulong :: tulong :: nil) (tptr tvoid)
-                        cc_default))
-        ((Econst_int (Int.repr 1) tint) :: (Etempvar _size tulong) :: nil))
-      (Sset _p (Etempvar _t'1 (tptr tvoid))))
-    (Ssequence
-      (Sifthenelse (Etempvar _p (tptr tvoid))
-        (Ssequence
-          (Sset _t'3 (Evar _wg_shim_allocs tulong))
-          (Sassign (Evar _wg_shim_allocs tulong)
-            (Ebinop Oadd (Etempvar _t'3 tulong)
-              (Econst_int (Int.repr 1) tint) tulong)))
-        (Ssequence
-          (Sset _t'2 (Evar _wg_shim_alloc_failures tulong))
-          (Sassign (Evar _wg_shim_alloc_failures tulong)
-            (Ebinop Oadd (Etempvar _t'2 tulong)
-              (Econst_int (Int.repr 1) tint) tulong))))
-      (Sreturn (Some (Etempvar _p (tptr tvoid)))))))
+    (Sifthenelse (Etempvar _p (tptr tvoid))
+      (Ssequence
+        (Sset _t'3 (Evar _wg_shim_allocs tulong))
+        (Sassign (Evar _wg_shim_allocs tulong)
+          (Ebinop Oadd (Etempvar _t'3 tulong) (Econst_int (Int.repr 1) tint)
+            tulong)))
+      (Ssequence
+        (Sset _t'2 (Evar _wg_shim_alloc_failures tulong))
+        (Sassign (Evar _wg_shim_alloc_failures tulong)
+          (Ebinop Oadd (Etempvar _t'2 tulong) (Econst_int (Int.repr 1) tint)
+            tulong))))
+    (Sreturn (Some (Etempvar _p (tptr tvoid))))))
 |}.
 
 Definition f_kfree := {|
@@ -530,8 +586,17 @@ Definition f_kfree_sensitive := {|
   fn_vars := nil;
   fn_temps := nil;
   fn_body :=
-(Scall None (Evar _kfree (Tfunction ((tptr tvoid) :: nil) tvoid cc_default))
-  ((Etempvar _p (tptr tvoid)) :: nil))
+(Ssequence
+  (Sifthenelse (Etempvar _p (tptr tvoid))
+    (Scall None
+      (Evar _memzero_explicit (Tfunction ((tptr tvoid) :: tulong :: nil)
+                                tvoid cc_default))
+      ((Ecast (Etempvar _p (tptr tvoid)) (tptr tvoid)) ::
+       (Esizeof (Tstruct _noise_keypair noattr) tulong) :: nil))
+    Sskip)
+  (Scall None
+    (Evar _kfree (Tfunction ((tptr tvoid) :: nil) tvoid cc_default))
+    ((Etempvar _p (tptr tvoid)) :: nil)))
 |}.
 
 Definition v_quickproof_zero_page := {|
@@ -567,20 +632,27 @@ Definition f___crypto_memneq := {|
                 Sskip
                 Sbreak)
               (Ssequence
-                (Sset _t'1
-                  (Ederef
-                    (Ebinop Oadd (Etempvar _x (tptr tuchar))
-                      (Etempvar _i tulong) (tptr tuchar)) tuchar))
                 (Ssequence
-                  (Sset _t'2
+                  (Sset _t'1
                     (Ederef
-                      (Ebinop Oadd (Etempvar _y (tptr tuchar))
+                      (Ebinop Oadd (Etempvar _x (tptr tuchar))
                         (Etempvar _i tulong) (tptr tuchar)) tuchar))
-                  (Sset _neq
-                    (Ebinop Oor (Etempvar _neq tulong)
-                      (Ecast
-                        (Ebinop Oxor (Etempvar _t'1 tuchar)
-                          (Etempvar _t'2 tuchar) tint) tulong) tulong)))))
+                  (Ssequence
+                    (Sset _t'2
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _y (tptr tuchar))
+                          (Etempvar _i tulong) (tptr tuchar)) tuchar))
+                    (Sset _neq
+                      (Ebinop Oor (Etempvar _neq tulong)
+                        (Ecast
+                          (Ebinop Oxor (Etempvar _t'1 tuchar)
+                            (Etempvar _t'2 tuchar) tint) tulong) tulong))))
+                (Scall None
+                  (Evar _nondet_bytes (Tfunction
+                                        ((tptr tuchar) :: tulong :: nil)
+                                        tvoid cc_default))
+                  ((Ecast (Etempvar _x (tptr tuchar)) (tptr tuchar)) ::
+                   (Econst_int (Int.repr 0) tint) :: nil))))
             (Sset _i
               (Ebinop Oadd (Etempvar _i tulong)
                 (Econst_int (Int.repr 1) tint) tulong))))
@@ -592,34 +664,1162 @@ Definition f___crypto_xor := {|
   fn_callconv := cc_default;
   fn_params := ((_dst, (tptr tuchar)) :: (_src1, (tptr tuchar)) ::
                 (_src2, (tptr tuchar)) :: (_len, tuint) :: nil);
-  fn_vars := nil;
-  fn_temps := ((_i, tuint) :: (_t'2, tuchar) :: (_t'1, tuchar) :: nil);
+  fn_vars := ((_l, (tarray tuchar 8)) :: nil);
+  fn_temps := ((_n, tuint) :: (_i, tuint) :: (_t'5, tuchar) ::
+               (_t'4, tuchar) :: (_t'3, tuchar) :: (_t'2, tuchar) ::
+               (_t'1, tuchar) :: nil);
   fn_body :=
 (Ssequence
-  (Sset _i (Econst_int (Int.repr 0) tint))
-  (Sloop
+  (Ssequence
+    (Sset _n (Econst_int (Int.repr 8) tint))
+    (Sloop
+      (Ssequence
+        (Sifthenelse (Ebinop Ogt (Etempvar _n tuint)
+                       (Econst_int (Int.repr 1) tint) tint)
+          Sskip
+          Sbreak)
+        (Swhile
+          (Ebinop Oge (Etempvar _len tuint) (Etempvar _n tuint) tint)
+          (Ssequence
+            (Ssequence
+              (Sset _i (Econst_int (Int.repr 0) tint))
+              (Sloop
+                (Ssequence
+                  (Sifthenelse (Ebinop Olt (Etempvar _i tuint)
+                                 (Etempvar _n tuint) tint)
+                    Sskip
+                    Sbreak)
+                  (Ssequence
+                    (Sset _t'4
+                      (Ederef
+                        (Ebinop Oadd (Etempvar _src1 (tptr tuchar))
+                          (Etempvar _i tuint) (tptr tuchar)) tuchar))
+                    (Ssequence
+                      (Sset _t'5
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _src2 (tptr tuchar))
+                            (Etempvar _i tuint) (tptr tuchar)) tuchar))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd (Evar _l (tarray tuchar 8))
+                            (Etempvar _i tuint) (tptr tuchar)) tuchar)
+                        (Ebinop Oxor (Etempvar _t'4 tuchar)
+                          (Etempvar _t'5 tuchar) tint)))))
+                (Sset _i
+                  (Ebinop Oadd (Etempvar _i tuint)
+                    (Econst_int (Int.repr 1) tint) tuint))))
+            (Ssequence
+              (Ssequence
+                (Sset _i (Econst_int (Int.repr 0) tint))
+                (Sloop
+                  (Ssequence
+                    (Sifthenelse (Ebinop Olt (Etempvar _i tuint)
+                                   (Etempvar _n tuint) tint)
+                      Sskip
+                      Sbreak)
+                    (Ssequence
+                      (Sset _t'3
+                        (Ederef
+                          (Ebinop Oadd (Evar _l (tarray tuchar 8))
+                            (Etempvar _i tuint) (tptr tuchar)) tuchar))
+                      (Sassign
+                        (Ederef
+                          (Ebinop Oadd (Etempvar _dst (tptr tuchar))
+                            (Etempvar _i tuint) (tptr tuchar)) tuchar)
+                        (Etempvar _t'3 tuchar))))
+                  (Sset _i
+                    (Ebinop Oadd (Etempvar _i tuint)
+                      (Econst_int (Int.repr 1) tint) tuint))))
+              (Ssequence
+                (Sset _dst
+                  (Ebinop Oadd (Etempvar _dst (tptr tuchar))
+                    (Etempvar _n tuint) (tptr tuchar)))
+                (Ssequence
+                  (Sset _src1
+                    (Ebinop Oadd (Etempvar _src1 (tptr tuchar))
+                      (Etempvar _n tuint) (tptr tuchar)))
+                  (Ssequence
+                    (Sset _src2
+                      (Ebinop Oadd (Etempvar _src2 (tptr tuchar))
+                        (Etempvar _n tuint) (tptr tuchar)))
+                    (Sset _len
+                      (Ebinop Osub (Etempvar _len tuint) (Etempvar _n tuint)
+                        tuint)))))))))
+      (Sset _n
+        (Ebinop Odiv (Etempvar _n tuint) (Econst_int (Int.repr 2) tint)
+          tuint))))
+  (Sifthenelse (Ebinop Ogt (Etempvar _len tuint)
+                 (Econst_int (Int.repr 0) tint) tint)
     (Ssequence
-      (Sifthenelse (Ebinop Olt (Etempvar _i tuint) (Etempvar _len tuint)
-                     tint)
-        Sskip
-        Sbreak)
+      (Sset _t'1
+        (Ederef
+          (Ebinop Oadd (Etempvar _src1 (tptr tuchar))
+            (Econst_int (Int.repr 0) tint) (tptr tuchar)) tuchar))
+      (Ssequence
+        (Sset _t'2
+          (Ederef
+            (Ebinop Oadd (Etempvar _src2 (tptr tuchar))
+              (Econst_int (Int.repr 0) tint) (tptr tuchar)) tuchar))
+        (Sassign
+          (Ederef
+            (Ebinop Oadd (Etempvar _dst (tptr tuchar))
+              (Econst_int (Int.repr 0) tint) (tptr tuchar)) tuchar)
+          (Ebinop Oxor (Etempvar _t'1 tuchar) (Etempvar _t'2 tuchar) tint))))
+    Sskip))
+|}.
+
+Definition v_wg_shim_warnings := {|
+  gvar_info := tulong;
+  gvar_init := (Init_space 8 :: nil);
+  gvar_readonly := false;
+  gvar_volatile := false
+|}.
+
+Definition v_wg_shim_warned_once := {|
+  gvar_info := tbool;
+  gvar_init := (Init_space 1 :: nil);
+  gvar_readonly := false;
+  gvar_volatile := false
+|}.
+
+Definition f_wg_shim_warn := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := nil;
+  fn_vars := nil;
+  fn_temps := ((_t'1, tulong) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'1 (Evar _wg_shim_warnings tulong))
+    (Sassign (Evar _wg_shim_warnings tulong)
+      (Ebinop Oadd (Etempvar _t'1 tulong) (Econst_int (Int.repr 1) tint)
+        tulong)))
+  (Sreturn (Some (Econst_int (Int.repr 1) tint))))
+|}.
+
+Definition f_wg_shim_warn_once := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := nil;
+  fn_vars := nil;
+  fn_temps := ((_t'2, tulong) :: (_t'1, tbool) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'1 (Evar _wg_shim_warned_once tbool))
+    (Sifthenelse (Eunop Onotbool (Etempvar _t'1 tbool) tint)
+      (Ssequence
+        (Sassign (Evar _wg_shim_warned_once tbool)
+          (Econst_int (Int.repr 1) tint))
+        (Ssequence
+          (Sset _t'2 (Evar _wg_shim_warnings tulong))
+          (Sassign (Evar _wg_shim_warnings tulong)
+            (Ebinop Oadd (Etempvar _t'2 tulong)
+              (Econst_int (Int.repr 1) tint) tulong))))
+      Sskip))
+  (Sreturn (Some (Econst_int (Int.repr 1) tint))))
+|}.
+
+Definition f_sg_next := {|
+  fn_return := (tptr (Tstruct _scatterlist noattr));
+  fn_callconv := cc_default;
+  fn_params := ((_sg, (tptr (Tstruct _scatterlist noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'2, tbool) ::
+               (_t'1, (tptr (Tstruct _scatterlist noattr))) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'2
+      (Efield
+        (Ederef (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+          (Tstruct _scatterlist noattr)) _end tbool))
+    (Sifthenelse (Etempvar _t'2 tbool)
+      (Sreturn (Some (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid))))
+      Sskip))
+  (Ssequence
+    (Sset _sg
+      (Ebinop Oadd (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+        (Econst_int (Int.repr 1) tint) (tptr (Tstruct _scatterlist noattr))))
+    (Ssequence
       (Ssequence
         (Sset _t'1
-          (Ederef
-            (Ebinop Oadd (Etempvar _src1 (tptr tuchar)) (Etempvar _i tuint)
-              (tptr tuchar)) tuchar))
+          (Efield
+            (Ederef (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+              (Tstruct _scatterlist noattr)) _chain
+            (tptr (Tstruct _scatterlist noattr))))
+        (Sifthenelse (Etempvar _t'1 (tptr (Tstruct _scatterlist noattr)))
+          (Sset _sg
+            (Efield
+              (Ederef (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+                (Tstruct _scatterlist noattr)) _chain
+              (tptr (Tstruct _scatterlist noattr))))
+          Sskip))
+      (Sreturn (Some (Etempvar _sg (tptr (Tstruct _scatterlist noattr))))))))
+|}.
+
+Definition f_sg_nents := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_sg, (tptr (Tstruct _scatterlist noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_nents, tint) ::
+               (_t'1, (tptr (Tstruct _scatterlist noattr))) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _nents (Econst_int (Int.repr 0) tint))
+    (Sloop
+      (Ssequence
+        (Sifthenelse (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+          Sskip
+          Sbreak)
+        (Sset _nents
+          (Ebinop Oadd (Etempvar _nents tint) (Econst_int (Int.repr 1) tint)
+            tint)))
+      (Ssequence
+        (Scall (Some _t'1)
+          (Evar _sg_next (Tfunction
+                           ((tptr (Tstruct _scatterlist noattr)) :: nil)
+                           (tptr (Tstruct _scatterlist noattr)) cc_default))
+          ((Etempvar _sg (tptr (Tstruct _scatterlist noattr))) :: nil))
+        (Sset _sg (Etempvar _t'1 (tptr (Tstruct _scatterlist noattr)))))))
+  (Sreturn (Some (Etempvar _nents tint))))
+|}.
+
+Definition f___sg_page_iter_start := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_piter, (tptr (Tstruct _sg_page_iter noattr))) ::
+                (_sglist, (tptr (Tstruct _scatterlist noattr))) ::
+                (_nents, tuint) :: (_pgoffset, tulong) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Sassign
+    (Efield
+      (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+        (Tstruct _sg_page_iter noattr)) ___pg_advance tint)
+    (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Sassign
+      (Efield
+        (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+          (Tstruct _sg_page_iter noattr)) ___nents tuint)
+      (Etempvar _nents tuint))
+    (Ssequence
+      (Sassign
+        (Efield
+          (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+            (Tstruct _sg_page_iter noattr)) _sg
+          (tptr (Tstruct _scatterlist noattr)))
+        (Etempvar _sglist (tptr (Tstruct _scatterlist noattr))))
+      (Sassign
+        (Efield
+          (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+            (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint)
+        (Etempvar _pgoffset tulong)))))
+|}.
+
+Definition f_sg_page_count := {|
+  fn_return := tint;
+  fn_callconv := cc_default;
+  fn_params := ((_sg, (tptr (Tstruct _scatterlist noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'2, tuint) :: (_t'1, tuint) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _t'1
+    (Efield
+      (Ederef (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+        (Tstruct _scatterlist noattr)) _offset tuint))
+  (Ssequence
+    (Sset _t'2
+      (Efield
+        (Ederef (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+          (Tstruct _scatterlist noattr)) _length tuint))
+    (Sreturn (Some (Ebinop Oshr
+                     (Ebinop Oand
+                       (Ebinop Osub
+                         (Ebinop Oadd
+                           (Ebinop Oadd (Etempvar _t'1 tuint)
+                             (Etempvar _t'2 tuint) tuint)
+                           (Econst_int (Int.repr 4096) tint) tuint)
+                         (Econst_int (Int.repr 1) tint) tuint)
+                       (Eunop Onotint
+                         (Ebinop Osub (Econst_int (Int.repr 4096) tint)
+                           (Econst_int (Int.repr 1) tint) tint) tint) tuint)
+                     (Econst_int (Int.repr 12) tint) tuint)))))
+|}.
+
+Definition f___sg_page_iter_next := {|
+  fn_return := tbool;
+  fn_callconv := cc_default;
+  fn_params := ((_piter, (tptr (Tstruct _sg_page_iter noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'5, tint) ::
+               (_t'4, (tptr (Tstruct _scatterlist noattr))) ::
+               (_t'3, tint) :: (_t'2, tint) :: (_t'1, tint) ::
+               (_t'17, (tptr (Tstruct _scatterlist noattr))) ::
+               (_t'16, tuint) :: (_t'15, tint) :: (_t'14, tuint) ::
+               (_t'13, (tptr (Tstruct _scatterlist noattr))) ::
+               (_t'12, tuint) ::
+               (_t'11, (tptr (Tstruct _scatterlist noattr))) ::
+               (_t'10, tuint) ::
+               (_t'9, (tptr (Tstruct _scatterlist noattr))) ::
+               (_t'8, tuint) ::
+               (_t'7, (tptr (Tstruct _scatterlist noattr))) ::
+               (_t'6, tuint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Ssequence
+      (Sset _t'16
+        (Efield
+          (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+            (Tstruct _sg_page_iter noattr)) ___nents tuint))
+      (Sifthenelse (Eunop Onotbool (Etempvar _t'16 tuint) tint)
+        (Sset _t'1 (Econst_int (Int.repr 1) tint))
         (Ssequence
-          (Sset _t'2
-            (Ederef
-              (Ebinop Oadd (Etempvar _src2 (tptr tuchar)) (Etempvar _i tuint)
-                (tptr tuchar)) tuchar))
+          (Sset _t'17
+            (Efield
+              (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                (Tstruct _sg_page_iter noattr)) _sg
+              (tptr (Tstruct _scatterlist noattr))))
+          (Sset _t'1
+            (Ecast
+              (Eunop Onotbool
+                (Etempvar _t'17 (tptr (Tstruct _scatterlist noattr))) tint)
+              tbool)))))
+    (Sifthenelse (Etempvar _t'1 tint)
+      (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+      Sskip))
+  (Ssequence
+    (Ssequence
+      (Sset _t'14
+        (Efield
+          (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+            (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint))
+      (Ssequence
+        (Sset _t'15
+          (Efield
+            (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+              (Tstruct _sg_page_iter noattr)) ___pg_advance tint))
+        (Sassign
+          (Efield
+            (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+              (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint)
+          (Ebinop Oadd (Etempvar _t'14 tuint) (Etempvar _t'15 tint) tuint))))
+    (Ssequence
+      (Sassign
+        (Efield
+          (Ederef (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+            (Tstruct _sg_page_iter noattr)) ___pg_advance tint)
+        (Econst_int (Int.repr 1) tint))
+      (Ssequence
+        (Sloop
+          (Ssequence
+            (Ssequence
+              (Ssequence
+                (Sset _t'13
+                  (Efield
+                    (Ederef
+                      (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                      (Tstruct _sg_page_iter noattr)) _sg
+                    (tptr (Tstruct _scatterlist noattr))))
+                (Scall (Some _t'2)
+                  (Evar _sg_page_count (Tfunction
+                                         ((tptr (Tstruct _scatterlist noattr)) ::
+                                          nil) tint cc_default))
+                  ((Etempvar _t'13 (tptr (Tstruct _scatterlist noattr))) ::
+                   nil)))
+              (Ssequence
+                (Sset _t'12
+                  (Efield
+                    (Ederef
+                      (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                      (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint))
+                (Sifthenelse (Ebinop Oge (Etempvar _t'12 tuint)
+                               (Etempvar _t'2 tint) tint)
+                  Sskip
+                  Sbreak)))
+            (Ssequence
+              (Ssequence
+                (Ssequence
+                  (Sset _t'11
+                    (Efield
+                      (Ederef
+                        (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                        (Tstruct _sg_page_iter noattr)) _sg
+                      (tptr (Tstruct _scatterlist noattr))))
+                  (Scall (Some _t'3)
+                    (Evar _sg_page_count (Tfunction
+                                           ((tptr (Tstruct _scatterlist noattr)) ::
+                                            nil) tint cc_default))
+                    ((Etempvar _t'11 (tptr (Tstruct _scatterlist noattr))) ::
+                     nil)))
+                (Ssequence
+                  (Sset _t'10
+                    (Efield
+                      (Ederef
+                        (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                        (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint))
+                  (Sassign
+                    (Efield
+                      (Ederef
+                        (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                        (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint)
+                    (Ebinop Osub (Etempvar _t'10 tuint) (Etempvar _t'3 tint)
+                      tuint))))
+              (Ssequence
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'9
+                      (Efield
+                        (Ederef
+                          (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                          (Tstruct _sg_page_iter noattr)) _sg
+                        (tptr (Tstruct _scatterlist noattr))))
+                    (Scall (Some _t'4)
+                      (Evar _sg_next (Tfunction
+                                       ((tptr (Tstruct _scatterlist noattr)) ::
+                                        nil)
+                                       (tptr (Tstruct _scatterlist noattr))
+                                       cc_default))
+                      ((Etempvar _t'9 (tptr (Tstruct _scatterlist noattr))) ::
+                       nil)))
+                  (Sassign
+                    (Efield
+                      (Ederef
+                        (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                        (Tstruct _sg_page_iter noattr)) _sg
+                      (tptr (Tstruct _scatterlist noattr)))
+                    (Etempvar _t'4 (tptr (Tstruct _scatterlist noattr)))))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'8
+                      (Efield
+                        (Ederef
+                          (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                          (Tstruct _sg_page_iter noattr)) ___nents tuint))
+                    (Sassign
+                      (Efield
+                        (Ederef
+                          (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                          (Tstruct _sg_page_iter noattr)) ___nents tuint)
+                      (Ebinop Osub (Etempvar _t'8 tuint)
+                        (Econst_int (Int.repr 1) tint) tuint)))
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'6
+                        (Efield
+                          (Ederef
+                            (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                            (Tstruct _sg_page_iter noattr)) ___nents tuint))
+                      (Sifthenelse (Eunop Onotbool (Etempvar _t'6 tuint)
+                                     tint)
+                        (Sset _t'5 (Econst_int (Int.repr 1) tint))
+                        (Ssequence
+                          (Sset _t'7
+                            (Efield
+                              (Ederef
+                                (Etempvar _piter (tptr (Tstruct _sg_page_iter noattr)))
+                                (Tstruct _sg_page_iter noattr)) _sg
+                              (tptr (Tstruct _scatterlist noattr))))
+                          (Sset _t'5
+                            (Ecast
+                              (Eunop Onotbool
+                                (Etempvar _t'7 (tptr (Tstruct _scatterlist noattr)))
+                                tint) tbool)))))
+                    (Sifthenelse (Etempvar _t'5 tint)
+                      (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+                      Sskip))))))
+          Sskip)
+        (Sreturn (Some (Econst_int (Int.repr 1) tint)))))))
+|}.
+
+Definition f_sg_miter_start := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_miter, (tptr (Tstruct _sg_mapping_iter noattr))) ::
+                (_sgl, (tptr (Tstruct _scatterlist noattr))) ::
+                (_nents, tuint) :: (_flags, tuint) :: nil);
+  fn_vars := nil;
+  fn_temps := nil;
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _memset (Tfunction ((tptr tvoid) :: tint :: tulong :: nil)
+                    (tptr tvoid) cc_default))
+    ((Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr))) ::
+     (Econst_int (Int.repr 0) tint) ::
+     (Esizeof (Tstruct _sg_mapping_iter noattr) tulong) :: nil))
+  (Ssequence
+    (Scall None
+      (Evar ___sg_page_iter_start (Tfunction
+                                    ((tptr (Tstruct _sg_page_iter noattr)) ::
+                                     (tptr (Tstruct _scatterlist noattr)) ::
+                                     tuint :: tulong :: nil) tvoid
+                                    cc_default))
+      ((Eaddrof
+         (Efield
+           (Ederef (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+             (Tstruct _sg_mapping_iter noattr)) _piter
+           (Tstruct _sg_page_iter noattr))
+         (tptr (Tstruct _sg_page_iter noattr))) ::
+       (Etempvar _sgl (tptr (Tstruct _scatterlist noattr))) ::
+       (Etempvar _nents tuint) :: (Econst_int (Int.repr 0) tint) :: nil))
+    (Ssequence
+      (Sifthenelse (Eunop Onotbool
+                     (Ebinop Oand (Etempvar _flags tuint)
+                       (Ebinop Oor
+                         (Ebinop Oshl (Econst_int (Int.repr 1) tint)
+                           (Econst_int (Int.repr 1) tint) tint)
+                         (Ebinop Oshl (Econst_int (Int.repr 1) tint)
+                           (Econst_int (Int.repr 2) tint) tint) tint) tuint)
+                     tint)
+        (Scall None (Evar _wg_shim_warn (Tfunction nil tint cc_default)) nil)
+        Sskip)
+      (Sassign
+        (Efield
+          (Ederef (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+            (Tstruct _sg_mapping_iter noattr)) ___flags tuint)
+        (Etempvar _flags tuint)))))
+|}.
+
+Definition f_sg_miter_get_next_page := {|
+  fn_return := tbool;
+  fn_callconv := cc_default;
+  fn_params := ((_miter, (tptr (Tstruct _sg_mapping_iter noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_sg, (tptr (Tstruct _scatterlist noattr))) ::
+               (_t'3, tulong) :: (_t'2, tuint) :: (_t'1, tbool) ::
+               (_t'17, tuint) :: (_t'16, tuint) :: (_t'15, tuint) ::
+               (_t'14, tuint) :: (_t'13, tuint) :: (_t'12, tuint) ::
+               (_t'11, tuint) :: (_t'10, tuint) :: (_t'9, tuint) ::
+               (_t'8, tuint) :: (_t'7, tuint) :: (_t'6, tuint) ::
+               (_t'5, tuint) :: (_t'4, tuint) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'4
+      (Efield
+        (Ederef (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+          (Tstruct _sg_mapping_iter noattr)) ___remaining tuint))
+    (Sifthenelse (Eunop Onotbool (Etempvar _t'4 tuint) tint)
+      (Ssequence
+        (Ssequence
+          (Scall (Some _t'1)
+            (Evar ___sg_page_iter_next (Tfunction
+                                         ((tptr (Tstruct _sg_page_iter noattr)) ::
+                                          nil) tbool cc_default))
+            ((Eaddrof
+               (Efield
+                 (Ederef
+                   (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                   (Tstruct _sg_mapping_iter noattr)) _piter
+                 (Tstruct _sg_page_iter noattr))
+               (tptr (Tstruct _sg_page_iter noattr))) :: nil))
+          (Sifthenelse (Eunop Onotbool (Etempvar _t'1 tbool) tint)
+            (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+            Sskip))
+        (Ssequence
+          (Sset _sg
+            (Efield
+              (Efield
+                (Ederef
+                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                  (Tstruct _sg_mapping_iter noattr)) _piter
+                (Tstruct _sg_page_iter noattr)) _sg
+              (tptr (Tstruct _scatterlist noattr))))
+          (Ssequence
+            (Ssequence
+              (Ssequence
+                (Sset _t'16
+                  (Efield
+                    (Efield
+                      (Ederef
+                        (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                        (Tstruct _sg_mapping_iter noattr)) _piter
+                      (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint))
+                (Sifthenelse (Etempvar _t'16 tuint)
+                  (Sset _t'2 (Ecast (Econst_int (Int.repr 0) tint) tuint))
+                  (Ssequence
+                    (Sset _t'17
+                      (Efield
+                        (Ederef
+                          (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+                          (Tstruct _scatterlist noattr)) _offset tuint))
+                    (Sset _t'2 (Ecast (Etempvar _t'17 tuint) tuint)))))
+              (Sassign
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) ___offset tuint)
+                (Etempvar _t'2 tuint)))
+            (Ssequence
+              (Ssequence
+                (Sset _t'14
+                  (Efield
+                    (Efield
+                      (Ederef
+                        (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                        (Tstruct _sg_mapping_iter noattr)) _piter
+                      (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint))
+                (Ssequence
+                  (Sset _t'15
+                    (Efield
+                      (Ederef
+                        (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                        (Tstruct _sg_mapping_iter noattr)) ___offset tuint))
+                  (Sassign
+                    (Efield
+                      (Efield
+                        (Ederef
+                          (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                          (Tstruct _sg_mapping_iter noattr)) _piter
+                        (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint)
+                    (Ebinop Oadd (Etempvar _t'14 tuint)
+                      (Ebinop Oshr (Etempvar _t'15 tuint)
+                        (Econst_int (Int.repr 12) tint) tuint) tuint))))
+              (Ssequence
+                (Ssequence
+                  (Sset _t'13
+                    (Efield
+                      (Ederef
+                        (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                        (Tstruct _sg_mapping_iter noattr)) ___offset tuint))
+                  (Sassign
+                    (Efield
+                      (Ederef
+                        (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                        (Tstruct _sg_mapping_iter noattr)) ___offset tuint)
+                    (Ebinop Oand (Etempvar _t'13 tuint)
+                      (Ebinop Osub (Econst_int (Int.repr 4096) tint)
+                        (Econst_int (Int.repr 1) tint) tint) tuint)))
+                (Ssequence
+                  (Ssequence
+                    (Sset _t'9
+                      (Efield
+                        (Ederef
+                          (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+                          (Tstruct _scatterlist noattr)) _offset tuint))
+                    (Ssequence
+                      (Sset _t'10
+                        (Efield
+                          (Ederef
+                            (Etempvar _sg (tptr (Tstruct _scatterlist noattr)))
+                            (Tstruct _scatterlist noattr)) _length tuint))
+                      (Ssequence
+                        (Sset _t'11
+                          (Efield
+                            (Efield
+                              (Ederef
+                                (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                                (Tstruct _sg_mapping_iter noattr)) _piter
+                              (Tstruct _sg_page_iter noattr)) _sg_pgoffset
+                            tuint))
+                        (Ssequence
+                          (Sset _t'12
+                            (Efield
+                              (Ederef
+                                (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                                (Tstruct _sg_mapping_iter noattr)) ___offset
+                              tuint))
+                          (Sassign
+                            (Efield
+                              (Ederef
+                                (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                                (Tstruct _sg_mapping_iter noattr))
+                              ___remaining tuint)
+                            (Ebinop Osub
+                              (Ebinop Osub
+                                (Ebinop Oadd (Etempvar _t'9 tuint)
+                                  (Etempvar _t'10 tuint) tuint)
+                                (Ebinop Oshl (Etempvar _t'11 tuint)
+                                  (Econst_int (Int.repr 12) tint) tuint)
+                                tuint) (Etempvar _t'12 tuint) tuint))))))
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'5
+                        (Efield
+                          (Ederef
+                            (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                            (Tstruct _sg_mapping_iter noattr)) ___remaining
+                          tuint))
+                      (Ssequence
+                        (Sset _t'6
+                          (Efield
+                            (Ederef
+                              (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                              (Tstruct _sg_mapping_iter noattr)) ___offset
+                            tuint))
+                        (Sifthenelse (Ebinop Olt
+                                       (Ecast (Etempvar _t'5 tuint) tulong)
+                                       (Ecast
+                                         (Ebinop Osub
+                                           (Econst_int (Int.repr 4096) tint)
+                                           (Etempvar _t'6 tuint) tuint)
+                                         tulong) tint)
+                          (Ssequence
+                            (Sset _t'8
+                              (Efield
+                                (Ederef
+                                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                                  (Tstruct _sg_mapping_iter noattr))
+                                ___remaining tuint))
+                            (Sset _t'3
+                              (Ecast (Ecast (Etempvar _t'8 tuint) tulong)
+                                tulong)))
+                          (Ssequence
+                            (Sset _t'7
+                              (Efield
+                                (Ederef
+                                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                                  (Tstruct _sg_mapping_iter noattr))
+                                ___offset tuint))
+                            (Sset _t'3
+                              (Ecast
+                                (Ecast
+                                  (Ebinop Osub
+                                    (Econst_int (Int.repr 4096) tint)
+                                    (Etempvar _t'7 tuint) tuint) tulong)
+                                tulong))))))
+                    (Sassign
+                      (Efield
+                        (Ederef
+                          (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                          (Tstruct _sg_mapping_iter noattr)) ___remaining
+                        tuint) (Etempvar _t'3 tulong)))))))))
+      Sskip))
+  (Sreturn (Some (Econst_int (Int.repr 1) tint))))
+|}.
+
+Definition f_sg_miter_stop := {|
+  fn_return := tvoid;
+  fn_callconv := cc_default;
+  fn_params := ((_miter, (tptr (Tstruct _sg_mapping_iter noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'7, tulong) :: (_t'6, tulong) :: (_t'5, tulong) ::
+               (_t'4, tuint) :: (_t'3, tulong) :: (_t'2, tuint) ::
+               (_t'1, (tptr tuchar)) :: nil);
+  fn_body :=
+(Ssequence
+  (Ssequence
+    (Sset _t'6
+      (Efield
+        (Ederef (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+          (Tstruct _sg_mapping_iter noattr)) _consumed tulong))
+    (Ssequence
+      (Sset _t'7
+        (Efield
+          (Ederef (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+            (Tstruct _sg_mapping_iter noattr)) _length tulong))
+      (Sifthenelse (Ebinop Ogt (Etempvar _t'6 tulong) (Etempvar _t'7 tulong)
+                     tint)
+        (Scall None (Evar _wg_shim_warn (Tfunction nil tint cc_default)) nil)
+        Sskip)))
+  (Ssequence
+    (Sset _t'1
+      (Efield
+        (Ederef (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+          (Tstruct _sg_mapping_iter noattr)) _addr (tptr tuchar)))
+    (Sifthenelse (Etempvar _t'1 (tptr tuchar))
+      (Ssequence
+        (Ssequence
+          (Sset _t'4
+            (Efield
+              (Ederef
+                (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                (Tstruct _sg_mapping_iter noattr)) ___offset tuint))
+          (Ssequence
+            (Sset _t'5
+              (Efield
+                (Ederef
+                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                  (Tstruct _sg_mapping_iter noattr)) _consumed tulong))
+            (Sassign
+              (Efield
+                (Ederef
+                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                  (Tstruct _sg_mapping_iter noattr)) ___offset tuint)
+              (Ebinop Oadd (Etempvar _t'4 tuint) (Etempvar _t'5 tulong)
+                tulong))))
+        (Ssequence
+          (Ssequence
+            (Sset _t'2
+              (Efield
+                (Ederef
+                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                  (Tstruct _sg_mapping_iter noattr)) ___remaining tuint))
+            (Ssequence
+              (Sset _t'3
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) _consumed tulong))
+              (Sassign
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) ___remaining tuint)
+                (Ebinop Osub (Etempvar _t'2 tuint) (Etempvar _t'3 tulong)
+                  tulong))))
+          (Ssequence
+            (Sassign
+              (Efield
+                (Ederef
+                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                  (Tstruct _sg_mapping_iter noattr)) _page (tptr tuchar))
+              (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid)))
+            (Ssequence
+              (Sassign
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) _addr (tptr tuchar))
+                (Ecast (Econst_int (Int.repr 0) tint) (tptr tvoid)))
+              (Ssequence
+                (Sassign
+                  (Efield
+                    (Ederef
+                      (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                      (Tstruct _sg_mapping_iter noattr)) _length tulong)
+                  (Econst_int (Int.repr 0) tint))
+                (Sassign
+                  (Efield
+                    (Ederef
+                      (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                      (Tstruct _sg_mapping_iter noattr)) _consumed tulong)
+                  (Econst_int (Int.repr 0) tint)))))))
+      Sskip)))
+|}.
+
+Definition f_sg_miter_skip := {|
+  fn_return := tbool;
+  fn_callconv := cc_default;
+  fn_params := ((_miter, (tptr (Tstruct _sg_mapping_iter noattr))) ::
+                (_offset, tlong) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_consumed, tlong) :: (_t'2, tlong) :: (_t'1, tbool) ::
+               (_t'6, tuint) :: (_t'5, tuint) :: (_t'4, tuint) ::
+               (_t'3, tuint) :: nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _sg_miter_stop (Tfunction
+                           ((tptr (Tstruct _sg_mapping_iter noattr)) :: nil)
+                           tvoid cc_default))
+    ((Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr))) :: nil))
+  (Ssequence
+    (Swhile
+      (Etempvar _offset tlong)
+      (Ssequence
+        (Ssequence
+          (Scall (Some _t'1)
+            (Evar _sg_miter_get_next_page (Tfunction
+                                            ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+                                             nil) tbool cc_default))
+            ((Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr))) ::
+             nil))
+          (Sifthenelse (Eunop Onotbool (Etempvar _t'1 tbool) tint)
+            (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+            Sskip))
+        (Ssequence
+          (Ssequence
+            (Ssequence
+              (Sset _t'5
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) ___remaining tuint))
+              (Sifthenelse (Ebinop Olt (Ecast (Etempvar _offset tlong) tlong)
+                             (Ecast (Etempvar _t'5 tuint) tlong) tint)
+                (Sset _t'2
+                  (Ecast (Ecast (Etempvar _offset tlong) tlong) tlong))
+                (Ssequence
+                  (Sset _t'6
+                    (Efield
+                      (Ederef
+                        (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                        (Tstruct _sg_mapping_iter noattr)) ___remaining
+                      tuint))
+                  (Sset _t'2
+                    (Ecast (Ecast (Etempvar _t'6 tuint) tlong) tlong)))))
+            (Sset _consumed (Etempvar _t'2 tlong)))
+          (Ssequence
+            (Ssequence
+              (Sset _t'4
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) ___offset tuint))
+              (Sassign
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) ___offset tuint)
+                (Ebinop Oadd (Etempvar _t'4 tuint) (Etempvar _consumed tlong)
+                  tlong)))
+            (Ssequence
+              (Ssequence
+                (Sset _t'3
+                  (Efield
+                    (Ederef
+                      (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                      (Tstruct _sg_mapping_iter noattr)) ___remaining tuint))
+                (Sassign
+                  (Efield
+                    (Ederef
+                      (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                      (Tstruct _sg_mapping_iter noattr)) ___remaining tuint)
+                  (Ebinop Osub (Etempvar _t'3 tuint)
+                    (Etempvar _consumed tlong) tlong)))
+              (Sset _offset
+                (Ebinop Osub (Etempvar _offset tlong)
+                  (Etempvar _consumed tlong) tlong)))))))
+    (Sreturn (Some (Econst_int (Int.repr 1) tint)))))
+|}.
+
+Definition f_sg_miter_next := {|
+  fn_return := tbool;
+  fn_callconv := cc_default;
+  fn_params := ((_miter, (tptr (Tstruct _sg_mapping_iter noattr))) :: nil);
+  fn_vars := nil;
+  fn_temps := ((_t'2, tulong) :: (_t'1, tbool) :: (_t'8, tuint) ::
+               (_t'7, (tptr tuchar)) ::
+               (_t'6, (tptr (Tstruct _scatterlist noattr))) ::
+               (_t'5, tuint) :: (_t'4, tuint) :: (_t'3, (tptr tuchar)) ::
+               nil);
+  fn_body :=
+(Ssequence
+  (Scall None
+    (Evar _sg_miter_stop (Tfunction
+                           ((tptr (Tstruct _sg_mapping_iter noattr)) :: nil)
+                           tvoid cc_default))
+    ((Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr))) :: nil))
+  (Ssequence
+    (Ssequence
+      (Scall (Some _t'1)
+        (Evar _sg_miter_get_next_page (Tfunction
+                                        ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+                                         nil) tbool cc_default))
+        ((Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr))) :: nil))
+      (Sifthenelse (Eunop Onotbool (Etempvar _t'1 tbool) tint)
+        (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+        Sskip))
+    (Ssequence
+      (Ssequence
+        (Sset _t'6
+          (Efield
+            (Efield
+              (Ederef
+                (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                (Tstruct _sg_mapping_iter noattr)) _piter
+              (Tstruct _sg_page_iter noattr)) _sg
+            (tptr (Tstruct _scatterlist noattr))))
+        (Ssequence
+          (Sset _t'7
+            (Efield
+              (Ederef (Etempvar _t'6 (tptr (Tstruct _scatterlist noattr)))
+                (Tstruct _scatterlist noattr)) _page (tptr tuchar)))
+          (Ssequence
+            (Sset _t'8
+              (Efield
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) _piter
+                  (Tstruct _sg_page_iter noattr)) _sg_pgoffset tuint))
+            (Sassign
+              (Efield
+                (Ederef
+                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                  (Tstruct _sg_mapping_iter noattr)) _page (tptr tuchar))
+              (Ebinop Oadd (Etempvar _t'7 (tptr tuchar))
+                (Ebinop Oshl (Ecast (Etempvar _t'8 tuint) tulong)
+                  (Econst_int (Int.repr 12) tint) tulong) (tptr tuchar))))))
+      (Ssequence
+        (Ssequence
+          (Ssequence
+            (Ssequence
+              (Sset _t'5
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) ___remaining tuint))
+              (Sset _t'2 (Ecast (Etempvar _t'5 tuint) tulong)))
+            (Sassign
+              (Efield
+                (Ederef
+                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                  (Tstruct _sg_mapping_iter noattr)) _length tulong)
+              (Etempvar _t'2 tulong)))
           (Sassign
-            (Ederef
-              (Ebinop Oadd (Etempvar _dst (tptr tuchar)) (Etempvar _i tuint)
-                (tptr tuchar)) tuchar)
-            (Ebinop Oxor (Etempvar _t'1 tuchar) (Etempvar _t'2 tuchar) tint)))))
-    (Sset _i
-      (Ebinop Oadd (Etempvar _i tuint) (Econst_int (Int.repr 1) tint) tuint))))
+            (Efield
+              (Ederef
+                (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                (Tstruct _sg_mapping_iter noattr)) _consumed tulong)
+            (Etempvar _t'2 tulong)))
+        (Ssequence
+          (Ssequence
+            (Sset _t'3
+              (Efield
+                (Ederef
+                  (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                  (Tstruct _sg_mapping_iter noattr)) _page (tptr tuchar)))
+            (Ssequence
+              (Sset _t'4
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) ___offset tuint))
+              (Sassign
+                (Efield
+                  (Ederef
+                    (Etempvar _miter (tptr (Tstruct _sg_mapping_iter noattr)))
+                    (Tstruct _sg_mapping_iter noattr)) _addr (tptr tuchar))
+                (Ebinop Oadd (Etempvar _t'3 (tptr tuchar))
+                  (Etempvar _t'4 tuint) (tptr tuchar)))))
+          (Sreturn (Some (Econst_int (Int.repr 1) tint))))))))
+|}.
+
+Definition f_sg_copy_buffer := {|
+  fn_return := tulong;
+  fn_callconv := cc_default;
+  fn_params := ((_sgl, (tptr (Tstruct _scatterlist noattr))) ::
+                (_nents, tuint) :: (_buf, (tptr tvoid)) ::
+                (_buflen, tulong) :: (_skip, tlong) :: (_to_buffer, tbool) ::
+                nil);
+  fn_vars := ((_miter, (Tstruct _sg_mapping_iter noattr)) :: nil);
+  fn_temps := ((_offset, tuint) :: (_sg_flags, tuint) :: (_len, tuint) ::
+               (_t'4, tulong) :: (_t'3, tbool) :: (_t'2, tint) ::
+               (_t'1, tbool) :: (_t'8, tulong) :: (_t'7, tulong) ::
+               (_t'6, (tptr tuchar)) :: (_t'5, (tptr tuchar)) :: nil);
+  fn_body :=
+(Ssequence
+  (Sset _offset (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Sset _sg_flags
+      (Ebinop Oshl (Econst_int (Int.repr 1) tint)
+        (Econst_int (Int.repr 3) tint) tint))
+    (Ssequence
+      (Sifthenelse (Etempvar _to_buffer tbool)
+        (Sset _sg_flags
+          (Ebinop Oor (Etempvar _sg_flags tuint)
+            (Ebinop Oshl (Econst_int (Int.repr 1) tint)
+              (Econst_int (Int.repr 2) tint) tint) tuint))
+        (Sset _sg_flags
+          (Ebinop Oor (Etempvar _sg_flags tuint)
+            (Ebinop Oshl (Econst_int (Int.repr 1) tint)
+              (Econst_int (Int.repr 1) tint) tint) tuint)))
+      (Ssequence
+        (Scall None
+          (Evar _sg_miter_start (Tfunction
+                                  ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+                                   (tptr (Tstruct _scatterlist noattr)) ::
+                                   tuint :: tuint :: nil) tvoid cc_default))
+          ((Eaddrof (Evar _miter (Tstruct _sg_mapping_iter noattr))
+             (tptr (Tstruct _sg_mapping_iter noattr))) ::
+           (Etempvar _sgl (tptr (Tstruct _scatterlist noattr))) ::
+           (Etempvar _nents tuint) :: (Etempvar _sg_flags tuint) :: nil))
+        (Ssequence
+          (Ssequence
+            (Scall (Some _t'1)
+              (Evar _sg_miter_skip (Tfunction
+                                     ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+                                      tlong :: nil) tbool cc_default))
+              ((Eaddrof (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                 (tptr (Tstruct _sg_mapping_iter noattr))) ::
+               (Etempvar _skip tlong) :: nil))
+            (Sifthenelse (Eunop Onotbool (Etempvar _t'1 tbool) tint)
+              (Sreturn (Some (Econst_int (Int.repr 0) tint)))
+              Sskip))
+          (Ssequence
+            (Sloop
+              (Ssequence
+                (Ssequence
+                  (Sifthenelse (Ebinop Olt (Etempvar _offset tuint)
+                                 (Etempvar _buflen tulong) tint)
+                    (Ssequence
+                      (Scall (Some _t'3)
+                        (Evar _sg_miter_next (Tfunction
+                                               ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+                                                nil) tbool cc_default))
+                        ((Eaddrof
+                           (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                           (tptr (Tstruct _sg_mapping_iter noattr))) :: nil))
+                      (Sset _t'2 (Ecast (Etempvar _t'3 tbool) tbool)))
+                    (Sset _t'2 (Econst_int (Int.repr 0) tint)))
+                  (Sifthenelse (Etempvar _t'2 tint) Sskip Sbreak))
+                (Ssequence
+                  (Ssequence
+                    (Ssequence
+                      (Sset _t'7
+                        (Efield
+                          (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                          _length tulong))
+                      (Sifthenelse (Ebinop Olt (Etempvar _t'7 tulong)
+                                     (Ebinop Osub (Etempvar _buflen tulong)
+                                       (Etempvar _offset tuint) tulong) tint)
+                        (Ssequence
+                          (Sset _t'8
+                            (Efield
+                              (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                              _length tulong))
+                          (Sset _t'4 (Ecast (Etempvar _t'8 tulong) tulong)))
+                        (Sset _t'4
+                          (Ecast
+                            (Ebinop Osub (Etempvar _buflen tulong)
+                              (Etempvar _offset tuint) tulong) tulong))))
+                    (Sset _len (Ecast (Etempvar _t'4 tulong) tuint)))
+                  (Ssequence
+                    (Sifthenelse (Etempvar _to_buffer tbool)
+                      (Ssequence
+                        (Sset _t'6
+                          (Efield
+                            (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                            _addr (tptr tuchar)))
+                        (Scall None
+                          (Evar _memcpy (Tfunction
+                                          ((tptr tvoid) :: (tptr tvoid) ::
+                                           tulong :: nil) (tptr tvoid)
+                                          cc_default))
+                          ((Ebinop Oadd
+                             (Ecast (Etempvar _buf (tptr tvoid))
+                               (tptr tuchar)) (Etempvar _offset tuint)
+                             (tptr tuchar)) ::
+                           (Etempvar _t'6 (tptr tuchar)) ::
+                           (Etempvar _len tuint) :: nil)))
+                      (Ssequence
+                        (Sset _t'5
+                          (Efield
+                            (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                            _addr (tptr tuchar)))
+                        (Scall None
+                          (Evar _memcpy (Tfunction
+                                          ((tptr tvoid) :: (tptr tvoid) ::
+                                           tulong :: nil) (tptr tvoid)
+                                          cc_default))
+                          ((Etempvar _t'5 (tptr tuchar)) ::
+                           (Ebinop Oadd
+                             (Ecast (Etempvar _buf (tptr tvoid))
+                               (tptr tuchar)) (Etempvar _offset tuint)
+                             (tptr tuchar)) :: (Etempvar _len tuint) :: nil))))
+                    (Sset _offset
+                      (Ebinop Oadd (Etempvar _offset tuint)
+                        (Etempvar _len tuint) tuint)))))
+              Sskip)
+            (Ssequence
+              (Scall None
+                (Evar _sg_miter_stop (Tfunction
+                                       ((tptr (Tstruct _sg_mapping_iter noattr)) ::
+                                        nil) tvoid cc_default))
+                ((Eaddrof (Evar _miter (Tstruct _sg_mapping_iter noattr))
+                   (tptr (Tstruct _sg_mapping_iter noattr))) :: nil))
+              (Sreturn (Some (Etempvar _offset tuint))))))))))
 |}.
 
 Definition v_wg_shim_refcount_warn := {|
@@ -852,13 +2052,60 @@ Definition f_wg_shim_peer_release := {|
   fn_callconv := cc_default;
   fn_params := ((_refcount, (tptr (Tstruct _kref noattr))) :: nil);
   fn_vars := nil;
-  fn_temps := ((_t'1, tulong) :: nil);
+  fn_temps := ((_peer, (tptr (Tstruct _wg_peer noattr))) :: (_t'3, tulong) ::
+               (_t'2, (tptr (Tstruct _index_hashtable noattr))) ::
+               (_t'1, (tptr (Tstruct _wg_device noattr))) :: nil);
   fn_body :=
 (Ssequence
-  (Sset _t'1 (Evar _wg_shim_peer_released tulong))
-  (Sassign (Evar _wg_shim_peer_released tulong)
-    (Ebinop Oadd (Etempvar _t'1 tulong) (Econst_int (Int.repr 1) tint)
-      tulong)))
+  (Sset _peer
+    (Ecast
+      (Ebinop Osub
+        (Ecast (Etempvar _refcount (tptr (Tstruct _kref noattr)))
+          (tptr tschar)) (Econst_long (Int64.repr 472) tulong) (tptr tschar))
+      (tptr (Tstruct _wg_peer noattr))))
+  (Ssequence
+    (Ssequence
+      (Sset _t'3 (Evar _wg_shim_peer_released tulong))
+      (Sassign (Evar _wg_shim_peer_released tulong)
+        (Ebinop Oadd (Etempvar _t'3 tulong) (Econst_int (Int.repr 1) tint)
+          tulong)))
+    (Ssequence
+      (Ssequence
+        (Sset _t'1
+          (Efield
+            (Ederef (Etempvar _peer (tptr (Tstruct _wg_peer noattr)))
+              (Tstruct _wg_peer noattr)) _device
+            (tptr (Tstruct _wg_device noattr))))
+        (Ssequence
+          (Sset _t'2
+            (Efield
+              (Ederef (Etempvar _t'1 (tptr (Tstruct _wg_device noattr)))
+                (Tstruct _wg_device noattr)) _index_hashtable
+              (tptr (Tstruct _index_hashtable noattr))))
+          (Scall None
+            (Evar _wg_index_hashtable_remove (Tfunction
+                                               ((tptr (Tstruct _index_hashtable noattr)) ::
+                                                (tptr (Tstruct _index_hashtable_entry noattr)) ::
+                                                nil) tvoid cc_default))
+            ((Etempvar _t'2 (tptr (Tstruct _index_hashtable noattr))) ::
+             (Eaddrof
+               (Efield
+                 (Efield
+                   (Ederef (Etempvar _peer (tptr (Tstruct _wg_peer noattr)))
+                     (Tstruct _wg_peer noattr)) _handshake
+                   (Tstruct _noise_handshake noattr)) _entry
+                 (Tstruct _index_hashtable_entry noattr))
+               (tptr (Tstruct _index_hashtable_entry noattr))) :: nil))))
+      (Ssequence
+        (Scall None
+          (Evar _memzero_explicit (Tfunction ((tptr tvoid) :: tulong :: nil)
+                                    tvoid cc_default))
+          ((Etempvar _peer (tptr (Tstruct _wg_peer noattr))) ::
+           (Esizeof (Tstruct _wg_peer noattr) tulong) :: nil))
+        (Scall None
+          (Evar _quickproof_free (Tfunction ((tptr tvoid) :: nil) tvoid
+                                   cc_default))
+          ((Etempvar _peer (tptr (Tstruct _wg_peer noattr))) :: nil))))))
 |}.
 
 Definition f_wg_peer_put := {|
@@ -1466,6 +2713,24 @@ Definition composites : list composite_definition :=
  Composite _timespec64 Struct
    (Member_plain _tv_sec tlong :: Member_plain _tv_nsec tlong :: nil)
    noattr ::
+ Composite _scatterlist Struct
+   (Member_plain _page (tptr tuchar) ::
+    Member_plain _chain (tptr (Tstruct _scatterlist noattr)) ::
+    Member_plain _end tbool :: Member_plain _offset tuint ::
+    Member_plain _length tuint :: nil)
+   noattr ::
+ Composite _sg_page_iter Struct
+   (Member_plain _sg (tptr (Tstruct _scatterlist noattr)) ::
+    Member_plain _sg_pgoffset tuint :: Member_plain ___nents tuint ::
+    Member_plain ___pg_advance tint :: nil)
+   noattr ::
+ Composite _sg_mapping_iter Struct
+   (Member_plain _page (tptr tuchar) :: Member_plain _addr (tptr tuchar) ::
+    Member_plain _length tulong :: Member_plain _consumed tulong ::
+    Member_plain _piter (Tstruct _sg_page_iter noattr) ::
+    Member_plain ___offset tuint :: Member_plain ___remaining tuint ::
+    Member_plain ___flags tuint :: nil)
+   noattr ::
  Composite _in_addr Struct
    (Member_plain _s_addr (tarray tuchar 4) :: nil)
    noattr ::
@@ -1847,6 +3112,17 @@ Definition global_definitions : list (ident * globdef fundef type) :=
                      {|cc_vararg:=(Some 1); cc_unproto:=false; cc_structret:=false|}))
      (tint :: nil) tvoid
      {|cc_vararg:=(Some 1); cc_unproto:=false; cc_structret:=false|})) ::
+ (_memcpy,
+   Gfun(External (EF_external "memcpy"
+                   (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil)
+                     AST.Xptr cc_default))
+     ((tptr tvoid) :: (tptr tvoid) :: tulong :: nil) (tptr tvoid)
+     cc_default)) ::
+ (_memset,
+   Gfun(External (EF_external "memset"
+                   (mksignature (AST.Xptr :: AST.Xint :: AST.Xlong :: nil)
+                     AST.Xptr cc_default))
+     ((tptr tvoid) :: tint :: tulong :: nil) (tptr tvoid) cc_default)) ::
  (_memcmp,
    Gfun(External (EF_external "memcmp"
                    (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil)
@@ -1861,14 +3137,15 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "quickproof_free"
                    (mksignature (AST.Xptr :: nil) AST.Xvoid cc_default))
      ((tptr tvoid) :: nil) tvoid cc_default)) ::
- (_nondet_u32,
-   Gfun(External (EF_external "nondet_u32"
-                   (mksignature nil AST.Xint cc_default)) nil tuint
-     cc_default)) ::
  (_nondet_bytes,
    Gfun(External (EF_external "nondet_bytes"
                    (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
                      cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
+ (_memzero_explicit, Gfun(Internal f_memzero_explicit)) ::
+ (_nondet_u32,
+   Gfun(External (EF_external "nondet_u32"
+                   (mksignature nil AST.Xint cc_default)) nil tuint
      cc_default)) :: (_wg_shim_boottime_ns, Gvar v_wg_shim_boottime_ns) ::
  (_wg_shim_real_sec, Gvar v_wg_shim_real_sec) ::
  (_wg_shim_real_nsec, Gvar v_wg_shim_real_nsec) ::
@@ -1883,12 +3160,26 @@ Definition global_definitions : list (ident * globdef fundef type) :=
  (_wg_shim_allocs, Gvar v_wg_shim_allocs) ::
  (_wg_shim_alloc_failures, Gvar v_wg_shim_alloc_failures) ::
  (_wg_shim_frees, Gvar v_wg_shim_frees) ::
- (_wg_shim_fail_next_alloc, Gvar v_wg_shim_fail_next_alloc) ::
  (_kzalloc, Gfun(Internal f_kzalloc)) :: (_kfree, Gfun(Internal f_kfree)) ::
  (_kfree_sensitive, Gfun(Internal f_kfree_sensitive)) ::
  (_quickproof_zero_page, Gvar v_quickproof_zero_page) ::
  (___crypto_memneq, Gfun(Internal f___crypto_memneq)) ::
  (___crypto_xor, Gfun(Internal f___crypto_xor)) ::
+ (_wg_shim_warnings, Gvar v_wg_shim_warnings) ::
+ (_wg_shim_warned_once, Gvar v_wg_shim_warned_once) ::
+ (_wg_shim_warn, Gfun(Internal f_wg_shim_warn)) ::
+ (_wg_shim_warn_once, Gfun(Internal f_wg_shim_warn_once)) ::
+ (_sg_next, Gfun(Internal f_sg_next)) ::
+ (_sg_nents, Gfun(Internal f_sg_nents)) ::
+ (___sg_page_iter_start, Gfun(Internal f___sg_page_iter_start)) ::
+ (_sg_page_count, Gfun(Internal f_sg_page_count)) ::
+ (___sg_page_iter_next, Gfun(Internal f___sg_page_iter_next)) ::
+ (_sg_miter_start, Gfun(Internal f_sg_miter_start)) ::
+ (_sg_miter_get_next_page, Gfun(Internal f_sg_miter_get_next_page)) ::
+ (_sg_miter_stop, Gfun(Internal f_sg_miter_stop)) ::
+ (_sg_miter_skip, Gfun(Internal f_sg_miter_skip)) ::
+ (_sg_miter_next, Gfun(Internal f_sg_miter_next)) ::
+ (_sg_copy_buffer, Gfun(Internal f_sg_copy_buffer)) ::
  (_wg_shim_refcount_warn, Gvar v_wg_shim_refcount_warn) ::
  (_wg_shim_refcount_warn_saturate, Gfun(Internal f_wg_shim_refcount_warn_saturate)) ::
  (_wg_shim_refcount_neg, Gfun(Internal f_wg_shim_refcount_neg)) ::
@@ -1917,15 +3208,18 @@ Definition public_idents : list ident :=
  _wg_index_hashtable_remove :: _wg_pubkey_hashtable_lookup :: _wg_peer_put ::
  _wg_peer_get_maybe_zero :: _wg_shim_peer_released ::
  _wg_shim_refcount_dec_and_test :: _wg_shim_refcount_inc ::
- _wg_shim_refcount_inc_not_zero :: _wg_shim_refcount_warn :: ___crypto_xor ::
- ___crypto_memneq :: _quickproof_zero_page :: _kfree_sensitive :: _kfree ::
- _kzalloc :: _wg_shim_fail_next_alloc :: _wg_shim_frees ::
- _wg_shim_alloc_failures :: _wg_shim_allocs :: _get_random_u32 ::
- _get_random_bytes_wait :: _get_random_bytes :: _wg_shim_random_u32 ::
- _wg_shim_random_log_prev :: _wg_shim_random_log :: _ktime_get_real_ts64 ::
- _ktime_get_coarse_boottime_ns :: _wg_shim_real_nsec :: _wg_shim_real_sec ::
- _wg_shim_boottime_ns :: _nondet_bytes :: _nondet_u32 :: _quickproof_free ::
- _calloc :: _memcmp :: ___builtin_debug :: ___builtin_write32_reversed ::
+ _wg_shim_refcount_inc_not_zero :: _wg_shim_refcount_warn ::
+ _sg_copy_buffer :: _sg_miter_next :: _sg_miter_skip :: _sg_miter_stop ::
+ _sg_miter_start :: _sg_nents :: _wg_shim_warn_once :: _wg_shim_warn ::
+ _wg_shim_warnings :: ___crypto_xor :: ___crypto_memneq ::
+ _quickproof_zero_page :: _kfree_sensitive :: _kfree :: _kzalloc ::
+ _wg_shim_frees :: _wg_shim_alloc_failures :: _wg_shim_allocs ::
+ _get_random_u32 :: _get_random_bytes_wait :: _get_random_bytes ::
+ _wg_shim_random_u32 :: _wg_shim_random_log_prev :: _wg_shim_random_log ::
+ _ktime_get_real_ts64 :: _ktime_get_coarse_boottime_ns ::
+ _wg_shim_real_nsec :: _wg_shim_real_sec :: _wg_shim_boottime_ns ::
+ _nondet_u32 :: _nondet_bytes :: _quickproof_free :: _calloc :: _memcmp ::
+ _memset :: _memcpy :: ___builtin_debug :: ___builtin_write32_reversed ::
  ___builtin_write16_reversed :: ___builtin_read32_reversed ::
  ___builtin_read16_reversed :: ___builtin_fnmsub :: ___builtin_fnmadd ::
  ___builtin_fmsub :: ___builtin_fmadd :: ___builtin_fmin ::

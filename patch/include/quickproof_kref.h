@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * quickproof_kref.h: QUICKPROOF S04: the kernel's reference counts, exactly.  Included by linux/kref.h
+ * quickproof_kref.h: QUICKPROOF the kernel's reference counts, exactly.  Included by linux/kref.h
  * (that is, by every unit that uses kref: noise.c and cookie.c through noise.h, the shim, the harnesses), after
- * quickproof_kernel.h, whose plain-counter kref and atomic64_inc_return it REPLACES here.  (quickproof_kernel.h keeps
- * that text, unused, so that the units that never use kref - the crypto primitives - are translated to exactly the
- * same Clight as before: clightgen numbers anonymous composites by the count of declarations before them.)
+ * quickproof_kernel.h, whose plain-counter kref and atomic64_inc_return it replaces here.  (quickproof_kernel.h keeps
+ * that text, unused, for the units that never use kref, the crypto primitives: clightgen numbers anonymous composites by
+ * the count of declarations before them.)
  *
  * atomic64_inc_return: the kernel's atomics wrap (two's complement); so does this (the sum in u64, the conversion
  * to s64 wraps in gcc and CompCert; no signed overflow).

@@ -1,10 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * QUICKPROOF S12 SHIM for drivers/net/wireguard/peer.h: struct wg_peer reduced to what the handshake and the cookie
+ * QUICKPROOF SHIM for drivers/net/wireguard/peer.h: struct wg_peer reduced to what the handshake and the cookie
  * code touch.  The field names and types are upstream's; queues, timers, endpoint, NAPI, statistics and list
  * heads are omitted, and pubkey_next links the peer into the device's public-key table (shim peerlookup.h).
- * Peers belong to the harness: wg_peer_put only counts (the release function of upstream frees the peer after an
- * RCU grace period; here reaching 0 is recorded in wg_shim_peer_released and nothing is freed).
+ * At the last reference wg_peer_put does what upstream's release functions do, without a grace period.
  */
 #ifndef _WG_PEER_H
 #define _WG_PEER_H

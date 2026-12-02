@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-// patch/tests/enumcheck.c (DEVIATIONS.md C04): CompCert types enumeration constants as int and truncates the
+// patch/tests/enumcheck.c: CompCert types enumeration constants as int and truncates the
 // ones above INT_MAX (a warning), where gcc gives them a wider type.  This program prints every use of such a
 // constant in the code under test, as that code writes it (same operand types); enumcheck.sh runs it compiled by
 // gcc and under CompCert's interpreter and compares the output.

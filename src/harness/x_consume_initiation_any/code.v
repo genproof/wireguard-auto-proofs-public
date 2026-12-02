@@ -9483,11 +9483,6 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "nondet_size"
                    (mksignature nil AST.Xlong cc_default)) nil tulong
      cc_default)) ::
- (_nondet_bytes,
-   Gfun(External (EF_external "nondet_bytes"
-                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
-                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
-     cc_default)) ::
  (_memcpy,
    Gfun(External (EF_external "memcpy"
                    (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil)
@@ -9507,6 +9502,11 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "quickproof_free"
                    (mksignature (AST.Xptr :: nil) AST.Xvoid cc_default))
      ((tptr tvoid) :: nil) tvoid cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
  (_curve25519_generic,
    Gfun(External (EF_external "curve25519_generic"
                    (mksignature (AST.Xptr :: AST.Xptr :: AST.Xptr :: nil)
@@ -9680,9 +9680,9 @@ Definition public_idents : list ident :=
  _wg_noise_set_static_identity_private_key :: _wg_noise_handshake_init ::
  _wg_noise_init :: _wg_shim_refcount_warn :: _wg_index_hashtable_insert ::
  _blake2s_final :: _blake2s_update :: _chacha20poly1305_decrypt ::
- _chacha20poly1305_encrypt :: _curve25519_generic :: _quickproof_free ::
- _quickproof_malloc :: _memset :: _memcpy :: _nondet_bytes :: _nondet_size ::
- _nondet_u32 :: _nondet_u8 :: ___builtin_debug ::
+ _chacha20poly1305_encrypt :: _curve25519_generic :: _nondet_bytes ::
+ _quickproof_free :: _quickproof_malloc :: _memset :: _memcpy ::
+ _nondet_size :: _nondet_u32 :: _nondet_u8 :: ___builtin_debug ::
  ___builtin_write32_reversed :: ___builtin_write16_reversed ::
  ___builtin_read32_reversed :: ___builtin_read16_reversed ::
  ___builtin_fnmsub :: ___builtin_fnmadd :: ___builtin_fmsub ::

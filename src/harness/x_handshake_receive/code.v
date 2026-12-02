@@ -532,6 +532,7 @@ Definition _wg_shim_refcount_warn : ident := $"wg_shim_refcount_warn".
 Definition _wg_shim_rx : ident := $"wg_shim_rx".
 Definition _wg_shim_rx_log : ident := $"wg_shim_rx_log".
 Definition _wg_shim_rx_peer : ident := $"wg_shim_rx_peer".
+Definition _wg_shim_warn : ident := $"wg_shim_warn".
 Definition _wg_socket_set_peer_endpoint_from_skb : ident := $"wg_socket_set_peer_endpoint_from_skb".
 Definition _wg_timers_any_authenticated_packet_received : ident := $"wg_timers_any_authenticated_packet_received".
 Definition _wg_timers_any_authenticated_packet_traversal : ident := $"wg_timers_any_authenticated_packet_traversal".
@@ -1158,7 +1159,11 @@ Definition f_blake2s := {|
                (_t'3, tint) :: (_t'2, tint) :: (_t'1, tint) :: nil);
   fn_body :=
 (Ssequence
-  (Sset _t'1 (Econst_int (Int.repr 0) tint))
+  (Ssequence
+    (Sset _t'1 (Econst_int (Int.repr 0) tint))
+    (Sifthenelse (Etempvar _t'1 tint)
+      (Scall None (Evar _wg_shim_warn (Tfunction nil tint cc_default)) nil)
+      Sskip))
   (Ssequence
     (Scall None
       (Evar ___blake2s_init (Tfunction
@@ -9498,8 +9503,8 @@ Definition f_wg_receive_handshake_packet := {|
         (Sset _under_load
           (Ecast
             (Ebinop Oge (Etempvar _t'19 tint)
-              (Ebinop Odiv (Econst_int (Int.repr 4096) tint)
-                (Econst_int (Int.repr 8) tint) tint) tint) tbool)))
+              (Ebinop Odiv (Ecast (Econst_int (Int.repr 4096) tint) tulong)
+                (Econst_int (Int.repr 8) tint) tulong) tint) tbool)))
       (Ssequence
         (Sifthenelse (Etempvar _under_load tbool)
           (Ssequence
@@ -18459,11 +18464,6 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "nondet_size"
                    (mksignature nil AST.Xlong cc_default)) nil tulong
      cc_default)) ::
- (_nondet_bytes,
-   Gfun(External (EF_external "nondet_bytes"
-                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
-                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
-     cc_default)) ::
  (_memcpy,
    Gfun(External (EF_external "memcpy"
                    (mksignature (AST.Xptr :: AST.Xptr :: AST.Xlong :: nil)
@@ -18483,6 +18483,15 @@ Definition global_definitions : list (ident * globdef fundef type) :=
    Gfun(External (EF_external "quickproof_free"
                    (mksignature (AST.Xptr :: nil) AST.Xvoid cc_default))
      ((tptr tvoid) :: nil) tvoid cc_default)) ::
+ (_nondet_bytes,
+   Gfun(External (EF_external "nondet_bytes"
+                   (mksignature (AST.Xptr :: AST.Xlong :: nil) AST.Xvoid
+                     cc_default)) ((tptr tuchar) :: tulong :: nil) tvoid
+     cc_default)) ::
+ (_wg_shim_warn,
+   Gfun(External (EF_external "wg_shim_warn"
+                   (mksignature nil AST.Xint cc_default)) nil tint
+     cc_default)) ::
  (_quickproof_swab16, Gfun(Internal f_quickproof_swab16)) ::
  (_ktime_get_coarse_boottime_ns,
    Gfun(External (EF_external "ktime_get_coarse_boottime_ns"
@@ -18773,9 +18782,9 @@ Definition public_idents : list ident :=
  _wg_index_hashtable_insert :: _blake2s_final :: _blake2s_update ::
  _xchacha20poly1305_decrypt :: _xchacha20poly1305_encrypt ::
  _chacha20poly1305_decrypt :: _chacha20poly1305_encrypt ::
- _curve25519_generic :: _ktime_get_coarse_boottime_ns :: _quickproof_free ::
- _quickproof_malloc :: _memset :: _memcpy :: _nondet_bytes :: _nondet_size ::
- _nondet_u32 :: _nondet_u8 :: ___builtin_debug ::
+ _curve25519_generic :: _ktime_get_coarse_boottime_ns :: _wg_shim_warn ::
+ _nondet_bytes :: _quickproof_free :: _quickproof_malloc :: _memset ::
+ _memcpy :: _nondet_size :: _nondet_u32 :: _nondet_u8 :: ___builtin_debug ::
  ___builtin_write32_reversed :: ___builtin_write16_reversed ::
  ___builtin_read32_reversed :: ___builtin_read16_reversed ::
  ___builtin_fnmsub :: ___builtin_fnmadd :: ___builtin_fmsub ::

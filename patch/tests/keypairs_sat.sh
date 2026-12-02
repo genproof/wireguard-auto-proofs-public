@@ -16,12 +16,12 @@ for u in "${UNITS[@]}"; do
   src=${u%%=*}; out=${u#*=}
   case $out in src/harness/*) continue;; esac
   case $(realpath "$src") in "$GP"/*) continue;; esac
-  gcc -O2 -g -w "${DEFS[@]}" "${INC[@]}" -c "$src" -o "$B/lib$i.o"
+  gcc -std=gnu11 -O2 -g -w "${DEFS[@]}" "${INC[@]}" -c "$src" -o "$B/lib$i.o"
   LIBS+=("$B/lib$i.o"); i=$((i+1))
 done
-gcc -O2 -g -w "${DEFS[@]}" "${INC[@]}" -c quickproof/runtime/fuzz_driver.c -o "$B/drv.o"
-gcc -O2 -g -w ${SAT_DEFS:-} -c patch/tests/env_sat.c -o "$B/env_sat.o"
-gcc -O2 -g -w -fno-delete-null-pointer-checks -Iquickproof/include -Iharness -Dmain=harness_main "${DEFS[@]}" "${INC[@]}" \
+gcc -std=gnu11 -O2 -g -w "${DEFS[@]}" "${INC[@]}" -c quickproof/runtime/fuzz_driver.c -o "$B/drv.o"
+gcc -std=gnu11 -O2 -g -w ${SAT_DEFS:-} -c patch/tests/env_sat.c -o "$B/env_sat.o"
+gcc -std=gnu11 -O2 -g -w -fno-delete-null-pointer-checks -Iquickproof/include -Iharness -Dmain=harness_main "${DEFS[@]}" "${INC[@]}" \
     -c harness/keypairs.c -o "$B/h_keypairs.o"
 gcc "$B/h_keypairs.o" "${LIBS[@]}" "$B/drv.o" "$B/env_sat.o" -o "$B/keypairs_sat"
 "$B/keypairs_sat" "$SEEDS" "$FIRST" 0 14400
